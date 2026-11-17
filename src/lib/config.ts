@@ -1,0 +1,19 @@
+/**
+ * App-wide constants. Product rules that MUST hold are enforced on the server
+ * (see supabase/migrations); these values only drive the UI.
+ *
+ * Allowed email domains are NOT listed here: the app reads them from the
+ * `school_email_domains` table so adding a school is a database-only change.
+ */
+export const config = {
+  minAge: 18,
+  /** Session lengths the user can pick. The server caps every session at 4 h. */
+  sessionLengthOptionsMinutes: [60, 120, 180, 240] as const,
+  maxSessionMinutes: 240,
+  otpLength: 6,
+} as const;
+
+export const env = {
+  supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL ?? '',
+  supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '',
+};

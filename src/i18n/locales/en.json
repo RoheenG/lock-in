@@ -1,0 +1,58 @@
+{
+  "common": {
+    "appName": "Lock In",
+    "continue": "Continue",
+    "back": "Back",
+    "cancel": "Cancel",
+    "signOut": "Sign out",
+    "loading": "Loading…",
+    "tryAgain": "Something went wrong. Please try again."
+  },
+  "auth": {
+    "welcomeTitle": "Lock in with your people",
+    "welcomeSubtitle": "Show you're studying on campus and let friends join you.",
+    "emailLabel": "University email",
+    "emailPlaceholder": "you@{{domain}}",
+    "emailHint": "Only verified university emails ({{domains}}).",
+    "sendCode": "Send me a code",
+    "invalidEmail": "Enter a valid email address.",
+    "domainNotAllowed": "Lock In is only open to {{domains}} emails for now.",
+    "codeTitle": "Check your inbox",
+    "codeSubtitle": "We sent a {{length}}-digit code to {{email}}.",
+    "codeLabel": "Code",
+    "verify": "Verify",
+    "invalidCode": "That code didn't work. Check it and try again.",
+    "resend": "Send a new code",
+    "codeResent": "New code sent.",
+    "useDifferentEmail": "Use a different email",
+    "tooManyRequests": "Too many tries. Wait a minute and try again."
+  },
+  "age": {
+    "title": "When's your birthday?",
+    "subtitle": "Lock In is for students 18 and older. We keep your birthday private.",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "invalidDate": "Enter a real date.",
+    "acceptTerms": "I'm 18 or older and agree to the Terms",
+    "viewTerms": "Read the Terms",
+    "mustAcceptTerms": "Please accept the Terms to continue.",
+    "confirmTitle": "Is this right?",
+    "confirmBody": "You can't change your birthday later.",
+    "blockedTitle": "Sorry, Lock In is 18+",
+    "blockedBody": "You need to be 18 or older to use Lock In, so this account has been locked. You can delete it from here.",
+    "deleteAccount": "Delete this account"
+  },
+  "home": {
+    "title": "You're in!",
+    "body": "Sign-in works. Profile, classes and avatar steps are next (see ISSUES.md).",
+    "deleteAccount": "Delete my account",
+    "deleteConfirmTitle": "Delete your account?",
+    "deleteConfirmBody": "This permanently deletes your profile, photo, friends and lock-in history. This can't be undone.",
+    "deleteConfirm": "Delete forever"
+  },
+  "terms": {
+    "title": "Terms (draft)",
+    "body": "DRAFT — replace with real terms before launch.\n\n1. You must be 18 or older to use Lock In.\n2. You must sign up with your own university email.\n3. Lock In only shows the building and floor you choose. It never uses your GPS location.\n4. Be kind. Harassment, spam and fake accounts are removed. You can block or report anyone.\n5. You can delete your account at any time from Settings."
+  }
+}

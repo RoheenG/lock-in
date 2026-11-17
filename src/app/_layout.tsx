@@ -1,0 +1,74 @@
+import '@/i18n';
+
+import {
+  Nunito_400Regular,
+  Nunito_600SemiBold,
+  Nunito_700Bold,
+  Nunito_800ExtraBold,
+  useFonts,
+} from '@expo-google-fonts/nunito';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { AuthProvider, useAuth } from '@/features/auth';
+import { colors, fonts } from '@/theme';
+
+void SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+  return (
+    <AuthProvider>
+      <StatusBar style="dark" />
+      <RootNavigator />
+    </AuthProvider>
+  );
+}
+
+/**
+ * Auth gate. Each stage unlocks exactly one part of the app; Expo Router
+ * redirects to the first allowed screen when a guard turns false.
+ * The server enforces the same rules — this is only navigation.
+ */
+function RootNavigator() {
+  const { stage } = useAuth();
+  const { t } = useTranslation();
+  const [fontsLoaded] = useFonts({ Nunito_400Regular, Nunito_600SemiBold, Nunito_700Bold, Nunito_800ExtraBold });
+  const ready = fontsLoaded && stage !== 'loading';
+
+  useEffect(() => {
+    if (ready) void SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null; // splash stays up
+
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: colors.background },
+        headerStyle: { backgroundColor: colors.background },
+        headerTitleStyle: { fontFamily: fonts.bold, color: colors.text },
+        headerTintColor: colors.primary,
+        headerShadowVisible: false,
+      }}
+    >
+      <Stack.Protected guard={stage === 'signedOut'}>
+        <Stack.Screen name="sign-in" />
+        <Stack.Screen name="verify-code" />
+      </Stack.Protected>
+      <Stack.Protected guard={stage === 'ageBlocked'}>
+        <Stack.Screen name="age-blocked" />
+      </Stack.Protected>
+      <Stack.Protected guard={stage === 'needsDob'}>
+        <Stack.Screen name="date-of-birth" />
+      </Stack.Protected>
+      <Stack.Protected guard={stage === 'ready'}>
+        <Stack.Screen name="(app)" />
+      </Stack.Protected>
+      <Stack.Screen name="terms" options={{ presentation: 'modal', headerShown: true, title: t('terms.title') }} />
+    </Stack>
+  );
+}

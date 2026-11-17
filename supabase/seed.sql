@@ -1,0 +1,2 @@
+-- Local-dev-only seed (runs on `supabase db reset`, never in production).
+-- Reference data (school, domain, buildings) lives in migrations instead.

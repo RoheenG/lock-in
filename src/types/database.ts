@@ -1,0 +1,722 @@
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
+export type Database = {
+  public: {
+    Tables: {
+      age_blocked_emails: {
+        Row: {
+          created_at: string;
+          email_sha256: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          email_sha256: string;
+        };
+        Update: {
+          created_at?: string;
+          email_sha256?: string;
+        };
+        Relationships: [];
+      };
+      app_config: {
+        Row: {
+          key: string;
+          value: NonNullable<Json>;
+        };
+        ComputedFields: never;
+        Insert: {
+          key: string;
+          value: NonNullable<Json>;
+        };
+        Update: {
+          key?: string;
+          value?: NonNullable<Json>;
+        };
+        Relationships: [];
+      };
+      blocks: {
+        Row: {
+          blocked_id: string;
+          blocker_id: string;
+          created_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          blocked_id: string;
+          blocker_id: string;
+          created_at?: string;
+        };
+        Update: {
+          blocked_id?: string;
+          blocker_id?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'blocks_blocked_id_fkey';
+            columns: ['blocked_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'blocks_blocker_id_fkey';
+            columns: ['blocker_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      buildings: {
+        Row: {
+          floors: string[];
+          id: string;
+          latitude: number;
+          longitude: number;
+          name: string;
+          needs_verification: boolean;
+          school_id: string;
+          short_name: string;
+          sort_order: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          floors: string[];
+          id?: string;
+          latitude: number;
+          longitude: number;
+          name: string;
+          needs_verification?: boolean;
+          school_id: string;
+          short_name: string;
+          sort_order?: number;
+        };
+        Update: {
+          floors?: string[];
+          id?: string;
+          latitude?: number;
+          longitude?: number;
+          name?: string;
+          needs_verification?: boolean;
+          school_id?: string;
+          short_name?: string;
+          sort_order?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'buildings_school_id_fkey';
+            columns: ['school_id'];
+            isOneToOne: false;
+            referencedRelation: 'schools';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      courses: {
+        Row: {
+          code: string;
+          created_at: string;
+          display_code: string;
+          id: string;
+          school_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          created_at?: string;
+          display_code: string;
+          id?: string;
+          school_id: string;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          display_code?: string;
+          id?: string;
+          school_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'courses_school_id_fkey';
+            columns: ['school_id'];
+            isOneToOne: false;
+            referencedRelation: 'schools';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      friendships: {
+        Row: {
+          addressee_id: string;
+          created_at: string;
+          id: string;
+          requester_id: string;
+          responded_at: string | null;
+          status: Database['public']['Enums']['friendship_status'];
+        };
+        ComputedFields: never;
+        Insert: {
+          addressee_id: string;
+          created_at?: string;
+          id?: string;
+          requester_id: string;
+          responded_at?: string | null;
+          status?: Database['public']['Enums']['friendship_status'];
+        };
+        Update: {
+          addressee_id?: string;
+          created_at?: string;
+          id?: string;
+          requester_id?: string;
+          responded_at?: string | null;
+          status?: Database['public']['Enums']['friendship_status'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'friendships_addressee_id_fkey';
+            columns: ['addressee_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'friendships_requester_id_fkey';
+            columns: ['requester_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      lock_in_sessions: {
+        Row: {
+          building_id: string;
+          course_id: string | null;
+          ended_at: string | null;
+          expires_at: string;
+          floor: string;
+          id: string;
+          note_type: Database['public']['Enums']['session_note_type'] | null;
+          planned_minutes: number;
+          started_at: string;
+          user_id: string;
+          visibility: Database['public']['Enums']['session_visibility'];
+        };
+        ComputedFields: never;
+        Insert: {
+          building_id: string;
+          course_id?: string | null;
+          ended_at?: string | null;
+          expires_at: string;
+          floor: string;
+          id?: string;
+          note_type?: Database['public']['Enums']['session_note_type'] | null;
+          planned_minutes: number;
+          started_at?: string;
+          user_id: string;
+          visibility?: Database['public']['Enums']['session_visibility'];
+        };
+        Update: {
+          building_id?: string;
+          course_id?: string | null;
+          ended_at?: string | null;
+          expires_at?: string;
+          floor?: string;
+          id?: string;
+          note_type?: Database['public']['Enums']['session_note_type'] | null;
+          planned_minutes?: number;
+          started_at?: string;
+          user_id?: string;
+          visibility?: Database['public']['Enums']['session_visibility'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'lock_in_sessions_building_id_fkey';
+            columns: ['building_id'];
+            isOneToOne: false;
+            referencedRelation: 'buildings';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lock_in_sessions_course_id_fkey';
+            columns: ['course_id'];
+            isOneToOne: false;
+            referencedRelation: 'courses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lock_in_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      profile_private: {
+        Row: {
+          accepted_terms_at: string;
+          created_at: string;
+          date_of_birth: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_terms_at: string;
+          created_at?: string;
+          date_of_birth: string;
+          user_id: string;
+        };
+        Update: {
+          accepted_terms_at?: string;
+          created_at?: string;
+          date_of_birth?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'profile_private_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      profiles: {
+        Row: {
+          age_blocked_at: string | null;
+          avatar: NonNullable<Json>;
+          created_at: string;
+          display_name: string | null;
+          id: string;
+          is_suspended: boolean;
+          onboarded_at: string | null;
+          photo_path: string | null;
+          program: string | null;
+          school_id: string;
+          updated_at: string;
+          verified_at: string | null;
+          year: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          age_blocked_at?: string | null;
+          avatar?: NonNullable<Json>;
+          created_at?: string;
+          display_name?: string | null;
+          id: string;
+          is_suspended?: boolean;
+          onboarded_at?: string | null;
+          photo_path?: string | null;
+          program?: string | null;
+          school_id: string;
+          updated_at?: string;
+          verified_at?: string | null;
+          year?: number | null;
+        };
+        Update: {
+          age_blocked_at?: string | null;
+          avatar?: NonNullable<Json>;
+          created_at?: string;
+          display_name?: string | null;
+          id?: string;
+          is_suspended?: boolean;
+          onboarded_at?: string | null;
+          photo_path?: string | null;
+          program?: string | null;
+          school_id?: string;
+          updated_at?: string;
+          verified_at?: string | null;
+          year?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'profiles_school_id_fkey';
+            columns: ['school_id'];
+            isOneToOne: false;
+            referencedRelation: 'schools';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      reports: {
+        Row: {
+          created_at: string;
+          details: string | null;
+          id: string;
+          reason: Database['public']['Enums']['report_reason'];
+          reported_id: string;
+          reporter_id: string | null;
+          reviewed_at: string | null;
+          reviewer_notes: string | null;
+          session_id: string | null;
+          status: Database['public']['Enums']['report_status'];
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          details?: string | null;
+          id?: string;
+          reason: Database['public']['Enums']['report_reason'];
+          reported_id: string;
+          reporter_id?: string | null;
+          reviewed_at?: string | null;
+          reviewer_notes?: string | null;
+          session_id?: string | null;
+          status?: Database['public']['Enums']['report_status'];
+        };
+        Update: {
+          created_at?: string;
+          details?: string | null;
+          id?: string;
+          reason?: Database['public']['Enums']['report_reason'];
+          reported_id?: string;
+          reporter_id?: string | null;
+          reviewed_at?: string | null;
+          reviewer_notes?: string | null;
+          session_id?: string | null;
+          status?: Database['public']['Enums']['report_status'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'reports_reported_id_fkey';
+            columns: ['reported_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reports_reporter_id_fkey';
+            columns: ['reporter_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reports_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
+            referencedRelation: 'lock_in_sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      school_email_domains: {
+        Row: {
+          domain: string;
+          school_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          domain: string;
+          school_id: string;
+        };
+        Update: {
+          domain?: string;
+          school_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'school_email_domains_school_id_fkey';
+            columns: ['school_id'];
+            isOneToOne: false;
+            referencedRelation: 'schools';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      schools: {
+        Row: {
+          created_at: string;
+          id: string;
+          name: string;
+          slug: string;
+          timezone: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          name: string;
+          slug: string;
+          timezone?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          name?: string;
+          slug?: string;
+          timezone?: string;
+        };
+        Relationships: [];
+      };
+      session_invites: {
+        Row: {
+          created_at: string;
+          expires_at: string;
+          from_user: string;
+          id: string;
+          kind: Database['public']['Enums']['invite_kind'];
+          responded_at: string | null;
+          session_id: string | null;
+          status: Database['public']['Enums']['invite_status'];
+          to_user: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          expires_at?: string;
+          from_user: string;
+          id?: string;
+          kind: Database['public']['Enums']['invite_kind'];
+          responded_at?: string | null;
+          session_id?: string | null;
+          status?: Database['public']['Enums']['invite_status'];
+          to_user: string;
+        };
+        Update: {
+          created_at?: string;
+          expires_at?: string;
+          from_user?: string;
+          id?: string;
+          kind?: Database['public']['Enums']['invite_kind'];
+          responded_at?: string | null;
+          session_id?: string | null;
+          status?: Database['public']['Enums']['invite_status'];
+          to_user?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'session_invites_from_user_fkey';
+            columns: ['from_user'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_invites_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
+            referencedRelation: 'lock_in_sessions';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_invites_to_user_fkey';
+            columns: ['to_user'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      user_courses: {
+        Row: {
+          course_id: string;
+          created_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          course_id: string;
+          created_at?: string;
+          user_id: string;
+        };
+        Update: {
+          course_id?: string;
+          created_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_courses_course_id_fkey';
+            columns: ['course_id'];
+            isOneToOne: false;
+            referencedRelation: 'courses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'user_courses_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      add_my_course: {
+        Args: { p_code: string };
+        Returns: {
+          code: string;
+          created_at: string;
+          display_code: string;
+          id: string;
+          school_id: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'courses';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      are_friends: { Args: { a: string; b: string }; Returns: boolean };
+      can_see_user: { Args: { target: string; viewer: string }; Returns: boolean };
+      complete_onboarding: { Args: Record<PropertyKey, never>; Returns: undefined };
+      current_school_id: { Args: Record<PropertyKey, never>; Returns: string };
+      email_sha256: { Args: { p_email: string }; Returns: string };
+      hook_before_user_created: { Args: { event: Json }; Returns: Json };
+      is_active_user: { Args: { uid: string }; Returns: boolean };
+      is_blocked_either_way: { Args: { a: string; b: string }; Returns: boolean };
+      is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };
+      photo_owner: { Args: { p_name: string }; Returns: string };
+      school_for_email: { Args: { p_email: string }; Returns: string };
+      submit_date_of_birth: { Args: { p_accept_terms: boolean; p_date_of_birth: string }; Returns: string };
+    };
+    Enums: {
+      friendship_status: 'pending' | 'accepted' | 'declined';
+      invite_kind: 'invite' | 'join_request';
+      invite_status: 'pending' | 'accepted' | 'declined' | 'cancelled' | 'expired';
+      report_reason:
+        | 'harassment'
+        | 'spam'
+        | 'inappropriate_avatar_or_photo'
+        | 'fake_account'
+        | 'underage'
+        | 'safety_concern'
+        | 'other';
+      report_status: 'open' | 'reviewing' | 'actioned' | 'dismissed';
+      session_note_type: 'silent' | 'together';
+      session_visibility: 'private' | 'friends' | 'classmates';
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>;
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, 'public'>];
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    keyof (DefaultSchema['Tables'] & DefaultSchema['Views']) | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
+      Row: infer R;
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    ? (DefaultSchema['Tables'] & DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Insert: infer I;
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Update: infer U;
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums'] | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
+    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
+    : never;
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    keyof DefaultSchema['CompositeTypes'] | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
+    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
+    : never;
+
+export const Constants = {
+  public: {
+    Enums: {
+      friendship_status: ['pending', 'accepted', 'declined'],
+      invite_kind: ['invite', 'join_request'],
+      invite_status: ['pending', 'accepted', 'declined', 'cancelled', 'expired'],
+      report_reason: [
+        'harassment',
+        'spam',
+        'inappropriate_avatar_or_photo',
+        'fake_account',
+        'underage',
+        'safety_concern',
+        'other',
+      ],
+      report_status: ['open', 'reviewing', 'actioned', 'dismissed'],
+      session_note_type: ['silent', 'together'],
+      session_visibility: ['private', 'friends', 'classmates'],
+    },
+  },
+} as const;

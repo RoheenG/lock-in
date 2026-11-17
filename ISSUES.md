@@ -1,0 +1,172 @@
+# Issues — v1
+
+How to use this file (humans and Claude):
+
+- **Owner** = who does it (`git config user.name`). Only work on your own issues. Set owners
+  before merging the scaffold PR (a suggested split is below).
+- **Status:** `Todo` → `In progress` → `In review` (PR open) → `Done` (merged).
+- Update your row **in the same PR** as the work. Add follow-ups as new rows at the bottom.
+- Branch: `feat/<ID>-<short-name>`. One issue per PR where possible.
+- **BE** = Backend (SQL migrations, RPCs, RLS, Edge Functions). **FE** = Frontend (Expo app).
+- "Needs" = must be merged first (FE can start against the planned RPC signature and wire up
+  once the BE PR merges).
+
+## Board
+
+| ID  | Type | Task                                    | Needs      | Owner  | Branch                         | Status    |
+| --- | ---- | --------------------------------------- | ---------- | ------ | ------------------------------ | --------- |
+| S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude | `claude/brave-hamilton-88jmrp` | In review |
+| B1  | BE   | Lock-in RPCs + expiry job               | —          | TBD    |                                | Todo      |
+| B2  | BE   | Friends RPCs, people search, mutuals    | —          | TBD    |                                | Todo      |
+| B3  | BE   | Invites + join-request RPCs             | B1, B2     | TBD    |                                | Todo      |
+| B4  | BE   | Stats + streak RPCs                     | B1         | TBD    |                                | Todo      |
+| B5  | BE   | Safety RPCs (blocked list, report)      | —          | TBD    |                                | Todo      |
+| B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | TBD    |                                | Todo      |
+| B7  | BE   | Verify uOttawa building coords + floors | —          | TBD    |                                | Todo      |
+| F1  | FE   | Onboarding: details + classes           | —          | TBD    |                                | Todo      |
+| F2  | FE   | Onboarding: optional profile photo      | F1         | TBD    |                                | Todo      |
+| F3  | FE   | Avatar builder (Avataaars)              | F1         | TBD    |                                | Todo      |
+| F4  | FE   | Tab shell + Settings screen             | —          | TBD    |                                | Todo      |
+| F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | TBD    |                                | Todo      |
+| F6  | FE   | Block + report UI                       | B5, F4     | TBD    |                                | Todo      |
+| F7  | FE   | Friends screen + user profile screen    | B2, F6     | TBD    |                                | Todo      |
+| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | TBD    |                                | Todo      |
+| F9  | FE   | Invites screen + in-app alerts          | B3, F7     | TBD    |                                | Todo      |
+| F10 | FE   | Stats screen + profile stats            | B4         | TBD    |                                | Todo      |
+
+**Suggested split (vertical slices = fewer conflicts):**
+
+- **Dev A — "Lock In + Map":** B1, B4, B7, F4, F5, F8, F10
+- **Dev B — "People + Safety":** B2, B3, B5, B6, F1, F2, F3, F6, F7, F9
+
+**Ship order rule:** F6 (block + report) must be merged before F7, F8 or F9 reach testers.
+
+## Details
+
+### S0 — Scaffold (this PR)
+
+Expo SDK 58 + Router + TS strict, theme, i18n, Supabase client, full schema with RLS, auth hook
+(domain check), 18+ DOB flow, age-blocked lock, delete-account Edge Function, docs.
+Verified against a local Supabase stack: hook rejects non-uottawa emails (403), OTP sign-in,
+DOB rules, column protection, Storage folder policies, account deletion incl. photos.
+
+### B1 — Lock-in RPCs + expiry job (BE)
+
+- `start_lock_in(building_id, floor, planned_minutes, visibility, course_id?, note_type?)`:
+  closes any open/expired session (`ended_at = least(now(), expires_at)`), validates
+  `planned_minutes in (60,120,180,240)`, course must be one of the user's courses,
+  `classmates` requires a course, sets `expires_at = now() + planned_minutes`. Returns the row.
+- `end_lock_in()`: `UPDATE … set ended_at = now()` on the open session. **Never DELETE.**
+- `get_campus_activity()`: per building → count + visible people (id, name, avatar, floor, course
+  display code, started_at) using the same visibility rule as RLS. No photos.
+- `pg_cron` hourly job: `ended_at = expires_at` for sessions past expiry (tidy-up only; "active"
+  never depends on it). Enable the `pg_cron` extension in the migration.
+- Test: Realtime delivers the "ended" UPDATE to friends (RLS keeps ended rows visible 10 min).
+
+### B2 — Friends RPCs, people search, mutuals (BE)
+
+- `send_friend_request(user_id)`: same school, no block, both active. If the other person
+  already sent one → accept it. If you were declined → error `request_declined`. If the other
+  person was the one who declined → reset to pending in your direction.
+- `respond_friend_request(id, accept)`: addressee only. `remove_friend(user_id)`.
+- `search_people(query)`: same school, active, not blocked, not suspended, `ilike` on name,
+  limit 20; returns id, name, program, year, avatar, friendship status.
+- `get_mutuals(user_id)`: mutual friends + mutual courses (only if `can_see_user`).
+
+### B3 — Invites + join requests (BE)
+
+- `send_invite(to_user, session_id?)` (friends only), `request_to_join(session_id)` (must be able
+  to see the session), `respond_invite(id, accept)`, `cancel_invite(id)`.
+- Expiry: tied to the session's `expires_at`, else 2 h (trigger already exists). Mark
+  `expired` lazily in reads + in B1's cron job. Rate limit: max 10 pending invites per sender.
+
+### B4 — Stats + streak (BE)
+
+- `get_my_stats()` / `get_user_stats(user_id)` (only if `can_see_user`): total hours, current
+  daily streak and longest streak (days in the school timezone with ≥ 1 session; a session counts
+  `least(coalesce(ended_at, now()), expires_at) - started_at`), hours this week (Mon–Sun),
+  last 7 days per-day minutes, member since.
+
+### B5 — Safety RPCs (BE)
+
+- `get_blocked_users()`: blocker sees id + name + avatar of people they blocked (RLS hides
+  blocked profiles otherwise).
+- `submit_report(reported_id, reason, details?, session_id?)` with a rate limit (e.g. 10/day).
+- Block/unblock already work as plain inserts/deletes on `blocks` (RLS + trigger).
+
+### B6 — RLS test suite + CI (BE)
+
+- pgTAP tests in `supabase/tests/` run by `npx supabase test db`: visibility (friends,
+  classmates-by-course, private, blocked, suspended, age-blocked), column protection,
+  18+ trigger, domain hook, invite expiry, friendship pair uniqueness.
+- Add a GitHub Actions job that runs them with `supabase start`.
+
+### B7 — Verify buildings (BE/data)
+
+- Every building in `20261117000300_seed_uottawa.sql` has `needs_verification = true` and a
+  `TODO(verify)`. Check pin coordinates (main entrance or centre) and the real floor labels
+  (basement / ground naming!). Fix in a **new** migration; set `needs_verification = false`.
+- Add other popular study buildings if wanted (e.g. Health Sciences library, Hamelin, Vanier).
+
+### F1 — Onboarding: details + classes (FE)
+
+- Screens after DOB: name, program, year (1–8) → classes (type "SEG 3102", chips, uses
+  `add_my_course`, delete via `user_courses`) → call `complete_onboarding()`.
+- Add `needsProfile` to `AuthStage` (status.onboarded false) and gate it in `_layout.tsx`.
+
+### F2 — Optional profile photo (FE)
+
+- `expo-image-picker` → resize/compress → upload to `profile-photos/{uid}/avatar-<ts>.jpg` →
+  set `profiles.photo_path`; delete the old file. Skip button. Show via signed URL, profile screen only.
+
+### F3 — Avatar builder (FE)
+
+- `@dicebear/core@9` + `@dicebear/avataaars@9.4.x` + `react-native-svg` (render the SVG string).
+- `AvatarView` (size prop) + builder with tabs: base colour (pastel list from theme), face, hair,
+  outfit, hat, accessory. Store JSON on `profiles.avatar`, e.g.
+  `{ "v": 1, "base": "lavender", "face": "smile", "hair": "bob", "outfit": "hoodie", "hat": null, "accessory": "round" }`.
+  Map our keys → Avataaars options in one file so the JSON stays stable if we change kits.
+- `AvatarStack` (overlapping avatars + "+3") for the map.
+
+### F4 — Tab shell + Settings (FE)
+
+- `(app)` becomes tabs: Map, Lock In, Friends, Me. Settings (from Me): blocked users (F6),
+  terms, about/credits (Avataaars attribution), sign out, **delete account** (move the existing
+  `DeleteAccountButton` here).
+
+### F5 — Lock In screen (FE)
+
+- Building list → floor chips → optional course (my courses) → note (silent / together) →
+  visibility (Private / Friends / Classmates — Classmates disabled without a course) →
+  length (1/2/3/4 h) → big bouncy **Lock In** button (spring + haptics) → live timer + End.
+- Restore the open session on app start. Hide/end locally when `expires_at` passes.
+
+### F6 — Block + report UI (FE)
+
+- Block / unblock from any profile; blocked users list in Settings.
+- Report screen: reason list + details + submit; confirmation. Also reachable from map sheet rows.
+
+### F7 — Friends + profile screen (FE)
+
+- Friends tab: search (B2), incoming/outgoing requests (accept/decline/cancel), friend list.
+- `profile/[id]`: real photo (only here), verified badge, program/year, classes, mutual friends +
+  classes, stats (F10), actions: add friend, invite, block, report.
+
+### F8 — Map + building sheet (FE)
+
+- `react-native-maps`, pastel `customMapStyle` (Android/Google) — check current SDK docs for the
+  iOS provider/style options. Building pins with `AvatarStack` + "Morisset · 5 locked in".
+- Tap → sheet: avatar, name, floor, course, time so far, "ask to join" (F9). **Avatars only.**
+- Realtime subscription on `lock_in_sessions`; drop rows with `ended_at` set or past `expires_at`
+  (local timer). No location permission anywhere.
+
+### F9 — Invites (FE)
+
+- Invite a friend from their profile / your active session; ask to join from the map sheet.
+- Invites screen (received / sent), accept / decline / cancel; in-app banner via Realtime on
+  `session_invites`. Accepting an invite pre-fills the Lock In screen with that building.
+
+### F10 — Stats (FE)
+
+- Stats screen: total hours, current streak, longest streak, this week's hours, 7-day bars,
+  member since. Same numbers on profile screens.
