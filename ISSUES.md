@@ -13,26 +13,26 @@ How to use this file (humans and Claude):
 
 ## Board
 
-| ID  | Type | Task                                    | Needs      | Owner  | Branch                         | Status    |
-| --- | ---- | --------------------------------------- | ---------- | ------ | ------------------------------ | --------- |
-| S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude | `claude/brave-hamilton-88jmrp` | In review |
-| B1  | BE   | Lock-in RPCs + expiry job               | —          | TBD    |                                | Todo      |
-| B2  | BE   | Friends RPCs, people search, mutuals    | —          | TBD    |                                | Todo      |
-| B3  | BE   | Invites + join-request RPCs             | B1, B2     | TBD    |                                | Todo      |
-| B4  | BE   | Stats + streak RPCs                     | B1         | TBD    |                                | Todo      |
-| B5  | BE   | Safety RPCs (blocked list, report)      | —          | TBD    |                                | Todo      |
-| B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | TBD    |                                | Todo      |
-| B7  | BE   | Verify uOttawa building coords + floors | —          | TBD    |                                | Todo      |
-| F1  | FE   | Onboarding: details + classes           | —          | TBD    |                                | Todo      |
-| F2  | FE   | Onboarding: optional profile photo      | F1         | TBD    |                                | Todo      |
-| F3  | FE   | Avatar builder (Avataaars)              | F1         | TBD    |                                | Todo      |
-| F4  | FE   | Tab shell + Settings screen             | —          | TBD    |                                | Todo      |
-| F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | TBD    |                                | Todo      |
-| F6  | FE   | Block + report UI                       | B5, F4     | TBD    |                                | Todo      |
-| F7  | FE   | Friends screen + user profile screen    | B2, F6     | TBD    |                                | Todo      |
-| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | TBD    |                                | Todo      |
-| F9  | FE   | Invites screen + in-app alerts          | B3, F7     | TBD    |                                | Todo      |
-| F10 | FE   | Stats screen + profile stats            | B4         | TBD    |                                | Todo      |
+| ID  | Type | Task                                    | Needs      | Owner  | Branch                | Status |
+| --- | ---- | --------------------------------------- | ---------- | ------ | --------------------- | ------ |
+| S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude | `main` (initial push) | Done   |
+| B1  | BE   | Lock-in RPCs + expiry job               | —          | TBD    |                       | Todo   |
+| B2  | BE   | Friends RPCs, people search, mutuals    | —          | TBD    |                       | Todo   |
+| B3  | BE   | Invites + join-request RPCs             | B1, B2     | TBD    |                       | Todo   |
+| B4  | BE   | Stats + streak RPCs                     | B1         | TBD    |                       | Todo   |
+| B5  | BE   | Safety RPCs (blocked list, report)      | —          | TBD    |                       | Todo   |
+| B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | TBD    |                       | Todo   |
+| B7  | BE   | Verify uOttawa building coords + floors | —          | TBD    |                       | Todo   |
+| F1  | FE   | Onboarding: details + classes           | —          | TBD    |                       | Todo   |
+| F2  | FE   | Onboarding: optional profile photo      | F1         | TBD    |                       | Todo   |
+| F3  | FE   | Avatar builder (Avataaars)              | F1         | TBD    |                       | Todo   |
+| F4  | FE   | Tab shell + Settings screen             | —          | TBD    |                       | Todo   |
+| F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | TBD    |                       | Todo   |
+| F6  | FE   | Block + report UI                       | B5, F4     | TBD    |                       | Todo   |
+| F7  | FE   | Friends screen + user profile screen    | B2, F6     | TBD    |                       | Todo   |
+| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | TBD    |                       | Todo   |
+| F9  | FE   | Invites screen + in-app alerts          | B3, F7     | TBD    |                       | Todo   |
+| F10 | FE   | Stats screen + profile stats            | B4         | TBD    |                       | Todo   |
 
 **Suggested split (vertical slices = fewer conflicts):**
 
@@ -43,7 +43,7 @@ How to use this file (humans and Claude):
 
 ## Details
 
-### S0 — Scaffold (this PR)
+### S0 — Scaffold (done — pushed straight to main as the initial commit)
 
 Expo SDK 58 + Router + TS strict, theme, i18n, Supabase client, full schema with RLS, auth hook
 (domain check), 18+ DOB flow, age-blocked lock, delete-account Edge Function, docs.
