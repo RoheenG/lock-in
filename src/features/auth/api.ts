@@ -20,6 +20,10 @@ export type AuthErrorCode = 'domain_not_allowed' | 'invalid_code' | 'rate_limite
 
 function toAuthErrorCode(error: { status?: number; message?: string; code?: string }): AuthErrorCode {
   if (error.status === 429 || error.code === 'over_email_send_rate_limit') return 'rate_limited';
+  // The `enforce_signup_email` trigger rejects non-university (and blocked) emails while the
+  // user is being created; Supabase Auth reports that as a 500 "Database error saving new user".
+  // (403 is kept for any future Auth hook.)
+  if (error.status === 500 && /database error saving new user/i.test(error.message ?? '')) return 'domain_not_allowed';
   if (error.status === 403 && /university|sign up/i.test(error.message ?? '')) return 'domain_not_allowed';
   if (error.code === 'otp_expired' || /token|otp|expired|invalid/i.test(error.message ?? '')) return 'invalid_code';
   return 'unknown';

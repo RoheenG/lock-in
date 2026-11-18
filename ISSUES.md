@@ -12,27 +12,28 @@ How to use this file (humans and Claude):
 
 ## Board
 
-| ID  | Type | Task                                    | Needs      | Owner      | Branch                    | Status    |
-| --- | ---- | --------------------------------------- | ---------- | ---------- | ------------------------- | --------- |
-| S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude     | `main` (initial push)     | Done      |
-| B1  | BE   | Lock-in RPCs + expiry job               | —          | RoheenG    | `feat/B1-lock-in-rpcs`    | Done      |
-| B2  | BE   | Friends RPCs, people search, mutuals    | —          | RoheenG    | `feat/B2-friends-rpcs`    | Done      |
-| B3  | BE   | Invites + join-request RPCs             | B1, B2     | RoheenG    | `feat/B3-invites-rpcs`    | Done      |
-| B4  | BE   | Stats + streak RPCs                     | B1         | RoheenG    | `feat/B4-stats`           | Done      |
-| B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG | `feat/B5-safety-rpcs`     | Done      |
-| B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | RoheenG    | `feat/B6-rls-tests`       | In review |
-| B7  | BE   | Verify uOttawa building coords + floors | —          | RoheenG    |                           | Todo      |
-| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG | `feat/F1-onboarding`      | Done      |
-| F2  | FE   | Onboarding: optional profile photo      | F1         | Younes-SEG | `feat/F2-profile-photo`   | Done      |
-| F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG | `feat/F3-avatar-builder`  | Done      |
-| F4  | FE   | Tab shell + Settings screen             | —          | RoheenG    | `feat/F4-tabs-settings`   | Done      |
-| F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`  | Done      |
-| F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG | `feat/F6-block-report`    | Done      |
-| F7  | FE   | Friends screen + user profile screen    | B2, F6     | Younes-SEG |                           | Todo      |
-| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    | `feat/F8-map`             | Done      |
-| F9  | FE   | Invites screen + in-app alerts          | B3, F7     | Younes-SEG |                           | Todo      |
-| F10 | FE   | Stats screen + profile stats            | B4         | RoheenG    | `feat/F10-stats-screen`   | Done      |
-| R1  | BE   | Google Maps API key for Android builds  | F8         | RoheenG    | `feat/R1-google-maps-key` | Done      |
+| ID  | Type | Task                                         | Needs      | Owner      | Branch                    | Status    |
+| --- | ---- | -------------------------------------------- | ---------- | ---------- | ------------------------- | --------- |
+| S0  | Both | Scaffold, docs, schema, sign-in + 18+        | —          | Claude     | `main` (initial push)     | Done      |
+| B1  | BE   | Lock-in RPCs + expiry job                    | —          | RoheenG    | `feat/B1-lock-in-rpcs`    | Done      |
+| B2  | BE   | Friends RPCs, people search, mutuals         | —          | RoheenG    | `feat/B2-friends-rpcs`    | Done      |
+| B3  | BE   | Invites + join-request RPCs                  | B1, B2     | RoheenG    | `feat/B3-invites-rpcs`    | Done      |
+| B4  | BE   | Stats + streak RPCs                          | B1         | RoheenG    | `feat/B4-stats`           | Done      |
+| B5  | BE   | Safety RPCs (blocked list, report)           | —          | Younes-SEG | `feat/B5-safety-rpcs`     | Done      |
+| B6  | BE   | RLS test suite (pgTAP) + CI job              | —          | RoheenG    | `feat/B6-rls-tests`       | In review |
+| B7  | BE   | Verify uOttawa building coords + floors      | —          | RoheenG    |                           | Todo      |
+| F1  | FE   | Onboarding: details + classes                | —          | Younes-SEG | `feat/F1-onboarding`      | Done      |
+| F2  | FE   | Onboarding: optional profile photo           | F1         | Younes-SEG | `feat/F2-profile-photo`   | Done      |
+| F3  | FE   | Avatar builder (Avataaars)                   | F1         | Younes-SEG | `feat/F3-avatar-builder`  | Done      |
+| F4  | FE   | Tab shell + Settings screen                  | —          | RoheenG    | `feat/F4-tabs-settings`   | Done      |
+| F5  | FE   | Lock In screen (picker, timer, end)          | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`  | Done      |
+| F6  | FE   | Block + report UI                            | B5, F4     | Younes-SEG | `feat/F6-block-report`    | Done      |
+| F7  | FE   | Friends screen + user profile screen         | B2, F6     | Younes-SEG |                           | Todo      |
+| F8  | FE   | Map + building sheet (live)                  | B1, F3, F6 | RoheenG    | `feat/F8-map`             | Done      |
+| F9  | FE   | Invites screen + in-app alerts               | B3, F7     | Younes-SEG |                           | Todo      |
+| F10 | FE   | Stats screen + profile stats                 | B4         | RoheenG    | `feat/F10-stats-screen`   | Done      |
+| R1  | BE   | Google Maps API key for Android builds       | F8         | RoheenG    | `feat/R1-google-maps-key` | Done      |
+| H1  | BE   | Sign-up email trigger (hook broke on hosted) | —          | RoheenG    | `fix/domain-trigger`      | In review |
 
 **Split (vertical slices = fewer conflicts):**
 
@@ -261,6 +262,12 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   into the profile screen.
 
 ## Notes between devs
+
+- **H1 (hotfix, both devs):** the "Before User Created" Auth hook failed on the hosted project
+  (`25P01 SET LOCAL can only be used in transaction blocks`) and was deleted. The rule now lives
+  in the `enforce_signup_email` BEFORE INSERT trigger on `auth.users`; the hook function is
+  dropped. Never re-add the hook. The app maps Auth's `500 Database error saving new user` to
+  "Use your university email".
 
 - **B3 → F9 (Younes-SEG):** use `@/features/invites` — `sendInvite(friendId, mySessionId?)`,
   `requestToJoin(sessionId)` (map sheet rows have `session_id`), `respondToInvite` (returns the

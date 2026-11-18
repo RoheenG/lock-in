@@ -17,7 +17,7 @@
     "emailHint": "Only verified university emails ({{domains}}).",
     "sendCode": "Send me a code",
     "invalidEmail": "Enter a valid email address.",
-    "domainNotAllowed": "Lock In is only open to {{domains}} emails for now.",
+    "domainNotAllowed": "Use your university email ({{domains}}).",
     "codeTitle": "Check your inbox",
     "codeSubtitle": "We sent a {{length}}-digit code to {{email}}.",
     "codeLabel": "Code",
@@ -68,16 +68,34 @@
     "reasonLabel": "What's wrong?",
     "pickReason": "Pick what's wrong.",
     "reasons": {
-      "safety_concern": { "title": "I feel unsafe", "hint": "Threats, stalking, or anything that worries you." },
-      "harassment": { "title": "Harassment or bullying", "hint": "Unwanted messages, insults or pressure." },
-      "underage": { "title": "They might be under 18", "hint": "Lock In is 18+ only." },
+      "safety_concern": {
+        "title": "I feel unsafe",
+        "hint": "Threats, stalking, or anything that worries you."
+      },
+      "harassment": {
+        "title": "Harassment or bullying",
+        "hint": "Unwanted messages, insults or pressure."
+      },
+      "underage": {
+        "title": "They might be under 18",
+        "hint": "Lock In is 18+ only."
+      },
       "inappropriate_avatar_or_photo": {
         "title": "Inappropriate photo or avatar",
         "hint": "Nudity, hate symbols or offensive content."
       },
-      "fake_account": { "title": "Fake account", "hint": "Pretending to be someone else or not a student." },
-      "spam": { "title": "Spam", "hint": "Ads, scams or repeated junk." },
-      "other": { "title": "Something else", "hint": "Tell us below." }
+      "fake_account": {
+        "title": "Fake account",
+        "hint": "Pretending to be someone else or not a student."
+      },
+      "spam": {
+        "title": "Spam",
+        "hint": "Ads, scams or repeated junk."
+      },
+      "other": {
+        "title": "Something else",
+        "hint": "Tell us below."
+      }
     },
     "detailsLabel": "Details (optional)",
     "detailsHint": "What happened? Up to {{max}} characters.",

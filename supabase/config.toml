@@ -297,10 +297,12 @@ max_frequency = "5s"
 # inactivity_timeout = "8h"
 
 # This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
-# Lock In: only allowed university email domains can sign up (see migrations).
-[auth.hook.before_user_created]
-enabled = true
-uri = "pg-functions://postgres/public/hook_before_user_created"
+# Lock In: NOT used. The university-email rule is enforced by the BEFORE INSERT trigger
+# `enforce_signup_email` on auth.users (see migrations): the Postgres hook failed on hosted
+# Supabase with "SET LOCAL can only be used in transaction blocks".
+# [auth.hook.before_user_created]
+# enabled = true
+# uri = "pg-functions://postgres/auth/before-user-created-hook"
 
 # This hook runs before a token is issued and allows you to add additional claims based on the authentication method used.
 # [auth.hook.custom_access_token]
