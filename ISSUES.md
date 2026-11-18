@@ -22,9 +22,9 @@ How to use this file (humans and Claude):
 | B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG | `feat/B5-safety-rpcs`     | Done      |
 | B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                           | Todo      |
 | B7  | BE   | Verify uOttawa building coords + floors | —          | RoheenG    |                           | Todo      |
-| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG |                           | Todo      |
+| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG | `feat/F1-onboarding`      | In review |
 | F2  | FE   | Onboarding: optional profile photo      | F1         | Younes-SEG |                           | Todo      |
-| F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG |                           | Todo      |
+| F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG | `feat/F3-avatar-builder`  | In review |
 | F4  | FE   | Tab shell + Settings screen             | —          | RoheenG    | `feat/F4-tabs-settings`   | Done      |
 | F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`  | Done      |
 | F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG | `feat/F6-block-report`    | In review |
@@ -131,6 +131,11 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 - Screens after DOB: name, program, year (1–8) → classes (type "SEG 3102", chips, uses
   `add_my_course`, delete via `user_courses`) → call `complete_onboarding()`.
 - Add `needsProfile` to `AuthStage` (status.onboarded false) and gate it in `_layout.tsx`.
+- **Built:** stage `needsProfile` → routes `/about-you` (name, program, year chips) and
+  `/your-classes` (course-code chips, add/remove, Finish → `complete_onboarding()`, gate opens
+  the map). Classes are optional. Code in `src/features/onboarding/`. No schema change.
+- F3 added the avatar step (`/your-avatar`), which now calls `completeOnboarding()`. F2 (photo)
+  goes between `/your-classes` and `/your-avatar`.
 
 ### F2 — Optional profile photo (FE)
 
@@ -145,6 +150,16 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   `{ "v": 1, "base": "lavender", "face": "smile", "hair": "bob", "outfit": "hoodie", "hat": null, "accessory": "round" }`.
   Map our keys → Avataaars options in one file so the JSON stays stable if we change kits.
 - `AvatarStack` (overlapping avatars + "+3") for the map.
+- **Built:** `src/features/avatar/`. JSON v1 =
+  `{ v, base, skin, face, hair, hairColor, outfit, outfitColor, hat, accessory }` (our keys;
+  `config.ts` lists them, `parseAvatar()` turns anything — incl. `{}` — into a valid avatar).
+  `render.ts` is the only file that knows Avataaars (no randomness, cached SVGs). Colours in
+  `avatarColors` in `tokens.ts`. `AvatarView` (avatar, size, label?) · `AvatarBuilder`
+  (live preview + tabs: Colours, Face, Hair, Outfit, Hat, Glasses; tiles preview each choice).
+  Onboarding step `/your-avatar` (Finish) and `/(app)/edit-avatar` (change it later).
+- **For RoheenG (not done here, your files):** swap `MiniAvatar`'s body for
+  `<AvatarView avatar={avatar} size={size} />` (props match, `AvatarStack` keeps working), and
+  add a "Your avatar" row on the Me tab → `router.push('/edit-avatar')`.
 
 ### F4 — Tab shell + Settings (FE)
 
@@ -171,8 +186,8 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   `BlockedUsersList`). Routes `/(app)/report` (params `userId`, `name`, `sessionId?`) and
   `/(app)/blocked-users`. Settings has a "Privacy & safety → Blocked users" row; every map
   sheet row (not yours) has "⋯". Block asks first, then the map refetches.
-- Follow-ups: show avatars in the blocked list once F3 (`AvatarView`) merges; verify the
-  uOttawa Protection Services number in `safety.emergency` before launch.
+- Blocked list shows avatars (`AvatarView`). Follow-up: verify the uOttawa Protection
+  Services number in `safety.emergency` before launch.
 
 ### F7 — Friends + profile screen (FE)
 
