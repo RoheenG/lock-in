@@ -12,26 +12,26 @@ How to use this file (humans and Claude):
 
 ## Board
 
-| ID  | Type | Task                                    | Needs      | Owner      | Branch                | Status |
-| --- | ---- | --------------------------------------- | ---------- | ---------- | --------------------- | ------ |
-| S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude     | `main` (initial push) | Done   |
-| B1  | BE   | Lock-in RPCs + expiry job               | —          | RoheenG    |                       | Todo   |
-| B2  | BE   | Friends RPCs, people search, mutuals    | —          | Younes-SEG |                       | Todo   |
-| B3  | BE   | Invites + join-request RPCs             | B1, B2     | Younes-SEG |                       | Todo   |
-| B4  | BE   | Stats + streak RPCs                     | B1         | RoheenG    |                       | Todo   |
-| B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG |                       | Todo   |
-| B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                       | Todo   |
-| B7  | BE   | Verify uOttawa building coords + floors | —          | RoheenG    |                       | Todo   |
-| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG |                       | Todo   |
-| F2  | FE   | Onboarding: optional profile photo      | F1         | Younes-SEG |                       | Todo   |
-| F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG |                       | Todo   |
-| F4  | FE   | Tab shell + Settings screen             | —          | RoheenG    |                       | Todo   |
-| F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | RoheenG    |                       | Todo   |
-| F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG |                       | Todo   |
-| F7  | FE   | Friends screen + user profile screen    | B2, F6     | Younes-SEG |                       | Todo   |
-| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    |                       | Todo   |
-| F9  | FE   | Invites screen + in-app alerts          | B3, F7     | Younes-SEG |                       | Todo   |
-| F10 | FE   | Stats screen + profile stats            | B4         | RoheenG    |                       | Todo   |
+| ID  | Type | Task                                    | Needs      | Owner      | Branch                 | Status    |
+| --- | ---- | --------------------------------------- | ---------- | ---------- | ---------------------- | --------- |
+| S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude     | `main` (initial push)  | Done      |
+| B1  | BE   | Lock-in RPCs + expiry job               | —          | RoheenG    | `feat/B1-lock-in-rpcs` | In review |
+| B2  | BE   | Friends RPCs, people search, mutuals    | —          | Younes-SEG |                        | Todo      |
+| B3  | BE   | Invites + join-request RPCs             | B1, B2     | Younes-SEG |                        | Todo      |
+| B4  | BE   | Stats + streak RPCs                     | B1         | RoheenG    |                        | Todo      |
+| B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG |                        | Todo      |
+| B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                        | Todo      |
+| B7  | BE   | Verify uOttawa building coords + floors | —          | RoheenG    |                        | Todo      |
+| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG |                        | Todo      |
+| F2  | FE   | Onboarding: optional profile photo      | F1         | Younes-SEG |                        | Todo      |
+| F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG |                        | Todo      |
+| F4  | FE   | Tab shell + Settings screen             | —          | RoheenG    |                        | Todo      |
+| F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | RoheenG    |                        | Todo      |
+| F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG |                        | Todo      |
+| F7  | FE   | Friends screen + user profile screen    | B2, F6     | Younes-SEG |                        | Todo      |
+| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    |                        | Todo      |
+| F9  | FE   | Invites screen + in-app alerts          | B3, F7     | Younes-SEG |                        | Todo      |
+| F10 | FE   | Stats screen + profile stats            | B4         | RoheenG    |                        | Todo      |
 
 **Split (vertical slices = fewer conflicts):**
 
@@ -61,6 +61,11 @@ DOB rules, column protection, Storage folder policies, account deletion incl. ph
 - `pg_cron` hourly job: `ended_at = expires_at` for sessions past expiry (tidy-up only; "active"
   never depends on it). Enable the `pg_cron` extension in the migration.
 - Test: Realtime delivers the "ended" UPDATE to friends (RLS keeps ended rows visible 10 min).
+- **Built** (`20261118000100_lock_in_rpcs.sql`): `start_lock_in`, `end_lock_in`, view
+  `campus_activity` (security invoker — RLS decides; name + avatar, never photo),
+  `close_expired_lock_ins()` on `pg_cron` hourly at :07 (also expires pending invites).
+  App side: `src/features/lockin/api.ts` (`startLockIn`, `endLockIn`, `fetchMyActiveSession`,
+  `fetchBuildings`, `fetchCampusActivity`, `subscribeToLockIns`, `isSessionActive`).
 
 ### B2 — Friends RPCs, people search, mutuals (BE)
 
@@ -169,3 +174,16 @@ DOB rules, column protection, Storage folder policies, account deletion incl. ph
 
 - Stats screen: total hours, current streak, longest streak, this week's hours, 7-day bars,
   member since. Same numbers on profile screens.
+
+## Notes between devs
+
+- **B1 → B3 (Younes-SEG):** `end_lock_in()` does not touch `session_invites`. Invites tied to a
+  session keep `expires_at` = the session's planned expiry, so after an early End they stay
+  `pending` until then. Suggest B3 cancels/expires pending invites for that session when it ends
+  (e.g. a trigger on `lock_in_sessions` when `ended_at` is set). The hourly job already marks
+  invites past `expires_at` as `expired`.
+- **B1 → F5/F8 testing before F1 lands:** `start_lock_in` requires an onboarded user. Until the
+  onboarding screens exist, onboard yourself locally in the SQL editor / psql (local DB only):
+  `update profiles set display_name = 'Me', program = 'SEG', year = 3, onboarded_at = now() where id = '<your user id>';`
+- **Realtime + local dev:** right after `npm run db:reset`, Realtime needs a few seconds to warm
+  up before it delivers changes.

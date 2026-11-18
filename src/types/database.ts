@@ -399,6 +399,13 @@ export type Database = {
             foreignKeyName: 'reports_session_id_fkey';
             columns: ['session_id'];
             isOneToOne: false;
+            referencedRelation: 'campus_activity';
+            referencedColumns: ['session_id'];
+          },
+          {
+            foreignKeyName: 'reports_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
             referencedRelation: 'lock_in_sessions';
             referencedColumns: ['id'];
           },
@@ -500,6 +507,13 @@ export type Database = {
             foreignKeyName: 'session_invites_session_id_fkey';
             columns: ['session_id'];
             isOneToOne: false;
+            referencedRelation: 'campus_activity';
+            referencedColumns: ['session_id'];
+          },
+          {
+            foreignKeyName: 'session_invites_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
             referencedRelation: 'lock_in_sessions';
             referencedColumns: ['id'];
           },
@@ -548,7 +562,46 @@ export type Database = {
       };
     };
     Views: {
-      [_ in never]: never;
+      campus_activity: {
+        Row: {
+          avatar: NonNullable<Json>;
+          building_id: string;
+          course_display_code: string | null;
+          course_id: string | null;
+          display_name: string | null;
+          expires_at: string;
+          floor: string;
+          note_type: Database['public']['Enums']['session_note_type'] | null;
+          session_id: string;
+          started_at: string;
+          user_id: string;
+          visibility: Database['public']['Enums']['session_visibility'];
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: 'lock_in_sessions_building_id_fkey';
+            columns: ['building_id'];
+            isOneToOne: false;
+            referencedRelation: 'buildings';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lock_in_sessions_course_id_fkey';
+            columns: ['course_id'];
+            isOneToOne: false;
+            referencedRelation: 'courses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lock_in_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Functions: {
       add_my_course: {
@@ -569,15 +622,67 @@ export type Database = {
       };
       are_friends: { Args: { a: string; b: string }; Returns: boolean };
       can_see_user: { Args: { target: string; viewer: string }; Returns: boolean };
+      close_expired_lock_ins: { Args: Record<PropertyKey, never>; Returns: undefined };
       complete_onboarding: { Args: Record<PropertyKey, never>; Returns: undefined };
       current_school_id: { Args: Record<PropertyKey, never>; Returns: string };
       email_sha256: { Args: { p_email: string }; Returns: string };
+      end_lock_in: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          building_id: string;
+          course_id: string | null;
+          ended_at: string | null;
+          expires_at: string;
+          floor: string;
+          id: string;
+          note_type: Database['public']['Enums']['session_note_type'] | null;
+          planned_minutes: number;
+          started_at: string;
+          user_id: string;
+          visibility: Database['public']['Enums']['session_visibility'];
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'lock_in_sessions';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       hook_before_user_created: { Args: { event: Json }; Returns: Json };
       is_active_user: { Args: { uid: string }; Returns: boolean };
       is_blocked_either_way: { Args: { a: string; b: string }; Returns: boolean };
       is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };
       photo_owner: { Args: { p_name: string }; Returns: string };
       school_for_email: { Args: { p_email: string }; Returns: string };
+      start_lock_in: {
+        Args: {
+          p_building_id: string;
+          p_course_id?: string;
+          p_floor: string;
+          p_note_type?: Database['public']['Enums']['session_note_type'];
+          p_planned_minutes: number;
+          p_visibility: Database['public']['Enums']['session_visibility'];
+        };
+        Returns: {
+          building_id: string;
+          course_id: string | null;
+          ended_at: string | null;
+          expires_at: string;
+          floor: string;
+          id: string;
+          note_type: Database['public']['Enums']['session_note_type'] | null;
+          planned_minutes: number;
+          started_at: string;
+          user_id: string;
+          visibility: Database['public']['Enums']['session_visibility'];
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'lock_in_sessions';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       submit_date_of_birth: { Args: { p_accept_terms: boolean; p_date_of_birth: string }; Returns: string };
     };
     Enums: {
