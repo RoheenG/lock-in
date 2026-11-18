@@ -90,3 +90,8 @@ export const motion = {
   pressScale: 0.94,
   bounce: { friction: 4, tension: 160 },
 } as const;
+
+/** Fixed component sizes. */
+export const sizes = {
+  lockInButton: 200,
+} as const;

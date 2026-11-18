@@ -68,5 +68,51 @@
     "deleteConfirmTitle": "Delete your account?",
     "deleteConfirmBody": "This permanently deletes your profile, photo, friends and lock-in history. This can't be undone.",
     "deleteConfirm": "Delete forever"
+  },
+  "lockIn": {
+    "title": "Where are you studying?",
+    "activeTitle": "You're locked in ✨",
+    "button": "Lock In",
+    "building": "Building",
+    "floor": "Floor",
+    "floorLabel": "Floor {{floor}}",
+    "course": "Course (optional)",
+    "noCourse": "None",
+    "note": "Vibe (optional)",
+    "noNote": "None",
+    "noteType": {
+      "silent": "🤫 Silent study",
+      "together": "🤝 Working together"
+    },
+    "whoCanSee": "Who can see me",
+    "visibility": {
+      "private": "Just me",
+      "friends": "Friends",
+      "classmates": "Classmates"
+    },
+    "visibilityHint": {
+      "private": "Private: just a timer for you. Nobody else sees this session.",
+      "friends": "Your friends can see your building and floor.",
+      "classmates": "Your friends, plus people enrolled in this course, can see your building and floor."
+    },
+    "length": "How long",
+    "hours_one": "{{count}} h",
+    "hours_other": "{{count}} h",
+    "pickPlace": "Pick a building and floor first.",
+    "lockedInAt": "Locked in at",
+    "elapsed": "Locked in for {{time}}",
+    "endsAt": "Ends automatically at {{time}} · {{left}} left",
+    "end": "End session",
+    "autoEnded": "Your last session ended automatically. Nice work!",
+    "errors": {
+      "not_allowed": "Finish setting up your profile before locking in.",
+      "invalid_session_length": "Pick 1, 2, 3 or 4 hours.",
+      "invalid_visibility": "Choose who can see you.",
+      "classmates_needs_course": "Pick a course to share with classmates.",
+      "not_enrolled_in_course": "You're not in that course anymore. Pick another one.",
+      "invalid_floor": "That floor doesn't exist in this building.",
+      "building_not_in_school": "That building isn't on your campus.",
+      "unknown": "Something went wrong. Please try again."
+    }
   }
 }
