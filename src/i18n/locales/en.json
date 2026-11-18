@@ -141,6 +141,17 @@
     "optionLabel": "{{part}} {{n}} of {{total}}",
     "hairUnderHat": "Your hat covers your hair. Pick \"None\" under Hat to show it."
   },
+  "photo": {
+    "title": "Add a profile photo?",
+    "subtitle": "Optional. It only shows on your profile, never on the map. Friends see your avatar there instead.",
+    "yourPhoto": "Your profile photo",
+    "noPhoto": "No photo",
+    "choose": "Choose a photo",
+    "change": "Change photo",
+    "remove": "Remove photo",
+    "skip": "Skip for now",
+    "failed": "Couldn't save your photo. Please try again."
+  },
   "terms": {
     "title": "Terms (draft)",
     "body": "DRAFT — replace with real terms before launch.\n\n1. You must be 18 or older to use Lock In.\n2. You must sign up with your own university email.\n3. Lock In only shows the building and floor you choose. It never uses your GPS location.\n4. Be kind. Harassment, spam and fake accounts are removed. You can block or report anyone.\n5. You can delete your account at any time from Settings."

@@ -27,6 +27,14 @@
       "expo-font",
       "expo-localization",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Lock In uses your photo library so you can pick a profile photo. It's only shown on your profile.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",

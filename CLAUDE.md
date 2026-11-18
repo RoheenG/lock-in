@@ -71,12 +71,13 @@ src/
     _layout.tsx        Providers, fonts, auth gate (Stack.Protected by AuthStage)
     index.tsx          "/" — redirects each AuthStage to its home (features/auth/stages.ts)
     sign-in.tsx  verify-code.tsx  date-of-birth.tsx  age-blocked.tsx  terms.tsx
-    about-you.tsx  your-classes.tsx  your-avatar.tsx   Onboarding (stage needsProfile)
+    about-you  your-classes  your-photo  your-avatar   Onboarding (stage needsProfile)
     (app)/             Signed-in app (Stack): settings, about, edit-avatar, report, blocked-users…
       (tabs)/          Tab bar: map.tsx, lock-in.tsx, friends.tsx, me.tsx
   components/ui/       Shared, small, theme-only components (AppText, Button, TextField…)
   features/<name>/     One folder per feature: api.ts (Supabase calls), hooks, components
     auth/              AuthProvider, sign-in/OTP, DOB, delete account
+    photo/             real profile photo (private bucket, signed URLs, profile screen only)
     safety/            block / unblock / report (PersonMenuButton, ReportForm, BlockedUsersList)
     onboarding/        name, program, year, classes, avatar step → complete_onboarding()
     avatar/            avatar JSON (config.ts), Avataaars mapping (render.ts), AvatarView, builder
