@@ -273,6 +273,10 @@
     "lockedInCount_other": "{{count}} locked in",
     "nobodyHere": "Nobody you can see is here right now. Be the first!",
     "you": "You",
-    "timeSoFar": "{{time}}"
+    "timeSoFar": "{{time}}",
+    "clusterLabel_one": "{{names}} · {{count}} locked in",
+    "clusterLabel_other": "{{names}} · {{count}} locked in",
+    "clusterBuildings_one": "{{count}} building",
+    "clusterBuildings_other": "{{count}} buildings"
   }
 }
