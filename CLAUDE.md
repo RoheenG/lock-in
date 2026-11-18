@@ -71,6 +71,7 @@ src/
   components/ui/       Shared, small, theme-only components (AppText, Button, TextField…)
   features/<name>/     One folder per feature: api.ts (Supabase calls), hooks, components
     auth/              AuthProvider, sign-in/OTP, DOB, delete account
+    lockin/            start/end lock-in, buildings, campus activity (map) + Realtime
   lib/                 supabase.ts (typed client), config.ts, dates.ts
   theme/               tokens.ts — ALL colours, spacing, radii, fonts, motion
   i18n/                index.ts + locales/en.json — ALL user-facing text
