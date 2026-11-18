@@ -10,6 +10,7 @@ export default function MeTab() {
     <Screen centered={false}>
       <AppText variant="title">{t('tabs.me')}</AppText>
       <ListGroup>
+        <ListRow icon="happy-outline" label={t('avatar.editTitle')} onPress={() => router.push('/edit-avatar')} />
         <ListRow icon="stats-chart-outline" label={t('stats.title')} onPress={() => router.push('/stats')} />
         <ListRow icon="settings-outline" label={t('settings.title')} onPress={() => router.push('/settings')} />
       </ListGroup>

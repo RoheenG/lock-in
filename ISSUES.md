@@ -190,7 +190,7 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   `avatarColors` in `tokens.ts`. `AvatarView` (avatar, size, label?) · `AvatarBuilder`
   (live preview + tabs: Colours, Face, Hair, Outfit, Hat, Glasses; tiles preview each choice).
   Onboarding step `/your-avatar` (Finish) and `/(app)/edit-avatar` (change it later).
-- **For RoheenG (not done here, your files):** swap `MiniAvatar`'s body for
+- **For RoheenG — done 2026-11-18 (`feat/F8-real-avatars`):** swap `MiniAvatar`'s body for
   `<AvatarView avatar={avatar} size={size} />` (props match, `AvatarStack` keeps working), and
   add a "Your avatar" row on the Me tab → `router.push('/edit-avatar')`.
 
@@ -288,7 +288,8 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   `removeFriend`, `fetchMyFriends`, `fetchFriendRequests`, `fetchMutuals`) with typed error codes
   (`FriendsError.code`). Show `request_sent` as "Requested" — it also covers a private decline.
 
-- **F8 → F3/F6/F9 (Younes-SEG):** the map uses a temporary `MiniAvatar` (initials on the
+- **F8 → F3/F6/F9 (Younes-SEG):** ~~the map uses a temporary `MiniAvatar`~~ — done: the map now
+  uses F3's `AvatarView` (2026-11-18). Earlier note: (initials on the
   avatar's `base` colour) in `src/features/lockin/components/MiniAvatar.tsx` — swap its body
   for your `AvatarView` when F3 lands (props `avatar`, `name`, `size`). `BuildingSheet.tsx` has
   a comment where "Ask to join" (F9) and "Report" (F6) go on each row.

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, StyleSheet, type LayoutChangeEvent } from 'react-native';
 import MapView, { Marker, type Region } from 'react-native-maps';
 import { useTranslation } from 'react-i18next';
@@ -38,6 +38,9 @@ export function CampusMap({
   const [region, setRegion] = useState<Region>(CAMPUS_FALLBACK);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const fitted = useRef(false);
+  // Android snapshots custom markers; let them redraw briefly after their content changes so
+  // the avatar SVGs are captured, then stop tracking to keep panning smooth.
+  const [tracking, setTracking] = useState(true);
 
   const fit = (items: BuildingActivity[], animated: boolean) => {
     if (items.length === 0) return;
@@ -63,6 +66,15 @@ export function CampusMap({
       mapSizes.pinGap,
     ).map((c) => ({ ...c, members: c.ids.map((id) => byId.get(id)).filter((a): a is BuildingActivity => !!a) }));
   }, [activity, region, size, t]);
+
+  const contentKey =
+    clusters.map((c) => c.ids.join('+') + ':' + c.members.length).join('|') +
+    activity.map((a) => a.people.map((p) => p.session_id).join(',')).join('|');
+  useEffect(() => {
+    setTracking(true);
+    const id = setTimeout(() => setTracking(false), mapSizes.markerRedrawMs);
+    return () => clearTimeout(id);
+  }, [contentKey]);
 
   return (
     <MapView
@@ -91,7 +103,7 @@ export function CampusMap({
             key={`${c.ids.join('+')}:${c.members.flatMap((m) => m.people.map((p) => p.session_id)).join(',')}`}
             coordinate={c.coordinate}
             onPress={() => (only ? onSelect(only) : fit(c.members, true))}
-            tracksViewChanges={false}
+            tracksViewChanges={tracking}
             accessibilityLabel={only ? only.building.name : clusterLabel(t, c.members)}
           >
             {only ? (
