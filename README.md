@@ -99,7 +99,8 @@ never commit it, and never put the service role key in it.
 npm start
 ```
 
-Scan the QR code with the Camera app (iOS) or Expo Go (Android). Phone and computer must be on
+Scan the QR code with the Camera app (iOS) or Expo Go (Android). The map works in Expo Go
+with no API key (a Google Maps key is only needed for real Android builds — ISSUES.md R1). Phone and computer must be on
 the same network (or run `npx expo start --tunnel`).
 
 ## Daily workflow

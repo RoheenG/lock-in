@@ -6,7 +6,8 @@
     "cancel": "Cancel",
     "signOut": "Sign out",
     "loading": "Loading…",
-    "tryAgain": "Something went wrong. Please try again."
+    "tryAgain": "Something went wrong. Please try again.",
+    "close": "Close"
   },
   "auth": {
     "welcomeTitle": "Lock in with your people",
@@ -135,5 +136,17 @@
     "hoursShort_one": "{{count}} h",
     "hoursShort_other": "{{count}} h",
     "hoursMinutesShort": "{{h}} h {{m}} min"
+  },
+  "map": {
+    "title": "Who's locking in",
+    "campusCount_one": "{{count}} person locked in on campus",
+    "campusCount_other": "{{count}} people locked in on campus",
+    "pinLabel_one": "{{name}} · {{count}} locked in",
+    "pinLabel_other": "{{name}} · {{count}} locked in",
+    "lockedInCount_one": "{{count}} locked in",
+    "lockedInCount_other": "{{count}} locked in",
+    "nobodyHere": "Nobody you can see is here right now. Be the first!",
+    "you": "You",
+    "timeSoFar": "{{time}}"
   }
 }

@@ -29,9 +29,10 @@ How to use this file (humans and Claude):
 | F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | RoheenG    | `feat/F5-lock-in-screen` | In review |
 | F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG |                          | Todo      |
 | F7  | FE   | Friends screen + user profile screen    | B2, F6     | Younes-SEG |                          | Todo      |
-| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    |                          | Todo      |
+| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    | `feat/F8-map`            | In review |
 | F9  | FE   | Invites screen + in-app alerts          | B3, F7     | Younes-SEG |                          | Todo      |
 | F10 | FE   | Stats screen + profile stats            | B4         | RoheenG    | `feat/F10-stats-screen`  | In review |
+| R1  | BE   | Google Maps API key for Android builds  | F8         | RoheenG    |                          | Todo      |
 
 **Split (vertical slices = fewer conflicts):**
 
@@ -179,6 +180,18 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 - Tap → sheet: avatar, name, floor, course, time so far, "ask to join" (F9). **Avatars only.**
 - Realtime subscription on `lock_in_sessions`; drop rows with `ended_at` set or past `expires_at`
   (local timer). No location permission anywhere.
+- **Built:** `src/app/(app)/(tabs)/map.tsx` + `src/features/lockin/` (`useCampusActivity`,
+  `CampusMap` native / `CampusMap.web` list fallback, `BuildingPin`, `AvatarStack`,
+  `BuildingSheet`, temporary `MiniAvatar`). Pastel style in `src/theme/mapStyle.ts` (Android;
+  iOS uses Apple's `mutedStandard`). Realtime refetch (debounced) + 15 s expiry tick.
+- **Before testers:** F6 must merge (ship-order rule), F3's `AvatarView` should replace
+  `MiniAvatar`, and F9 adds "Ask to join" in `BuildingSheet`.
+
+### R1 — Google Maps key for Android builds (follow-up from F8)
+
+- Expo Go needs no key. A real Android build (EAS) does: create a restricted Google Maps SDK for
+  Android key, add the `react-native-maps` config plugin with `androidGoogleMapsApiKey` read
+  from an env var in an `app.config.ts` (never commit the key), and document it in README.
 
 ### F9 — Invites (FE)
 
@@ -196,6 +209,11 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   into the profile screen.
 
 ## Notes between devs
+
+- **F8 → F3/F6/F9 (Younes-SEG):** the map uses a temporary `MiniAvatar` (initials on the
+  avatar's `base` colour) in `src/features/lockin/components/MiniAvatar.tsx` — swap its body
+  for your `AvatarView` when F3 lands (props `avatar`, `name`, `size`). `BuildingSheet.tsx` has
+  a comment where "Ask to join" (F9) and "Report" (F6) go on each row.
 
 - **F10 → F7 (Younes-SEG):** for profile stats, use `fetchUserStats(userId)` +
   `<StatsView stats={…} />` from `@/features/stats` — no extra work needed.

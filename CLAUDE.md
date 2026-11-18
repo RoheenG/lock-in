@@ -44,7 +44,9 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
 
 - **App:** Expo SDK 58 (React Native 0.88) + TypeScript (strict) + Expo Router (routes in `src/app/`).
 - **Backend:** Supabase — Auth (email OTP), Postgres + RLS, Realtime, Storage, Edge Functions.
-- **Map:** `react-native-maps` with a soft pastel custom style (to add — see ISSUES.md).
+- **Map:** `react-native-maps` — pastel `customMapStyle` on Android (`src/theme/mapStyle.ts`),
+  Apple's `mutedStandard` on iOS. Building pins only; never `showsUserLocation`. Web previews
+  use `CampusMap.web.tsx` (a list) because the map has no web support.
 - **Avatars:** DiceBear **Avataaars** (`@dicebear/core@9` + `@dicebear/avataaars@9.4.x`, rendered
   with `react-native-svg`). Avatar = JSON on `profiles.avatar`: base colour, face, hair, outfit,
   hat, accessory. Note: `@dicebear/core@10` does **not** work with avataaars 9.x — keep both on 9.

@@ -103,3 +103,11 @@ export const chart = {
   barRadius: 4,
   baseline: 1,
 } as const;
+
+/** Map geometry. */
+export const mapSizes = {
+  pinAvatar: 30,
+  sheetAvatar: 44,
+  /** Initial zoom around campus (degrees). */
+  campusDelta: 0.012,
+} as const;
