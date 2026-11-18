@@ -116,8 +116,11 @@ npm run db:types       # regenerate src/types/database.ts from the local DB
 
 ## How to work
 
-- **Never push to `main`.** Every change goes on a feature branch → pull request → the other
-  developer reviews → merge. One issue (or one tightly related group) per branch.
+- **Never push to `main`.** Every change goes on a feature branch → pull request → merge.
+  One issue (or one tightly related group) per branch.
+- **One OK is enough to merge.** Either developer (the author included) can merge a PR once
+  they're happy with it and the checks below pass. Reviews from the other developer are
+  welcome but not required. Claude merges only when its developer says to.
 - Branch names: `feat/<issue-id>-<short-name>` (e.g. `feat/F5-lock-in-screen`), `fix/…`, `chore/…`.
 - Before opening a PR: `npm run check` passes; if you added a migration, `npm run db:reset` works
   and `npm run db:types` is re-run and committed.
