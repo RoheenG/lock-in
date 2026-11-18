@@ -98,7 +98,7 @@ DOB rules, column protection, Storage folder policies, account deletion incl. ph
 - `submit_report(reported_id, reason, details?, session_id?)` with a rate limit (e.g. 10/day).
 - Block/unblock already work as plain inserts/deletes on `blocks` (RLS + trigger).
 - **Built** (`20261118004901_safety_rpcs.sql`): `get_blocked_users()` → `user_id, display_name,
-  avatar, blocked_at` (suspended users left out). `submit_report(...)` → report id; same school
+avatar, blocked_at` (suspended users left out). `submit_report(...)` → report id; same school
   only (does **not** need `can_see_user`, so "block then report" works), linked session must
   belong to the reported user, details trimmed, ≤ 1000 chars, max 10 per reporter per 24 h.
   Direct INSERT on `reports` is now revoked, so the RPC is the only way in.
