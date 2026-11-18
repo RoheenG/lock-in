@@ -59,10 +59,12 @@ It prints an `API URL` and an anon/publishable key — use them in step 4.
   LAN IP (e.g. `http://192.168.1.20:54321`) and keep the phone on the same Wi-Fi.
 - Reset the DB to a clean state any time: `npm run db:reset`.
 
-**Option B — the shared hosted project (one person sets this up once):**
+**Option B — the shared hosted project `lock-in-dev` (already set up; sign-in works).**
+Ask RoheenG to invite you under **Organization → Team** on supabase.com, then use its URL and
+anon key in step 4. This is how it was set up (repeat for a new project, e.g. production):
 
-1. Create a project at supabase.com.
-2. Link and push the migrations:
+1. Create the project at supabase.com.
+2. Link it and push the migrations and the Edge Function:
 
    ```bash
    npx supabase link --project-ref YOUR_PROJECT_REF
@@ -76,29 +78,43 @@ It prints an `API URL` and an anon/publishable key — use them in step 4.
    npx supabase functions deploy delete-account
    ```
 
-3. Dashboard → **Authentication → Hooks** → add a **Before User Created** hook →
-   Postgres function → `public.hook_before_user_created`.
-4. Dashboard → **Authentication → Sign In / Providers**: keep **Email** on; turn off every other
-   provider (phone, OAuth, anonymous). Email OTP is the only sign-up method.
+   The university-email rule needs **no dashboard step**: it is the `enforce_signup_email`
+   trigger on `auth.users`, created by the migrations. **Do not add a "Before User Created"
+   Auth hook** — on hosted Supabase it failed with `25P01 SET LOCAL can only be used in
+transaction blocks` and broke sign-in.
+
+3. **Authentication → Sign In / Providers:** keep **Email** on and turn off every other
+   provider (phone, OAuth, anonymous). Under Email: **Email OTP length = 6**, OTP expiry
+   **3600** s.
+4. **Authentication → Emails → SMTP Settings → custom SMTP via Resend** (the built-in mailer is
+   heavily rate-limited):
+
+   | Field    | Value                                                   |
+   | -------- | ------------------------------------------------------- |
+   | Host     | `smtp.resend.com`                                       |
+   | Port     | `465`                                                   |
+   | Username | `resend`                                                |
+   | Password | your **Resend API key** (keep it only in the dashboard) |
+   | Sender   | an address on a domain verified in Resend               |
+
 5. **Email templates (6-digit code, no links).** Lock In signs people in with a code typed in
-   the app, so both emails must show `{{ .Token }}` instead of a link. In the Dashboard go to
-   **Authentication → Emails** (called "Email Templates" in some dashboard versions) and edit
-   **both** templates — new accounts get "Confirm signup", returning users get "Magic Link":
+   the app, so **both** templates must show `{{ .Token }}` — new accounts get "Confirm sign up",
+   returning users get "Magic Link". In **Authentication → Emails → Templates**:
 
-   | Dashboard template | Subject                       | Paste the whole file                     |
-   | ------------------ | ----------------------------- | ---------------------------------------- |
-   | **Confirm signup** | `Your Lock In code: welcome!` | `supabase/templates/confirm_signup.html` |
-   | **Magic Link**     | `Your Lock In sign-in code`   | `supabase/templates/magic_link.html`     |
+   | Dashboard template  | Subject                       | Paste the whole file                     |
+   | ------------------- | ----------------------------- | ---------------------------------------- |
+   | **Confirm sign up** | `Your Lock In code: welcome!` | `supabase/templates/confirm_signup.html` |
+   | **Magic Link**      | `Your Lock In sign-in code`   | `supabase/templates/magic_link.html`     |
 
-   For each: open the template → set the subject → switch the body to the HTML/source view →
-   delete everything → paste the file's contents → **Save**. Then check **Authentication →
-   Sign In / Providers → Email**: email provider on, OTP length **6**, OTP expiry **3600** s
-   (the app and templates assume these). Test it: sign in from the app with a new @uottawa.ca
-   address and a returning one — both emails should show a 6-digit code and no link.
-   Locally you don't need to paste anything: `supabase/config.toml` already points at these
-   files (restart with `npm run db:stop && npm run db:start` after editing them).
+   For each: open it → set the subject → switch the body to the source view → delete
+   everything → paste the file → **Save**.
 
-6. Set up custom SMTP before real users arrive (the built-in mailer is heavily rate-limited).
+6. **Test:** sign in from the app with a new @uottawa.ca address and a returning one (both
+   emails show a 6-digit code, no link), then try a gmail address — the app must say
+   "Use your university email" and no user may appear in **Authentication → Users**.
+
+Locally none of this is needed: `supabase/config.toml` already uses the templates, OTP
+length 6 and no hook (restart with `npm run db:stop && npm run db:start` after editing them).
 
 ### 4. Environment variables
 

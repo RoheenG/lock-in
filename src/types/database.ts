@@ -743,7 +743,6 @@ export type Database = {
           week_minutes: number;
         }[];
       };
-      hook_before_user_created: { Args: { event: Json }; Returns: Json };
       is_active_user: { Args: { uid: string }; Returns: boolean };
       is_blocked_either_way: { Args: { a: string; b: string }; Returns: boolean };
       is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };

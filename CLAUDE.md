@@ -21,8 +21,9 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
    insert/update. Terms say 18+.
 2. **Verified university email only.** Email one-time code is the only sign-in method. Allowed
    domains live in the `school_email_domains` table (add a school = new migration, no app
-   change). Enforced by the Supabase **Before User Created** auth hook
-   (`public.hook_before_user_created`), plus a defence-in-depth trigger.
+   change). Enforced by the BEFORE INSERT trigger `enforce_signup_email` on `auth.users`
+   (also blocks re-sign-up of deleted under-18 emails), plus `handle_new_user` as a second
+   check. **Don't use a "Before User Created" Auth hook** — it broke sign-in on hosted Supabase.
 3. **Never store or show exact GPS.** Location = building + floor picked manually from a list.
    No location permission, no background location, no lat/lng columns for users. (Buildings
    have a lat/lng for their map pin only.)

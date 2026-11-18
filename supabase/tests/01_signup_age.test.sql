@@ -2,19 +2,19 @@
 begin;
 select no_plan();
 
--- Auth hook (Before User Created) -----------------------------------------------
-select ok(public.hook_before_user_created('{"user":{"email":"someone@gmail.com"}}') ? 'error',
-  'hook rejects a non-university email');
-select is(public.hook_before_user_created('{"user":{"email":"Someone@UOttawa.ca"}}'), '{}'::jsonb,
-  'hook accepts @uottawa.ca (case-insensitive)');
-select ok(public.hook_before_user_created('{"user":{"phone":"+15555550100"}}') ? 'error',
-  'hook rejects sign-up without an email (phone)');
-select is((public.hook_before_user_created('{"user":{"email":"x@gmail.com"}}') -> 'error' ->> 'http_code')::int, 403,
-  'rejection uses HTTP 403');
-
--- Defence in depth: trigger on auth.users ---------------------------------------
+-- BEFORE INSERT trigger on auth.users (replaced the Auth hook, which failed on hosted) ----
+select has_trigger('auth', 'users', 'enforce_signup_email', 'sign-up email trigger is installed');
+select hasnt_function('public', 'hook_before_user_created', array['jsonb'], 'the broken Auth hook function is gone');
 select throws_ok($$ insert into auth.users (id, email) values (gen_random_uuid(), 'bad@gmail.com') $$,
-  'email_domain_not_allowed', 'trigger blocks a non-university user even without the hook');
+  'email_domain_not_allowed', 'a non-university email cannot become a user');
+select throws_ok($$ insert into auth.users (id, email) values (gen_random_uuid(), 'x@uottawa.ca.evil.com') $$,
+  'email_domain_not_allowed', 'a look-alike domain is rejected');
+select throws_ok($$ insert into auth.users (id, phone) values (gen_random_uuid(), '15555550100') $$,
+  'email_domain_not_allowed', 'a user without an email (phone sign-up) is rejected');
+select lives_ok($$ insert into auth.users (id, email, email_confirmed_at) values (gen_random_uuid(), 'Mixed.Case@UOttawa.ca', now()) $$,
+  'an @uottawa.ca email is accepted (case-insensitive)');
+select is((select count(*)::int from auth.users where email ilike '%gmail%' or email ilike '%evil%'), 0,
+  'no rejected user was created');
 select tests.create_user('kid', false);
 select tests.create_user('adult', false);
 select tests.create_user('ana');
@@ -66,9 +66,9 @@ select throws_ok(format($$ insert into public.profile_private values (%L, %L, no
 -- Deleting an age-blocked account keeps only an email hash; re-sign-up blocked --------
 delete from auth.users where id = tests.uid('kid');
 select is((select count(*)::int from public.age_blocked_emails), 1, 'email hash kept after deleting a minor');
-select ok(public.hook_before_user_created('{"user":{"email":" KID@uottawa.ca"}}') ? 'error',
-  'the same email cannot sign up again');
-select is(public.hook_before_user_created('{"user":{"email":"adult2@uottawa.ca"}}'), '{}'::jsonb,
+select throws_ok($$ insert into auth.users (id, email) values (gen_random_uuid(), ' KID@uottawa.ca') $$,
+  'email_not_allowed', 'the same email cannot sign up again (any case/spacing)');
+select lives_ok($$ insert into auth.users (id, email, email_confirmed_at) values (gen_random_uuid(), 'adult2@uottawa.ca', now()) $$,
   'other emails are unaffected');
 
 select * from finish();
