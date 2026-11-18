@@ -7,7 +7,7 @@ import { AvatarStep } from '@/features/onboarding';
 export default function YourAvatarScreen() {
   return (
     <Screen centered={false}>
-      <AvatarStep onBack={() => (router.canGoBack() ? router.back() : router.replace('/your-classes'))} />
+      <AvatarStep onBack={() => (router.canGoBack() ? router.back() : router.replace('/your-photo'))} />
     </Screen>
   );
 }

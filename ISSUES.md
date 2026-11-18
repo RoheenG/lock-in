@@ -22,12 +22,12 @@ How to use this file (humans and Claude):
 | B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG | `feat/B5-safety-rpcs`     | Done      |
 | B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                           | Todo      |
 | B7  | BE   | Verify uOttawa building coords + floors | —          | RoheenG    |                           | Todo      |
-| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG | `feat/F1-onboarding`      | In review |
-| F2  | FE   | Onboarding: optional profile photo      | F1         | Younes-SEG |                           | Todo      |
-| F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG | `feat/F3-avatar-builder`  | In review |
+| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG | `feat/F1-onboarding`      | Done      |
+| F2  | FE   | Onboarding: optional profile photo      | F1         | Younes-SEG | `feat/F2-profile-photo`   | In review |
+| F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG | `feat/F3-avatar-builder`  | Done      |
 | F4  | FE   | Tab shell + Settings screen             | —          | RoheenG    | `feat/F4-tabs-settings`   | Done      |
 | F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`  | Done      |
-| F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG | `feat/F6-block-report`    | In review |
+| F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG | `feat/F6-block-report`    | Done      |
 | F7  | FE   | Friends screen + user profile screen    | B2, F6     | Younes-SEG |                           | Todo      |
 | F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    | `feat/F8-map`             | Done      |
 | F9  | FE   | Invites screen + in-app alerts          | B3, F7     | Younes-SEG |                           | Todo      |
@@ -158,6 +158,10 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 
 - `expo-image-picker` → resize/compress → upload to `profile-photos/{uid}/avatar-<ts>.jpg` →
   set `profiles.photo_path`; delete the old file. Skip button. Show via signed URL, profile screen only.
+- **Built:** `src/features/photo/` + onboarding step `/your-photo` (classes → photo → avatar).
+  Library only (no camera), square crop, resized to 640 px JPEG (re-encoding drops EXIF/GPS),
+  path `{uid}/photo-<ts>.jpg`. Change / remove / skip. `photoUrl(path)` gives a 1 h signed URL
+  for F7's profile screen. No schema change.
 
 ### F3 — Avatar builder (FE)
 
@@ -203,8 +207,7 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   `BlockedUsersList`). Routes `/(app)/report` (params `userId`, `name`, `sessionId?`) and
   `/(app)/blocked-users`. Settings has a "Privacy & safety → Blocked users" row; every map
   sheet row (not yours) has "⋯". Block asks first, then the map refetches.
-- Blocked list shows avatars (`AvatarView`). Follow-up: verify the uOttawa Protection
-  Services number in `safety.emergency` before launch.
+- Blocked list shows avatars (`AvatarView`). Campus security number confirmed (Younes-SEG).
 
 ### F7 — Friends + profile screen (FE)
 
