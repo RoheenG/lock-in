@@ -125,8 +125,10 @@ npm run db:types       # regenerate src/types/database.ts from the local DB
 
 ## Working next to the other Claude (avoid stepping on each other)
 
-1. **Know whose session this is.** Check `git config user.name`. Only work on issues whose
-   **Owner** in `ISSUES.md` is this person. If an issue has no owner or another owner, stop and ask.
+1. **Know whose session this is.** Owners in `ISSUES.md` are GitHub usernames (`RoheenG`,
+   `Younes-SEG`). Work out whose session this is from `git config user.name` / the GitHub
+   account the session uses; cloud sessions may commit as "Claude", so if unsure, **ask**.
+   Only work on issues owned by this person. No owner or another owner → stop and ask.
 2. **Start from fresh main:** `git fetch origin && git switch -c feat/<id>-<name> origin/main`.
    Check open PRs/branches for the same issue first.
 3. **Stay inside your feature's files** (`src/features/<yours>/`, your routes, your migrations).
