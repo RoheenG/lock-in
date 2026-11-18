@@ -13,7 +13,7 @@
 <!-- CLAUDE.md → Merge rule: anyone may merge once ALL CI jobs (app + db) are green on the latest
 commit and the branch is up to date with main. Never merge red/skipped/running CI. -->
 
-- [ ] Adds a migration → tell RoheenG to run `supabase db push` after merging
+- [ ] Adds a migration → after merging, check the `deploy-db` run (Actions) pushed it to lock-in-dev
 
 ## Checklist
 
