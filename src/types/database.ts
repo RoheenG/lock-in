@@ -648,6 +648,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      friendship_state: { Args: { p_other: string; p_viewer: string }; Returns: string };
       get_blocked_users: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -655,6 +656,45 @@ export type Database = {
           blocked_at: string;
           display_name: string;
           user_id: string;
+        }[];
+      };
+      get_friend_requests: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar: Json;
+          direction: string;
+          display_name: string;
+          program: string;
+          request_id: string;
+          sent_at: string;
+          user_id: string;
+          year: number;
+        }[];
+      };
+      get_mutual_courses: {
+        Args: { p_user_id: string };
+        Returns: {
+          course_id: string;
+          display_code: string;
+        }[];
+      };
+      get_mutual_friends: {
+        Args: { p_user_id: string };
+        Returns: {
+          avatar: Json;
+          display_name: string;
+          user_id: string;
+        }[];
+      };
+      get_my_friends: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar: Json;
+          display_name: string;
+          friends_since: string;
+          program: string;
+          user_id: string;
+          year: number;
         }[];
       };
       get_my_stats: {
@@ -688,7 +728,53 @@ export type Database = {
       is_blocked_either_way: { Args: { a: string; b: string }; Returns: boolean };
       is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };
       photo_owner: { Args: { p_name: string }; Returns: string };
+      remove_friend: { Args: { p_user_id: string }; Returns: undefined };
+      respond_friend_request: {
+        Args: { p_accept: boolean; p_request_id: string };
+        Returns: {
+          addressee_id: string;
+          created_at: string;
+          id: string;
+          requester_id: string;
+          responded_at: string | null;
+          status: Database['public']['Enums']['friendship_status'];
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'friendships';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       school_for_email: { Args: { p_email: string }; Returns: string };
+      search_people: {
+        Args: { p_query: string };
+        Returns: {
+          avatar: Json;
+          display_name: string;
+          friendship: string;
+          program: string;
+          user_id: string;
+          year: number;
+        }[];
+      };
+      send_friend_request: {
+        Args: { p_user_id: string };
+        Returns: {
+          addressee_id: string;
+          created_at: string;
+          id: string;
+          requester_id: string;
+          responded_at: string | null;
+          status: Database['public']['Enums']['friendship_status'];
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'friendships';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       start_lock_in: {
         Args: {
           p_building_id: string;
