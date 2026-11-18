@@ -14,8 +14,10 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { builtinModules } from 'node:module';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname;
+// fileURLToPath, not URL.pathname: on Windows .pathname is "/C:/…" and breaks every path.
+const root = fileURLToPath(new URL('..', import.meta.url));
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const deps = new Set(Object.keys(pkg.dependencies ?? {}));
 const devDeps = new Set(Object.keys(pkg.devDependencies ?? {}));
