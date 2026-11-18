@@ -94,6 +94,21 @@ export async function fetchMyActiveSession(userId: string): Promise<LockInSessio
   return data;
 }
 
+export type MyCourse = { id: string; displayCode: string };
+
+/** My courses (for the optional course picker and "Classmates" visibility). */
+export async function fetchMyCourses(userId: string): Promise<MyCourse[]> {
+  const { data, error } = await supabase
+    .from('user_courses')
+    .select('course_id, courses(display_code)')
+    .eq('user_id', userId);
+  if (error) throw error;
+  return data
+    .map((row) => ({ id: row.course_id, displayCode: row.courses?.display_code ?? '' }))
+    .filter((c) => c.displayCode !== '')
+    .sort((a, b) => a.displayCode.localeCompare(b.displayCode));
+}
+
 /** Campus buildings for my school (pins + building/floor pickers). */
 export async function fetchBuildings(): Promise<Building[]> {
   const { data, error } = await supabase.from('buildings').select('*').order('sort_order');

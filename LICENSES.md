@@ -16,8 +16,8 @@ licenses (mostly MIT); list them here only if they ship design assets.
   personal and commercial use. / Remix of the original."
 - DiceBear code (non-design files): MIT License, Copyright (c) 2024 Florian Körner.
 - DiceBear license overview: https://www.dicebear.com/licenses
-- Attribution: not legally required by that license, but we credit "Avatars: Avataaars by
-  Pablo Stanley via DiceBear" in Settings → About (TODO when Settings exists).
+- Attribution: not legally required by that license, but we credit it in Settings → About &
+  credits (`settings.creditsAvatars` in en.json).
 - Re-check this entry if the package version changes.
 
 ## Font — Nunito

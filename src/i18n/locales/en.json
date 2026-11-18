@@ -43,16 +43,97 @@
     "blockedBody": "You need to be 18 or older to use Lock In, so this account has been locked. You can delete it from here.",
     "deleteAccount": "Delete this account"
   },
-  "home": {
-    "title": "You're in!",
-    "body": "Sign-in works. Profile, classes and avatar steps are next (see ISSUES.md).",
+  "terms": {
+    "title": "Terms (draft)",
+    "body": "DRAFT — replace with real terms before launch.\n\n1. You must be 18 or older to use Lock In.\n2. You must sign up with your own university email.\n3. Lock In only shows the building and floor you choose. It never uses your GPS location.\n4. Be kind. Harassment, spam and fake accounts are removed. You can block or report anyone.\n5. You can delete your account at any time from Settings."
+  },
+  "tabs": {
+    "map": "Map",
+    "lockIn": "Lock In",
+    "friends": "Friends",
+    "me": "Me"
+  },
+  "shell": {
+    "comingSoon": "Coming soon — we're still building this part."
+  },
+  "settings": {
+    "title": "Settings",
+    "legal": "Legal",
+    "account": "Account",
+    "terms": "Terms",
+    "about": "About & credits",
+    "creditsAvatars": "Avatars: Avataaars by Pablo Stanley (avataaars.com), via DiceBear.",
+    "creditsFont": "Font: Nunito by The Nunito Project Authors, SIL Open Font License 1.1.",
     "deleteAccount": "Delete my account",
     "deleteConfirmTitle": "Delete your account?",
     "deleteConfirmBody": "This permanently deletes your profile, photo, friends and lock-in history. This can't be undone.",
     "deleteConfirm": "Delete forever"
   },
-  "terms": {
-    "title": "Terms (draft)",
-    "body": "DRAFT — replace with real terms before launch.\n\n1. You must be 18 or older to use Lock In.\n2. You must sign up with your own university email.\n3. Lock In only shows the building and floor you choose. It never uses your GPS location.\n4. Be kind. Harassment, spam and fake accounts are removed. You can block or report anyone.\n5. You can delete your account at any time from Settings."
+  "lockIn": {
+    "title": "Where are you studying?",
+    "activeTitle": "You're locked in ✨",
+    "button": "Lock In",
+    "building": "Building",
+    "floor": "Floor",
+    "floorLabel": "Floor {{floor}}",
+    "course": "Course (optional)",
+    "noCourse": "None",
+    "note": "Vibe (optional)",
+    "noNote": "None",
+    "noteType": {
+      "silent": "🤫 Silent study",
+      "together": "🤝 Working together"
+    },
+    "whoCanSee": "Who can see me",
+    "visibility": {
+      "private": "Just me",
+      "friends": "Friends",
+      "classmates": "Classmates"
+    },
+    "visibilityHint": {
+      "private": "Private: just a timer for you. Nobody else sees this session.",
+      "friends": "Your friends can see your building and floor.",
+      "classmates": "Your friends, plus people enrolled in this course, can see your building and floor."
+    },
+    "length": "How long",
+    "hours_one": "{{count}} h",
+    "hours_other": "{{count}} h",
+    "pickPlace": "Pick a building and floor first.",
+    "lockedInAt": "Locked in at",
+    "elapsed": "Locked in for {{time}}",
+    "endsAt": "Ends automatically at {{time}} · {{left}} left",
+    "end": "End session",
+    "autoEnded": "Your last session ended automatically. Nice work!",
+    "errors": {
+      "not_allowed": "Finish setting up your profile before locking in.",
+      "invalid_session_length": "Pick 1, 2, 3 or 4 hours.",
+      "invalid_visibility": "Choose who can see you.",
+      "classmates_needs_course": "Pick a course to share with classmates.",
+      "not_enrolled_in_course": "You're not in that course anymore. Pick another one.",
+      "invalid_floor": "That floor doesn't exist in this building.",
+      "building_not_in_school": "That building isn't on your campus.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "stats": {
+    "title": "Stats",
+    "currentStreak": "day streak 🔥",
+    "streakValue_one": "{{count}}",
+    "streakValue_other": "{{count}}",
+    "bestStreak_one": "Best: {{count}} day",
+    "bestStreak_other": "Best: {{count}} days",
+    "totalHours": "Total hours",
+    "hoursValue": "{{value}} h",
+    "thisWeek": "This week",
+    "sessions": "Sessions",
+    "memberSince": "Member since",
+    "last7Days": "Last 7 days",
+    "today": "Today",
+    "dayValue": "{{day}} · {{value}}",
+    "minutesShort_one": "{{count}} min",
+    "minutesShort_other": "{{count}} min",
+    "hoursShort_one": "{{count}} h",
+    "hoursShort_other": "{{count}} h",
+    "hoursMinutesShort": "{{h}} h {{m}} min"
   }
 }

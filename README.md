@@ -144,6 +144,7 @@ Commit the migration and the regenerated `src/types/database.ts` together.
 | Command                 | What it does                                  |
 | ----------------------- | --------------------------------------------- |
 | `npm start`             | Expo dev server                               |
+| `npm run web`           | Quick browser preview (no maps / Alerts)      |
 | `npm run check`         | Typecheck + formatting check                  |
 | `npm run format`        | Format everything with Prettier               |
 | `npm run db:start/stop` | Start/stop local Supabase                     |

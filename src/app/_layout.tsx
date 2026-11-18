@@ -13,7 +13,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AuthProvider, useAuth } from '@/features/auth';
+import { AuthProvider, HOME_FOR_STAGE, useAuth } from '@/features/auth';
 import { colors, fonts } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
@@ -42,7 +42,8 @@ function RootNavigator() {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);
 
-  if (!ready) return null; // splash stays up
+  if (!ready) return null; // splash stays up (ready implies stage !== 'loading')
+  const home = HOME_FOR_STAGE[stage];
 
   return (
     <Stack
@@ -55,19 +56,20 @@ function RootNavigator() {
         headerShadowVisible: false,
       }}
     >
-      <Stack.Protected guard={stage === 'signedOut'}>
+      <Stack.Protected guard={stage === 'signedOut'} redirectTo={home}>
         <Stack.Screen name="sign-in" />
         <Stack.Screen name="verify-code" />
       </Stack.Protected>
-      <Stack.Protected guard={stage === 'ageBlocked'}>
+      <Stack.Protected guard={stage === 'ageBlocked'} redirectTo={home}>
         <Stack.Screen name="age-blocked" />
       </Stack.Protected>
-      <Stack.Protected guard={stage === 'needsDob'}>
+      <Stack.Protected guard={stage === 'needsDob'} redirectTo={home}>
         <Stack.Screen name="date-of-birth" />
       </Stack.Protected>
-      <Stack.Protected guard={stage === 'ready'}>
+      <Stack.Protected guard={stage === 'ready'} redirectTo={home}>
         <Stack.Screen name="(app)" />
       </Stack.Protected>
+      <Stack.Screen name="index" />
       <Stack.Screen name="terms" options={{ presentation: 'modal', headerShown: true, title: t('terms.title') }} />
     </Stack>
   );
