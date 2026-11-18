@@ -31,7 +31,7 @@ How to use this file (humans and Claude):
 | F7  | FE   | Friends screen + user profile screen    | B2, F6     | Younes-SEG |                          | Todo      |
 | F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    |                          | Todo      |
 | F9  | FE   | Invites screen + in-app alerts          | B3, F7     | Younes-SEG |                          | Todo      |
-| F10 | FE   | Stats screen + profile stats            | B4         | RoheenG    |                          | Todo      |
+| F10 | FE   | Stats screen + profile stats            | B4         | RoheenG    | `feat/F10-stats-screen`  | In review |
 
 **Split (vertical slices = fewer conflicts):**
 
@@ -182,8 +182,15 @@ DOB rules, column protection, Storage folder policies, account deletion incl. ph
 
 - Stats screen: total hours, current streak, longest streak, this week's hours, 7-day bars,
   member since. Same numbers on profile screens.
+- **Built:** `src/app/(app)/stats.tsx` (Me → Stats) using `StatsView` from
+  `src/features/stats/components/` (streak card, 4 tiles, tap-to-read 7-day bars labelled with the
+  server's school-timezone `today`). F7 can drop `<StatsView stats={await fetchUserStats(id)} />`
+  into the profile screen.
 
 ## Notes between devs
+
+- **F10 → F7 (Younes-SEG):** for profile stats, use `fetchUserStats(userId)` +
+  `<StatsView stats={…} />` from `@/features/stats` — no extra work needed.
 
 - **F4 → F6/F7 (Younes-SEG):** Settings is `src/app/(app)/settings.tsx` — add your "Blocked
   users" row there (a comment marks the spot). The Friends tab is a placeholder at

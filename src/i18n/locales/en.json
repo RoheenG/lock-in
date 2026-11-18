@@ -114,5 +114,26 @@
       "building_not_in_school": "That building isn't on your campus.",
       "unknown": "Something went wrong. Please try again."
     }
+  },
+  "stats": {
+    "title": "Stats",
+    "currentStreak": "day streak 🔥",
+    "streakValue_one": "{{count}}",
+    "streakValue_other": "{{count}}",
+    "bestStreak_one": "Best: {{count}} day",
+    "bestStreak_other": "Best: {{count}} days",
+    "totalHours": "Total hours",
+    "hoursValue": "{{value}} h",
+    "thisWeek": "This week",
+    "sessions": "Sessions",
+    "memberSince": "Member since",
+    "last7Days": "Last 7 days",
+    "today": "Today",
+    "dayValue": "{{day}} · {{value}}",
+    "minutesShort_one": "{{count}} min",
+    "minutesShort_other": "{{count}} min",
+    "hoursShort_one": "{{count}} h",
+    "hoursShort_other": "{{count}} h",
+    "hoursMinutesShort": "{{h}} h {{m}} min"
   }
 }
