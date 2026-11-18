@@ -3,10 +3,9 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Button, TextField } from '@/components/ui';
-import { useAuth } from '@/features/auth';
 import { spacing } from '@/theme';
 
-import { completeOnboarding, normaliseCourseCode } from '../api';
+import { normaliseCourseCode } from '../api';
 import { useMyCourses, type AddCourseResult } from '../useMyCourses';
 
 import { CourseChip } from './CourseChip';
@@ -18,16 +17,14 @@ const ADD_ERROR_KEY = {
   unknown: 'common.tryAgain',
 } as const satisfies Record<Exclude<AddCourseResult, 'ok'>, string>;
 
-/** Add course codes as chips, then finish onboarding (the auth gate then opens the app). */
-export function ClassesStep({ onBack }: { onBack: () => void }) {
+/** Add course codes as chips (optional), then continue to the avatar step. */
+export function ClassesStep({ onBack, onContinue }: { onBack: () => void; onContinue: () => void }) {
   const { t } = useTranslation();
-  const { refresh } = useAuth();
   const { courses, add, remove } = useMyCourses();
   const [input, setInput] = useState('');
   const [inputError, setInputError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-  const [finishing, setFinishing] = useState(false);
 
   async function onAdd() {
     setInputError(null);
@@ -43,18 +40,6 @@ export function ClassesStep({ onBack }: { onBack: () => void }) {
   async function onRemove(course: (typeof courses)[number]) {
     setError(null);
     if (!(await remove(course))) setError(t('common.tryAgain'));
-  }
-
-  async function onFinish() {
-    setError(null);
-    setFinishing(true);
-    try {
-      await completeOnboarding();
-      await refresh(); // stage → ready; the gate sends us to the map
-    } catch {
-      setError(t('common.tryAgain'));
-      setFinishing(false);
-    }
   }
 
   return (
@@ -94,7 +79,7 @@ export function ClassesStep({ onBack }: { onBack: () => void }) {
           {error}
         </AppText>
       ) : null}
-      <Button label={t('onboarding.finish')} onPress={() => void onFinish()} loading={finishing} />
+      <Button label={t('common.continue')} onPress={onContinue} />
       <Button label={t('common.back')} variant="ghost" onPress={onBack} />
     </>
   );

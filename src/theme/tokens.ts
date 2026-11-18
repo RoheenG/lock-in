@@ -104,6 +104,45 @@ export const chart = {
   baseline: 1,
 } as const;
 
+/**
+ * Avatar part colours (F3). Our own stable keys → colours; the avatar JSON stores the keys,
+ * never the hex. Base (background) colours reuse the pastel accents in `colors`.
+ */
+export const avatarColors = {
+  skin: { tone1: '#FFDBB4', tone2: '#EDB98A', tone3: '#D08B5B', tone4: '#AE5D29', tone5: '#614335' },
+  hair: {
+    black: '#2C1B18',
+    darkBrown: '#4A312C',
+    brown: '#724133',
+    auburn: '#A55728',
+    lightBrown: '#B58143',
+    blonde: '#D6B370',
+    platinum: '#ECDCBF',
+    grey: '#E8E1E1',
+    red: '#C93305',
+    pink: '#F59797',
+  },
+  outfit: {
+    navy: '#25557C',
+    blue: '#5199E4',
+    sky: '#65C9FF',
+    mint: '#A7FFC4',
+    butter: '#FFFFB1',
+    pink: '#FFAFB9',
+    berry: '#FF488E',
+    white: '#FFFFFF',
+    grey: '#929598',
+    charcoal: '#262E33',
+  },
+} as const;
+
+/** Avatar sizes. */
+export const avatarSizes = {
+  preview: 160,
+  tile: 64,
+  swatch: 40,
+} as const;
+
 /** Map geometry. */
 export const mapSizes = {
   pinAvatar: 30,
