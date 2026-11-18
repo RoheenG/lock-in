@@ -134,8 +134,8 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 - **Built:** stage `needsProfile` → routes `/about-you` (name, program, year chips) and
   `/your-classes` (course-code chips, add/remove, Finish → `complete_onboarding()`, gate opens
   the map). Classes are optional. Code in `src/features/onboarding/`. No schema change.
-- Follow-up for F2/F3: insert the photo + avatar steps between `/your-classes` and Finish
-  (move the `completeOnboarding()` call to the last step).
+- F3 added the avatar step (`/your-avatar`), which now calls `completeOnboarding()`. F2 (photo)
+  goes between `/your-classes` and `/your-avatar`.
 
 ### F2 — Optional profile photo (FE)
 
@@ -150,6 +150,16 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   `{ "v": 1, "base": "lavender", "face": "smile", "hair": "bob", "outfit": "hoodie", "hat": null, "accessory": "round" }`.
   Map our keys → Avataaars options in one file so the JSON stays stable if we change kits.
 - `AvatarStack` (overlapping avatars + "+3") for the map.
+- **Built:** `src/features/avatar/`. JSON v1 =
+  `{ v, base, skin, face, hair, hairColor, outfit, outfitColor, hat, accessory }` (our keys;
+  `config.ts` lists them, `parseAvatar()` turns anything — incl. `{}` — into a valid avatar).
+  `render.ts` is the only file that knows Avataaars (no randomness, cached SVGs). Colours in
+  `avatarColors` in `tokens.ts`. `AvatarView` (avatar, size, label?) · `AvatarBuilder`
+  (live preview + tabs: Colours, Face, Hair, Outfit, Hat, Glasses; tiles preview each choice).
+  Onboarding step `/your-avatar` (Finish) and `/(app)/edit-avatar` (change it later).
+- **For RoheenG (not done here, your files):** swap `MiniAvatar`'s body for
+  `<AvatarView avatar={avatar} size={size} />` (props match, `AvatarStack` keeps working), and
+  add a "Your avatar" row on the Me tab → `router.push('/edit-avatar')`.
 
 ### F4 — Tab shell + Settings (FE)
 
