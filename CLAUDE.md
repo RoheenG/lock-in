@@ -70,10 +70,11 @@ Expo Go only has bundled native modules; everything we use so far works in Expo 
 src/
   app/                 Expo Router routes — screens only, thin. Every file here is a route.
     _layout.tsx        Providers, fonts, auth gate (Stack.Protected by AuthStage)
-    index.tsx          "/" — redirects each AuthStage to its home (features/auth/stages.ts)
+    index.tsx          "/" — redirects each AuthStage to its home (`homeFor` in features/auth/stages.ts;
+                       incomplete profiles resume onboarding at the first missing step)
     sign-in.tsx  verify-code.tsx  date-of-birth.tsx  age-blocked.tsx  terms.tsx
     about-you  your-classes  your-photo  your-avatar   Onboarding (stage needsProfile)
-    (app)/             Signed-in app (Stack): settings, about, edit-avatar, report, blocked-users…
+    (app)/             Signed-in app (Stack): settings, about, edit-profile, edit-classes, edit-avatar, report, blocked-users…
       (tabs)/          Tab bar: map.tsx, lock-in.tsx, friends.tsx, me.tsx
   components/ui/       Shared, small, theme-only components (AppText, Button, TextField…)
   features/<name>/     One folder per feature: api.ts (Supabase calls), hooks, components
@@ -83,6 +84,7 @@ src/
     onboarding/        name, program, year, classes, avatar step → complete_onboarding()
     avatar/            avatar JSON (config.ts), Avataaars mapping (render.ts), AvatarView, builder
     lockin/            start/end lock-in, buildings, campus activity (map) + Realtime
+    me/                Me tab: own profile card + "Complete your profile" banner
     stats/             lock-in stats + streaks (get_my_stats / get_user_stats)
     friends/           requests, search, friends list, mutuals (B2 RPCs)
     invites/           invites + join requests + Realtime (B3 RPCs)

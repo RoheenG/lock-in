@@ -21,6 +21,8 @@ export default function AppLayout() {
       <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
       <Stack.Screen name="stats" options={{ title: t('stats.title') }} />
       <Stack.Screen name="about" options={{ title: t('settings.about') }} />
+      <Stack.Screen name="edit-profile" options={{ title: t('me.editProfileTitle') }} />
+      <Stack.Screen name="edit-classes" options={{ title: t('me.editClassesTitle') }} />
     </Stack>
   );
 }

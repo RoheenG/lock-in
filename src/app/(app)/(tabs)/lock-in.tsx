@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AppText, Screen } from '@/components/ui';
 import { useAuth } from '@/features/auth';
 import { ActiveSession } from '@/features/lockin/components/ActiveSession';
+import { FinishProfileButton } from '@/features/lockin/components/FinishProfileButton';
 import { LockInForm } from '@/features/lockin/components/LockInForm';
 import { useLockIn } from '@/features/lockin/useLockIn';
 import { colors } from '@/theme';
@@ -23,7 +24,11 @@ function LockInScreen({ userId }: { userId: string }) {
     <Screen centered={false}>
       <AppText variant="title">{session ? t('lockIn.activeTitle') : t('lockIn.title')}</AppText>
       {lockIn.autoEnded ? <AppText tone="success">{t('lockIn.autoEnded')}</AppText> : null}
-      {lockIn.error ? <AppText tone="danger">{t(`lockIn.errors.${lockIn.error}`)}</AppText> : null}
+      {lockIn.error === 'not_allowed' ? (
+        <FinishProfileButton />
+      ) : lockIn.error ? (
+        <AppText tone="danger">{t(`lockIn.errors.${lockIn.error}`)}</AppText>
+      ) : null}
       {lockIn.loading ? (
         <ActivityIndicator color={colors.primary} />
       ) : session ? (

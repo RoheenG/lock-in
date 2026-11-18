@@ -34,6 +34,7 @@ How to use this file (humans and Claude):
 | F10 | FE   | Stats screen + profile stats                 | B4         | RoheenG    | `feat/F10-stats-screen`   | Done      |
 | R1  | BE   | Google Maps API key for Android builds       | F8         | RoheenG    | `feat/R1-google-maps-key` | Done      |
 | H1  | BE   | Sign-up email trigger (hook broke on hosted) | —          | RoheenG    | `fix/domain-trigger`      | In review |
+| H2  | FE   | Resume onboarding for incomplete profiles    | F1         | RoheenG    | `fix/resume-onboarding`   | In review |
 
 **Split (vertical slices = fewer conflicts):**
 
@@ -271,6 +272,14 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   into the profile screen.
 
 ## Notes between devs
+
+- **H2 (RoheenG, phone test):** an account could reach the map with an incomplete profile and
+  get stuck ("Finish setting up your profile" on Lock In, nothing to tap). Now `AuthStage` is
+  `needsProfile` when NOT onboarded OR name/program/year is missing, and `homeFor()` resumes at
+  the first missing step (details → `/about-you`, else `/your-classes`). Lock In's `not_allowed`
+  is a button (re-check account → onboarding, or Edit profile). Me tab has a profile card +
+  "Complete your profile" banner (no classes / default avatar), and `/edit-profile` +
+  `/edit-classes` reuse F1's `DetailsForm` / `ClassesStep` (Younes-SEG: no changes to your files).
 
 - **H1 (hotfix, both devs):** the "Before User Created" Auth hook failed on the hosted project
   (`25P01 SET LOCAL can only be used in transaction blocks`) and was deleted. The rule now lives

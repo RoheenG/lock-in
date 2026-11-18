@@ -54,12 +54,18 @@ export async function verifyEmailCode(email: string, token: string): Promise<Aut
 export type AccountStatus = {
   ageBlocked: boolean;
   hasDateOfBirth: boolean;
+  /** Name, program and year are all filled in (the "About you" step). */
+  hasDetails: boolean;
   onboarded: boolean;
 };
 
 export async function fetchAccountStatus(userId: string): Promise<AccountStatus> {
   const [profile, priv] = await Promise.all([
-    supabase.from('profiles').select('age_blocked_at, onboarded_at').eq('id', userId).single(),
+    supabase
+      .from('profiles')
+      .select('age_blocked_at, onboarded_at, display_name, program, year')
+      .eq('id', userId)
+      .single(),
     supabase.from('profile_private').select('user_id').eq('user_id', userId).maybeSingle(),
   ]);
   if (profile.error) throw profile.error;
@@ -67,6 +73,7 @@ export async function fetchAccountStatus(userId: string): Promise<AccountStatus>
   return {
     ageBlocked: profile.data.age_blocked_at !== null,
     hasDateOfBirth: priv.data !== null,
+    hasDetails: !!profile.data.display_name?.trim() && !!profile.data.program?.trim() && profile.data.year !== null,
     onboarded: profile.data.onboarded_at !== null,
   };
 }

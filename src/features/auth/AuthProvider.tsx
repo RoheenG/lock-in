@@ -65,7 +65,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!status) return 'loading';
     if (status.ageBlocked) return 'ageBlocked';
     if (!status.hasDateOfBirth) return 'needsDob';
-    if (!status.onboarded) return 'needsProfile';
+    // Incomplete = not onboarded OR a required field is missing (e.g. accounts created before
+    // onboarding existed, or edited by hand). They go back into onboarding at the first gap.
+    if (!status.onboarded || !status.hasDetails) return 'needsProfile';
     return 'ready';
   }, [sessionLoaded, session, status]);
 
