@@ -158,4 +158,6 @@ export const mapSizes = {
   pinEmptyBaseWidth: 18,
   pinEmptyHeight: 24,
   pinGap: 6,
+  /** How long markers keep redrawing after their content changes (Android snapshot). */
+  markerRedrawMs: 800,
 } as const;

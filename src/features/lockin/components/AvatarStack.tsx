@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui';
+import { AvatarView } from '@/features/avatar';
 import { colors, fonts, radii } from '@/theme';
 
 import type { CampusActivityRow } from '../api';
-import { MiniAvatar } from './MiniAvatar';
 
 const MAX_SHOWN = 3;
 
@@ -17,7 +17,7 @@ export function AvatarStack({ people, size }: { people: CampusActivityRow[]; siz
     <View style={styles.row}>
       {shown.map((p, i) => (
         <View key={p.session_id ?? i} style={i > 0 ? overlap : null}>
-          <MiniAvatar avatar={p.avatar} name={p.display_name} size={size} />
+          <AvatarView avatar={p.avatar} size={size} />
         </View>
       ))}
       {extra > 0 ? (
