@@ -621,7 +621,9 @@ export type Database = {
         };
       };
       are_friends: { Args: { a: string; b: string }; Returns: boolean };
+      can_see_session: { Args: { p_session_id: string; p_viewer: string }; Returns: boolean };
       can_see_user: { Args: { target: string; viewer: string }; Returns: boolean };
+      cancel_invite: { Args: { p_invite_id: string }; Returns: undefined };
       close_expired_lock_ins: { Args: Record<PropertyKey, never>; Returns: undefined };
       complete_onboarding: { Args: Record<PropertyKey, never>; Returns: undefined };
       current_school_id: { Args: Record<PropertyKey, never>; Returns: string };
@@ -648,6 +650,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      friendship_state: { Args: { p_other: string; p_viewer: string }; Returns: string };
       get_blocked_users: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -655,6 +658,63 @@ export type Database = {
           blocked_at: string;
           display_name: string;
           user_id: string;
+        }[];
+      };
+      get_friend_requests: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar: Json;
+          direction: string;
+          display_name: string;
+          program: string;
+          request_id: string;
+          sent_at: string;
+          user_id: string;
+          year: number;
+        }[];
+      };
+      get_mutual_courses: {
+        Args: { p_user_id: string };
+        Returns: {
+          course_id: string;
+          display_code: string;
+        }[];
+      };
+      get_mutual_friends: {
+        Args: { p_user_id: string };
+        Returns: {
+          avatar: Json;
+          display_name: string;
+          user_id: string;
+        }[];
+      };
+      get_my_friends: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar: Json;
+          display_name: string;
+          friends_since: string;
+          program: string;
+          user_id: string;
+          year: number;
+        }[];
+      };
+      get_my_invites: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          building_id: string;
+          building_name: string;
+          created_at: string;
+          direction: string;
+          expires_at: string;
+          floor: string;
+          invite_id: string;
+          kind: Database['public']['Enums']['invite_kind'];
+          other_avatar: Json;
+          other_display_name: string;
+          other_user_id: string;
+          session_id: string;
+          status: Database['public']['Enums']['invite_status'];
         }[];
       };
       get_my_stats: {
@@ -688,7 +748,113 @@ export type Database = {
       is_blocked_either_way: { Args: { a: string; b: string }; Returns: boolean };
       is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };
       photo_owner: { Args: { p_name: string }; Returns: string };
+      remove_friend: { Args: { p_user_id: string }; Returns: undefined };
+      request_to_join: {
+        Args: { p_session_id: string };
+        Returns: {
+          created_at: string;
+          expires_at: string;
+          from_user: string;
+          id: string;
+          kind: Database['public']['Enums']['invite_kind'];
+          responded_at: string | null;
+          session_id: string | null;
+          status: Database['public']['Enums']['invite_status'];
+          to_user: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'session_invites';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      respond_friend_request: {
+        Args: { p_accept: boolean; p_request_id: string };
+        Returns: {
+          addressee_id: string;
+          created_at: string;
+          id: string;
+          requester_id: string;
+          responded_at: string | null;
+          status: Database['public']['Enums']['friendship_status'];
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'friendships';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      respond_invite: {
+        Args: { p_accept: boolean; p_invite_id: string };
+        Returns: {
+          created_at: string;
+          expires_at: string;
+          from_user: string;
+          id: string;
+          kind: Database['public']['Enums']['invite_kind'];
+          responded_at: string | null;
+          session_id: string | null;
+          status: Database['public']['Enums']['invite_status'];
+          to_user: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'session_invites';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       school_for_email: { Args: { p_email: string }; Returns: string };
+      search_people: {
+        Args: { p_query: string };
+        Returns: {
+          avatar: Json;
+          display_name: string;
+          friendship: string;
+          program: string;
+          user_id: string;
+          year: number;
+        }[];
+      };
+      send_friend_request: {
+        Args: { p_user_id: string };
+        Returns: {
+          addressee_id: string;
+          created_at: string;
+          id: string;
+          requester_id: string;
+          responded_at: string | null;
+          status: Database['public']['Enums']['friendship_status'];
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'friendships';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      send_invite: {
+        Args: { p_session_id?: string; p_to_user: string };
+        Returns: {
+          created_at: string;
+          expires_at: string;
+          from_user: string;
+          id: string;
+          kind: Database['public']['Enums']['invite_kind'];
+          responded_at: string | null;
+          session_id: string | null;
+          status: Database['public']['Enums']['invite_status'];
+          to_user: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'session_invites';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       start_lock_in: {
         Args: {
           p_building_id: string;

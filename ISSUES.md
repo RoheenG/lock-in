@@ -16,8 +16,8 @@ How to use this file (humans and Claude):
 | --- | ---- | --------------------------------------- | ---------- | ---------- | ------------------------- | --------- |
 | S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude     | `main` (initial push)     | Done      |
 | B1  | BE   | Lock-in RPCs + expiry job               | —          | RoheenG    | `feat/B1-lock-in-rpcs`    | Done      |
-| B2  | BE   | Friends RPCs, people search, mutuals    | —          | Younes-SEG |                           | Todo      |
-| B3  | BE   | Invites + join-request RPCs             | B1, B2     | Younes-SEG |                           | Todo      |
+| B2  | BE   | Friends RPCs, people search, mutuals    | —          | RoheenG    | `feat/B2-friends-rpcs`    | In review |
+| B3  | BE   | Invites + join-request RPCs             | B1, B2     | RoheenG    | `feat/B3-invites-rpcs`    | In review |
 | B4  | BE   | Stats + streak RPCs                     | B1         | RoheenG    | `feat/B4-stats`           | Done      |
 | B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG | `feat/B5-safety-rpcs`     | Done      |
 | B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                           | Todo      |
@@ -32,12 +32,13 @@ How to use this file (humans and Claude):
 | F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    | `feat/F8-map`             | Done      |
 | F9  | FE   | Invites screen + in-app alerts          | B3, F7     | Younes-SEG |                           | Todo      |
 | F10 | FE   | Stats screen + profile stats            | B4         | RoheenG    | `feat/F10-stats-screen`   | Done      |
-| R1  | BE   | Google Maps API key for Android builds  | F8         | RoheenG    | `feat/R1-google-maps-key` | In review |
+| R1  | BE   | Google Maps API key for Android builds  | F8         | RoheenG    | `feat/R1-google-maps-key` | Done      |
 
 **Split (vertical slices = fewer conflicts):**
 
-- **RoheenG — "Lock In + Map":** B1, B4, B7, F4, F5, F8, F10
-- **Younes-SEG — "People + Safety":** B2, B3, B5, B6, F1, F2, F3, F6, F7, F9
+- **RoheenG — "Lock In + Map":** B1, B4, B7, F4, F5, F8, F10, R1, + B2, B3
+- **Younes-SEG — "People + Safety":** ~~B2, B3~~ (reassigned to RoheenG on 2026-11-18 so they
+  don't block F7/F9), B5, B6, F1, F2, F3, F6, F7, F9
 
 **Ship order rule:** F6 (block + report) must be merged before F7, F8 or F9 reach testers.
 
@@ -77,6 +78,14 @@ DOB rules, column protection, Storage folder policies, account deletion incl. ph
 - `search_people(query)`: same school, active, not blocked, not suspended, `ilike` on name,
   limit 20; returns id, name, program, year, avatar, friendship status.
 - `get_mutuals(user_id)`: mutual friends + mutual courses (only if `can_see_user`).
+- **Built** (`20261118030000_friends_rpcs.sql`): `send_friend_request`, `respond_friend_request`,
+  `remove_friend` (unfriend / cancel mine), `search_people` (≥ 2 chars, 20 max, LIKE wildcards
+  escaped, returns `friendship` = none / friends / request_sent / request_received),
+  `get_my_friends`, `get_friend_requests` (incoming + outgoing), `get_mutual_friends`,
+  `get_mutual_courses` (two functions instead of one `get_mutuals`, for typed results). Declines
+  are private: the declined person keeps seeing "request sent" and can't resend or delete the
+  row (delete policy tightened); the decliner can still send later. Max 50 pending outgoing.
+  Client: `src/features/friends/api.ts`.
 
 ### B3 — Invites + join requests (BE)
 
@@ -84,6 +93,14 @@ DOB rules, column protection, Storage folder policies, account deletion incl. ph
   to see the session), `respond_invite(id, accept)`, `cancel_invite(id)`.
 - Expiry: tied to the session's `expires_at`, else 2 h (trigger already exists). Mark
   `expired` lazily in reads + in B1's cron job. Rate limit: max 10 pending invites per sender.
+
+- **Built** (`20261118031000_invites_rpcs.sql`): `send_invite(to, session?)` (friends only; an
+  attached session must be my active one; re-send returns the same invite), `request_to_join(session)`
+  (only sessions I can see — new helper `can_see_session`, same rule as the map), `respond_invite`
+  (returns the row; status `expired` if too late instead of an error), `cancel_invite`,
+  `get_my_invites()` (both directions + answered in the last 24 h, with name/avatar and building/floor).
+  Max 10 pending per sender. New trigger: ending a session expires its pending invites/requests.
+  Client: `src/features/invites/api.ts` (incl. `subscribeToInvites` for Realtime).
 
 ### B4 — Stats + streak (BE)
 
@@ -237,6 +254,16 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 
 ## Notes between devs
 
+- **B3 → F9 (Younes-SEG):** use `@/features/invites` — `sendInvite(friendId, mySessionId?)`,
+  `requestToJoin(sessionId)` (map sheet rows have `session_id`), `respondToInvite` (returns the
+  status: show "expired" when it returns `'expired'`), `cancelInvite`, `fetchMyInvites`, and
+  `subscribeToInvites` for the in-app banner (refetch in the callback). Typed `InvitesError.code`.
+
+- **B2 → F7 (Younes-SEG):** everything the Friends tab + profile screen need is in
+  `@/features/friends` (`searchPeople`, `sendFriendRequest`, `respondToFriendRequest`,
+  `removeFriend`, `fetchMyFriends`, `fetchFriendRequests`, `fetchMutuals`) with typed error codes
+  (`FriendsError.code`). Show `request_sent` as "Requested" — it also covers a private decline.
+
 - **F8 → F3/F6/F9 (Younes-SEG):** the map uses a temporary `MiniAvatar` (initials on the
   avatar's `base` colour) in `src/features/lockin/components/MiniAvatar.tsx` — swap its body
   for your `AvatarView` when F3 lands (props `avatar`, `name`, `size`). `BuildingSheet.tsx` has
@@ -252,11 +279,7 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   list screens. Push full-screen pages (profile, report…) as files in `src/app/(app)/` so they
   open over the tabs.
 
-- **B1 → B3 (Younes-SEG):** `end_lock_in()` does not touch `session_invites`. Invites tied to a
-  session keep `expires_at` = the session's planned expiry, so after an early End they stay
-  `pending` until then. Suggest B3 cancels/expires pending invites for that session when it ends
-  (e.g. a trigger on `lock_in_sessions` when `ended_at` is set). The hourly job already marks
-  invites past `expires_at` as `expired`.
+- ~~**B1 → B3:** ending a session left its invites pending~~ — fixed in B3 (trigger expires them).
 - **B1 → F5/F8 testing before F1 lands:** `start_lock_in` requires an onboarded user. Until the
   onboarding screens exist, onboard yourself locally in the SQL editor / psql (local DB only):
   `update profiles set display_name = 'Me', program = 'SEG', year = 3, onboarded_at = now() where id = '<your user id>';`
