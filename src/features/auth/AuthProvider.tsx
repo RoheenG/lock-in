@@ -11,9 +11,10 @@ import { fetchAccountStatus, type AccountStatus } from './api';
  *  signedOut  → (auth) email + code
  *  ageBlocked → locked screen (under 18), can only delete the account
  *  needsDob   → (onboarding) date of birth
- *  ready      → (app)   [later: also require `onboarded` once those steps exist]
+ *  needsProfile → (onboarding) name, program, year, classes → complete_onboarding()
+ *  ready      → (app)
  */
-export type AuthStage = 'loading' | 'signedOut' | 'ageBlocked' | 'needsDob' | 'ready';
+export type AuthStage = 'loading' | 'signedOut' | 'ageBlocked' | 'needsDob' | 'needsProfile' | 'ready';
 
 type AuthContextValue = {
   session: Session | null;
@@ -64,6 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!status) return 'loading';
     if (status.ageBlocked) return 'ageBlocked';
     if (!status.hasDateOfBirth) return 'needsDob';
+    if (!status.onboarded) return 'needsProfile';
     return 'ready';
   }, [sessionLoaded, session, status]);
 

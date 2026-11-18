@@ -22,7 +22,7 @@ How to use this file (humans and Claude):
 | B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG | `feat/B5-safety-rpcs`    | Done      |
 | B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                          | Todo      |
 | B7  | BE   | Verify uOttawa building coords + floors | —          | RoheenG    |                          | Todo      |
-| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG |                          | Todo      |
+| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG | `feat/F1-onboarding`     | In review |
 | F2  | FE   | Onboarding: optional profile photo      | F1         | Younes-SEG |                          | Todo      |
 | F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG |                          | Todo      |
 | F4  | FE   | Tab shell + Settings screen             | —          | RoheenG    | `feat/F4-tabs-settings`  | In review |
@@ -131,6 +131,11 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 - Screens after DOB: name, program, year (1–8) → classes (type "SEG 3102", chips, uses
   `add_my_course`, delete via `user_courses`) → call `complete_onboarding()`.
 - Add `needsProfile` to `AuthStage` (status.onboarded false) and gate it in `_layout.tsx`.
+- **Built:** stage `needsProfile` → routes `/about-you` (name, program, year chips) and
+  `/your-classes` (course-code chips, add/remove, Finish → `complete_onboarding()`, gate opens
+  the map). Classes are optional. Code in `src/features/onboarding/`. No schema change.
+- Follow-up for F2/F3: insert the photo + avatar steps between `/your-classes` and Finish
+  (move the `completeOnboarding()` call to the last step).
 
 ### F2 — Optional profile photo (FE)
 
