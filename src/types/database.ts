@@ -656,6 +656,7 @@ export type Database = {
           longest_streak_days: number;
           member_since: string;
           sessions_count: number;
+          today: string;
           total_minutes: number;
           week_minutes: number;
         }[];
@@ -668,6 +669,7 @@ export type Database = {
           longest_streak_days: number;
           member_since: string;
           sessions_count: number;
+          today: string;
           total_minutes: number;
           week_minutes: number;
         }[];

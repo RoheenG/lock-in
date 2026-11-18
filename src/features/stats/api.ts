@@ -9,6 +9,8 @@ export type LockInStats = {
   /** 7 values: index 0 = 6 days ago … index 6 = today (school timezone). */
   last7DaysMinutes: number[];
   memberSince: string;
+  /** Today's date (YYYY-MM-DD) in the school timezone — the last day in `last7DaysMinutes`. */
+  today: string;
 };
 
 type StatsRow = {
@@ -19,6 +21,7 @@ type StatsRow = {
   week_minutes: number;
   last_7_days_minutes: number[];
   member_since: string;
+  today: string;
 };
 
 function toStats(row: StatsRow): LockInStats {
@@ -30,6 +33,7 @@ function toStats(row: StatsRow): LockInStats {
     weekMinutes: row.week_minutes,
     last7DaysMinutes: row.last_7_days_minutes,
     memberSince: row.member_since,
+    today: row.today,
   };
 }
 

@@ -21,7 +21,8 @@ returns table (
   longest_streak_days int,
   week_minutes int,
   last_7_days_minutes int[],  -- index 1 = 6 days ago … index 7 = today
-  member_since timestamptz
+  member_since timestamptz,
+  today date                  -- "today" in the school timezone (label the chart with this)
 )
 language plpgsql stable security definer set search_path = ''
 as $$
@@ -69,7 +70,8 @@ begin
     (select array_agg(coalesce(floor(pd.minutes)::int, 0) order by g.day)
        from generate_series(v_today - 6, v_today, interval '1 day') as g(day)
        left join per_day pd on pd.day = g.day::date),
-    (select p.created_at from public.profiles p where p.id = p_user_id);
+    (select p.created_at from public.profiles p where p.id = p_user_id),
+    v_today;
 end $$;
 
 -- Convenience for "my stats".
@@ -81,7 +83,8 @@ returns table (
   longest_streak_days int,
   week_minutes int,
   last_7_days_minutes int[],
-  member_since timestamptz
+  member_since timestamptz,
+  today date
 )
 language sql stable security definer set search_path = ''
 as $$ select * from public.get_user_stats(auth.uid()) $$;
