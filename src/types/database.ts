@@ -648,6 +648,32 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      get_my_stats: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          current_streak_days: number;
+          last_7_days_minutes: number[];
+          longest_streak_days: number;
+          member_since: string;
+          sessions_count: number;
+          today: string;
+          total_minutes: number;
+          week_minutes: number;
+        }[];
+      };
+      get_user_stats: {
+        Args: { p_user_id: string };
+        Returns: {
+          current_streak_days: number;
+          last_7_days_minutes: number[];
+          longest_streak_days: number;
+          member_since: string;
+          sessions_count: number;
+          today: string;
+          total_minutes: number;
+          week_minutes: number;
+        }[];
+      };
       hook_before_user_created: { Args: { event: Json }; Returns: Json };
       is_active_user: { Args: { uid: string }; Returns: boolean };
       is_blocked_either_way: { Args: { a: string; b: string }; Returns: boolean };

@@ -95,3 +95,11 @@ export const motion = {
 export const sizes = {
   lockInButton: 200,
 } as const;
+
+/** Chart geometry (see the dataviz rules: thin marks, 4px rounded data-ends). */
+export const chart = {
+  height: 120,
+  barMaxWidth: 28,
+  barRadius: 4,
+  baseline: 1,
+} as const;
