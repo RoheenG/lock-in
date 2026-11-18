@@ -139,22 +139,19 @@ npm run db:types       # regenerate src/types/database.ts from the local DB
 
 - **Never push to `main`.** Every change goes on a feature branch → pull request → merge.
   One issue (or one tightly related group) per branch.
-- **Merge rule — label every PR `needs-review` or `auto-merge-ok`:**
-  - **`needs-review`** if the PR changes ANY of these "protected" areas. It may only be merged
-    after the **other developer approves it** on GitHub (RoheenG's PRs → Younes-SEG approves;
-    Younes-SEG's PRs → RoheenG approves). Nobody, human or Claude, merges it before that.
-    - `supabase/**` (migrations, RLS, functions, templates, config)
-    - auth / sign-up: `src/features/auth/**`, `src/app/_layout.tsx` (auth gate),
-      `src/app/index.tsx`, `sign-in.tsx`, `verify-code.tsx`, `date-of-birth.tsx`,
-      `age-blocked.tsx`, `terms.tsx`
-    - safety: `src/features/safety/**` (block, report)
-    - session visibility: anything that changes who can see a lock-in session —
-      `src/features/lockin/api.ts`, `useCampusActivity.ts`, the visibility options in
-      `LockInForm.tsx`
-  - **`auto-merge-ok`** if it touches none of the above. The author (or the author's Claude)
-    may merge it **once CI passes** — no approval needed.
-  - **Unsure? Use `needs-review`.** Re-check the label whenever you push more commits.
-  - Check before merging: `git diff --name-only origin/main...HEAD`.
+- **Merge rule (RoheenG, 2026-11-18): CI decides — no human approval needed.** Anyone, human or
+  Claude, may merge **any** PR (their own or the other developer's) when ALL of these hold:
+  1. **Every CI job passed** on the PR's current head: `app` **and** `db` (pgTAP tests + types).
+     Never merge when a job is red, cancelled, skipped, missing or still running.
+  2. **The branch is up to date with `main`** (`git merge-base --is-ancestor origin/main HEAD`).
+     If not: `git merge origin/main` into the branch (never rebase/force-push a shared branch),
+     push, and wait for CI again.
+  3. No merge conflicts.
+  - **Never force-push `main`** and never push to `main` directly.
+  - **Never run `supabase db push` (or anything else) against the hosted project** — RoheenG does
+    that. After merging a PR that adds a file in `supabase/migrations/`, tell RoheenG so they can
+    run `db push`.
+  - Claude still only _works_ on its own developer's issues (see below); this rule is about merging.
 - Branch names: `feat/<issue-id>-<short-name>` (e.g. `feat/F5-lock-in-screen`), `fix/…`, `chore/…`.
 - Before opening a PR: `npm run check` passes; if you added a migration, `npm run db:reset` works
   and `npm run db:types` is re-run and committed.
