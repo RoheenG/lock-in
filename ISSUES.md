@@ -21,7 +21,7 @@ How to use this file (humans and Claude):
 | B4  | BE   | Stats + streak RPCs                          | B1         | RoheenG    | `feat/B4-stats`           | Done      |
 | B5  | BE   | Safety RPCs (blocked list, report)           | —          | Younes-SEG | `feat/B5-safety-rpcs`     | Done      |
 | B6  | BE   | RLS test suite (pgTAP) + CI job              | —          | RoheenG    | `feat/B6-rls-tests`       | In review |
-| B7  | BE   | Verify uOttawa building coords + floors      | —          | RoheenG    |                           | Todo      |
+| B7  | BE   | Verify uOttawa building coords + floors      | —          | RoheenG    | `feat/B7-F8-map-fixes`    | In review |
 | F1  | FE   | Onboarding: details + classes                | —          | Younes-SEG | `feat/F1-onboarding`      | Done      |
 | F2  | FE   | Onboarding: optional profile photo           | F1         | Younes-SEG | `feat/F2-profile-photo`   | Done      |
 | F3  | FE   | Avatar builder (Avataaars)                   | F1         | Younes-SEG | `feat/F3-avatar-builder`  | Done      |
@@ -149,6 +149,12 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   (basement / ground naming!). Fix in a **new** migration; set `needs_verification = false`.
 - Add other popular study buildings if wanted (e.g. Health Sciences library, Hamelin, Vanier).
 
+- **Coordinates fixed** (`20261118231000_building_coordinates.sql`): all 9 pins now use the
+  OpenStreetMap building centres matched by name + address (Morisset was ~430 m off). Test
+  `07_buildings` keeps every pin inside the main campus. **Still to do on campus:** confirm each
+  pin, and the real floor labels (basement/ground naming) → then set `needs_verification = false`
+  in a new migration.
+
 ### F1 — Onboarding: details + classes (FE)
 
 - Screens after DOB: name, program, year (1–8) → classes (type "SEG 3102", chips, uses
@@ -234,6 +240,9 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   iOS uses Apple's `mutedStandard`). Realtime refetch (debounced) + 15 s expiry tick.
 - **Before testers:** F6 must merge (ship-order rule), F3's `AvatarView` should replace
   `MiniAvatar`, and F9 adds "Ask to join" in `BuildingSheet`.
+- **Fixes after iPhone test:** map fits all pins on load (`fitToCoordinates`, padding for the
+  header/tab bar); pins whose labels would overlap at the current zoom merge into one cluster
+  label ("CRX + FSS · 3 locked in") — tap to zoom in (`clusterPins.ts`, `pinLabels.ts`).
 
 ### R1 — Google Maps key for Android builds (follow-up from F8)
 
