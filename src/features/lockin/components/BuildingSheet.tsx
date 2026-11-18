@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText, Button } from '@/components/ui';
+import { PersonMenuButton } from '@/features/safety';
 import { formatMinutes } from '@/features/stats/format';
 import { colors, mapSizes, radii, spacing } from '@/theme';
 
@@ -15,11 +16,14 @@ export function BuildingSheet({
   myUserId,
   now,
   onClose,
+  onBlocked,
 }: {
   activity: BuildingActivity | null;
   myUserId: string;
   now: Date;
   onClose: () => void;
+  /** After blocking someone from a row: refresh so they disappear. */
+  onBlocked?: () => void;
 }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -54,11 +58,18 @@ export function BuildingSheet({
                   <AppText variant="caption" tone="muted">
                     {t('map.timeSoFar', { time: formatMinutes(t, Math.max(0, minutes)) })}
                   </AppText>
+                  {p.user_id && p.user_id !== myUserId ? (
+                    <PersonMenuButton
+                      target={{ userId: p.user_id, name: p.display_name ?? '', sessionId: p.session_id }}
+                      onBlocked={onBlocked}
+                      beforeReport={onClose}
+                    />
+                  ) : null}
                 </View>
               );
             })}
           </ScrollView>
-          {/* F9 (Younes-SEG): "Ask to join" per row. F6: report from a row. */}
+          {/* F9 (Younes-SEG): "Ask to join" per row. */}
           <Button label={t('common.close')} variant="secondary" onPress={onClose} />
         </View>
       ) : null}

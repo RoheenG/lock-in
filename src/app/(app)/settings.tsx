@@ -5,11 +5,20 @@ import { AppText, ListGroup, ListRow, Screen } from '@/components/ui';
 import { signOut } from '@/features/auth';
 import { DeleteAccountButton } from '@/features/auth/DeleteAccountButton';
 
-// F6 (Younes-SEG) adds a "Blocked users" row to the Privacy group.
 export default function SettingsScreen() {
   const { t } = useTranslation();
   return (
     <Screen centered={false}>
+      <AppText variant="label" tone="muted">
+        {t('safety.privacy')}
+      </AppText>
+      <ListGroup>
+        <ListRow
+          icon="hand-left-outline"
+          label={t('safety.blockedUsers')}
+          onPress={() => router.push('/blocked-users')}
+        />
+      </ListGroup>
       <AppText variant="label" tone="muted">
         {t('settings.legal')}
       </AppText>
