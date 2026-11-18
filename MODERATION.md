@@ -10,6 +10,8 @@ v1 has no admin app. Two developers review reports by hand in the Supabase dashb
 - **Report** anyone with a reason (`harassment`, `spam`, `inappropriate_avatar_or_photo`,
   `fake_account`, `underage`, `safety_concern`, `other`) + optional details (≤ 1000 chars),
   optionally linked to a lock-in session. Reporters only ever see their own reports.
+  Max 10 reports per person per 24 h (`submit_report()`); someone hitting that limit is worth
+  a look too.
 
 ## Review routine
 

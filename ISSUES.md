@@ -19,7 +19,7 @@ How to use this file (humans and Claude):
 | B2  | BE   | Friends RPCs, people search, mutuals    | —          | Younes-SEG |                          | Todo      |
 | B3  | BE   | Invites + join-request RPCs             | B1, B2     | Younes-SEG |                          | Todo      |
 | B4  | BE   | Stats + streak RPCs                     | B1         | RoheenG    | `feat/B4-stats`          | In review |
-| B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG |                          | Todo      |
+| B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG | `feat/B5-safety-rpcs`    | Done      |
 | B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                          | Todo      |
 | B7  | BE   | Verify uOttawa building coords + floors | —          | RoheenG    |                          | Todo      |
 | F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG |                          | Todo      |
@@ -102,6 +102,14 @@ DOB rules, column protection, Storage folder policies, account deletion incl. ph
   blocked profiles otherwise).
 - `submit_report(reported_id, reason, details?, session_id?)` with a rate limit (e.g. 10/day).
 - Block/unblock already work as plain inserts/deletes on `blocks` (RLS + trigger).
+- **Built** (`20261118004901_safety_rpcs.sql`): `get_blocked_users()` → `user_id, display_name,
+avatar, blocked_at` (suspended users left out). `submit_report(...)` → report id; same school
+  only (does **not** need `can_see_user`, so "block then report" works), linked session must
+  belong to the reported user, details trimmed, ≤ 1000 chars, max 10 per reporter per 24 h.
+  Direct INSERT on `reports` is now revoked, so the RPC is the only way in.
+  Errors (`raise exception` message): `not_authenticated`, `not_allowed`, `invalid_reported_user`,
+  `invalid_reason`, `details_too_long`, `user_not_found`, `invalid_session`, `rate_limited`.
+  App-side `src/features/safety/api.ts` comes with F6.
 
 ### B6 — RLS test suite + CI (BE)
 

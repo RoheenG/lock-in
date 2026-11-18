@@ -648,6 +648,15 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      get_blocked_users: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar: Json;
+          blocked_at: string;
+          display_name: string;
+          user_id: string;
+        }[];
+      };
       get_my_stats: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -710,6 +719,15 @@ export type Database = {
         };
       };
       submit_date_of_birth: { Args: { p_accept_terms: boolean; p_date_of_birth: string }; Returns: string };
+      submit_report: {
+        Args: {
+          p_details?: string;
+          p_reason: Database['public']['Enums']['report_reason'];
+          p_reported_id: string;
+          p_session_id?: string;
+        };
+        Returns: string;
+      };
     };
     Enums: {
       friendship_status: 'pending' | 'accepted' | 'declined';
