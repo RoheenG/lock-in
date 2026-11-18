@@ -103,6 +103,26 @@ Scan the QR code with the Camera app (iOS) or Expo Go (Android). The map works i
 with no API key (a Google Maps key is only needed for real Android builds — ISSUES.md R1). Phone and computer must be on
 the same network (or run `npx expo start --tunnel`).
 
+## Android builds: Google Maps key
+
+Only needed for **real Android builds** (EAS / Play Store). Expo Go and iOS (Apple Maps) need no
+key. Without it an Android build shows a blank map, so `app.config.ts` stops an Android EAS build
+(other than a `development` profile) that has no key.
+
+1. Google Cloud Console → create/choose a project → **APIs & Services → Library** → enable
+   **Maps SDK for Android**.
+2. **Credentials → Create credentials → API key**. Restrict it: _Application restrictions_ →
+   **Android apps** → add the app's package name (`android.package` in `app.json` — not chosen
+   yet, see ISSUES.md R1) and the SHA-1 of the signing certificate (`npx eas-cli credentials`
+   shows it); _API restrictions_ → **Maps SDK for Android** only.
+3. Give it to builds as `GOOGLE_MAPS_ANDROID_API_KEY` — never commit it:
+   - EAS: Expo dashboard → your project → **Environment variables** → add
+     `GOOGLE_MAPS_ANDROID_API_KEY` (visibility _Sensitive_) for the build environments.
+   - Local `npx expo run:android`: put it in your `.env` (see `.env.example`).
+
+`app.config.ts` writes it into the Android manifest at build time via Expo's
+`android.config.googleMaps.apiKey`, which keeps it out of the public config shipped with updates.
+
 ## Daily workflow
 
 After every `git pull` (or switching branches), install anything new — otherwise you'll see
