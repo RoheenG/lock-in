@@ -27,7 +27,7 @@ How to use this file (humans and Claude):
 | F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG | `feat/F3-avatar-builder`  | In review |
 | F4  | FE   | Tab shell + Settings screen             | —          | RoheenG    | `feat/F4-tabs-settings`   | Done      |
 | F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`  | Done      |
-| F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG |                           | Todo      |
+| F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG | `feat/F6-block-report`    | In review |
 | F7  | FE   | Friends screen + user profile screen    | B2, F6     | Younes-SEG |                           | Todo      |
 | F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    | `feat/F8-map`             | Done      |
 | F9  | FE   | Invites screen + in-app alerts          | B3, F7     | Younes-SEG |                           | Todo      |
@@ -181,6 +181,13 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 
 - Block / unblock from any profile; blocked users list in Settings.
 - Report screen: reason list + details + submit; confirmation. Also reachable from map sheet rows.
+- **Built:** `src/features/safety/` (api, `useSafetyActions`, `PersonMenuButton` "⋯" →
+  Report / Block, `ReportButton` + `BlockButton` for F7's profile, `ReportForm`,
+  `BlockedUsersList`). Routes `/(app)/report` (params `userId`, `name`, `sessionId?`) and
+  `/(app)/blocked-users`. Settings has a "Privacy & safety → Blocked users" row; every map
+  sheet row (not yours) has "⋯". Block asks first, then the map refetches.
+- Blocked list shows avatars (`AvatarView`). Follow-up: verify the uOttawa Protection
+  Services number in `safety.emergency` before launch.
 
 ### F7 — Friends + profile screen (FE)
 

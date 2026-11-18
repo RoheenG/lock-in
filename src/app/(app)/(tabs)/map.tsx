@@ -14,7 +14,7 @@ import { colors, radii, shadows, spacing } from '@/theme';
 export default function MapTab() {
   const { t } = useTranslation();
   const { session } = useAuth();
-  const { activity, failed } = useCampusActivity();
+  const { activity, failed, refetch } = useCampusActivity();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const now = useNow(selectedId !== null, 30_000);
   const total = activity.reduce((n, a) => n + a.people.length, 0);
@@ -37,6 +37,7 @@ export default function MapTab() {
         myUserId={session?.user.id ?? ''}
         now={now}
         onClose={() => setSelectedId(null)}
+        onBlocked={() => void refetch()}
       />
     </View>
   );

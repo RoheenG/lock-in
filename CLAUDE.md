@@ -72,11 +72,12 @@ src/
     index.tsx          "/" — redirects each AuthStage to its home (features/auth/stages.ts)
     sign-in.tsx  verify-code.tsx  date-of-birth.tsx  age-blocked.tsx  terms.tsx
     about-you.tsx  your-classes.tsx  your-avatar.tsx   Onboarding (stage needsProfile)
-    (app)/             Signed-in app (Stack): settings.tsx, about.tsx, other pushed pages
+    (app)/             Signed-in app (Stack): settings, about, edit-avatar, report, blocked-users…
       (tabs)/          Tab bar: map.tsx, lock-in.tsx, friends.tsx, me.tsx
   components/ui/       Shared, small, theme-only components (AppText, Button, TextField…)
   features/<name>/     One folder per feature: api.ts (Supabase calls), hooks, components
     auth/              AuthProvider, sign-in/OTP, DOB, delete account
+    safety/            block / unblock / report (PersonMenuButton, ReportForm, BlockedUsersList)
     onboarding/        name, program, year, classes, avatar step → complete_onboarding()
     avatar/            avatar JSON (config.ts), Avataaars mapping (render.ts), AvatarView, builder
     lockin/            start/end lock-in, buildings, campus activity (map) + Realtime
