@@ -8,6 +8,15 @@
 
 <!-- device / Expo Go, local Supabase, SQL checks… -->
 
+## Merge label
+
+<!-- needs-review = touches supabase/, auth/sign-up, features/safety or session visibility → the
+other developer must approve first. auto-merge-ok = none of those → may merge once CI passes.
+See CLAUDE.md → Merge rule. Run: git diff --name-only origin/main...HEAD -->
+
+- [ ] `needs-review`
+- [ ] `auto-merge-ok`
+
 ## Checklist
 
 - [ ] `npm run check` passes

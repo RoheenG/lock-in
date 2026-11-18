@@ -46,7 +46,8 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
 - **Backend:** Supabase — Auth (email OTP), Postgres + RLS, Realtime, Storage, Edge Functions.
 - **Map:** `react-native-maps` — pastel `customMapStyle` on Android (`src/theme/mapStyle.ts`),
   Apple's `mutedStandard` on iOS. Building pins only; never `showsUserLocation`. Web previews
-  use `CampusMap.web.tsx` (a list) because the map has no web support.
+  use `CampusMap.web.tsx` (a list) because the map has no web support. Android builds need
+  `GOOGLE_MAPS_ANDROID_API_KEY` (read by `app.config.ts`, never committed).
 - **Avatars:** DiceBear **Avataaars** (`@dicebear/core@9` + `@dicebear/avataaars@9.4.x`, rendered
   with `react-native-svg`). Avatar = JSON on `profiles.avatar`: base colour, face, hair, outfit,
   hat, accessory. Note: `@dicebear/core@10` does **not** work with avataaars 9.x — keep both on 9.
@@ -103,6 +104,9 @@ supabase/
 - **SQL:** `security definer` functions always `set search_path = ''` and fully qualify names.
   Revoke `execute` from `public, anon` on anything clients shouldn't call.
 - Imports: `@/…` alias for `src/…`. Formatting: Prettier (`npm run format`).
+- **New package?** Install it (`npx expo install …`) so it lands in `package.json` +
+  `package-lock.json` — never rely on something that only happens to be in `node_modules`.
+  `npm run check:deps` (in CI) fails otherwise.
 - Accessibility: buttons have `accessibilityRole`, inputs have labels.
 
 ## Commands
@@ -110,7 +114,8 @@ supabase/
 ```bash
 npm start              # Expo dev server (scan QR with Expo Go)
 npm run web            # quick preview in a browser (no maps; Alert dialogs don't show)
-npm run check          # typecheck + prettier check — run before every PR
+npm run check          # typecheck + dependency check + prettier check — run before every PR
+npm run check:deps     # every imported package is in package.json and installed
 npm run format         # prettier --write
 npm run db:start       # local Supabase (Docker)
 npm run db:reset       # re-apply all migrations + seed locally
@@ -122,9 +127,22 @@ npm run db:types       # regenerate src/types/database.ts from the local DB
 
 - **Never push to `main`.** Every change goes on a feature branch → pull request → merge.
   One issue (or one tightly related group) per branch.
-- **One OK is enough to merge.** Either developer (the author included) can merge a PR once
-  they're happy with it and the checks below pass. Reviews from the other developer are
-  welcome but not required. Claude merges only when its developer says to.
+- **Merge rule — label every PR `needs-review` or `auto-merge-ok`:**
+  - **`needs-review`** if the PR changes ANY of these "protected" areas. It may only be merged
+    after the **other developer approves it** on GitHub (RoheenG's PRs → Younes-SEG approves;
+    Younes-SEG's PRs → RoheenG approves). Nobody, human or Claude, merges it before that.
+    - `supabase/**` (migrations, RLS, functions, templates, config)
+    - auth / sign-up: `src/features/auth/**`, `src/app/_layout.tsx` (auth gate),
+      `src/app/index.tsx`, `sign-in.tsx`, `verify-code.tsx`, `date-of-birth.tsx`,
+      `age-blocked.tsx`, `terms.tsx`
+    - safety: `src/features/safety/**` (block, report)
+    - session visibility: anything that changes who can see a lock-in session —
+      `src/features/lockin/api.ts`, `useCampusActivity.ts`, the visibility options in
+      `LockInForm.tsx`
+  - **`auto-merge-ok`** if it touches none of the above. The author (or the author's Claude)
+    may merge it **once CI passes** — no approval needed.
+  - **Unsure? Use `needs-review`.** Re-check the label whenever you push more commits.
+  - Check before merging: `git diff --name-only origin/main...HEAD`.
 - Branch names: `feat/<issue-id>-<short-name>` (e.g. `feat/F5-lock-in-screen`), `fix/…`, `chore/…`.
 - Before opening a PR: `npm run check` passes; if you added a migration, `npm run db:reset` works
   and `npm run db:types` is re-run and committed.
