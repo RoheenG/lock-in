@@ -255,12 +255,12 @@ otp_expiry = 3600
 # Lock In: emails show a 6-digit code ({{ .Token }}) instead of a link.
 # New users get the "confirmation" email, returning users get "magic_link".
 [auth.email.template.confirmation]
-subject = "Your Lock In code"
-content_path = "./supabase/templates/otp_code.html"
+subject = "Your Lock In code: welcome!"
+content_path = "./supabase/templates/confirm_signup.html"
 
 [auth.email.template.magic_link]
-subject = "Your Lock In code"
-content_path = "./supabase/templates/otp_code.html"
+subject = "Your Lock In sign-in code"
+content_path = "./supabase/templates/magic_link.html"
 
 # Uncomment to customize email template
 # [auth.email.template.invite]
