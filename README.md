@@ -105,6 +105,15 @@ the same network (or run `npx expo start --tunnel`).
 
 ## Daily workflow
 
+After every `git pull` (or switching branches), install anything new — otherwise you'll see
+errors like "Unable to resolve react-native-maps":
+
+```bash
+npm install
+```
+
+Start new work from fresh `main`:
+
 ```bash
 git fetch origin
 ```
@@ -146,7 +155,8 @@ Commit the migration and the regenerated `src/types/database.ts` together.
 | ----------------------- | --------------------------------------------- |
 | `npm start`             | Expo dev server                               |
 | `npm run web`           | Quick browser preview (no maps / Alerts)      |
-| `npm run check`         | Typecheck + formatting check                  |
+| `npm run check`         | Typecheck + dependency check + formatting     |
+| `npm run check:deps`    | Imported packages are declared + installed    |
 | `npm run format`        | Format everything with Prettier               |
 | `npm run db:start/stop` | Start/stop local Supabase                     |
 | `npm run db:reset`      | Re-apply migrations + seed locally            |

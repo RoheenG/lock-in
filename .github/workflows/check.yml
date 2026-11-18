@@ -15,4 +15,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Every imported package is declared in package.json
+        run: npm run check:deps
       - run: npm run check
