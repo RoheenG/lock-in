@@ -148,6 +148,10 @@ errors like "Unable to resolve react-native-maps":
 npm install
 ```
 
+If `npm run check` says a route like `"/your-photo"` isn't assignable to `Href` even though the
+file exists, your local typed-routes cache (`.expo/types`, gitignored) is stale — start the dev
+server once (`npm start`, then stop it) to regenerate it. CI never has this cache, so it's local only.
+
 Start new work from fresh `main`:
 
 ```bash
