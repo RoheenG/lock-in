@@ -148,9 +148,11 @@ npm run db:types       # regenerate src/types/database.ts from the local DB
      push, and wait for CI again.
   3. No merge conflicts.
   - **Never force-push `main`** and never push to `main` directly.
-  - **Never run `supabase db push` (or anything else) against the hosted project** — RoheenG does
-    that. After merging a PR that adds a file in `supabase/migrations/`, tell RoheenG so they can
-    run `db push`.
+  - **Migrations deploy themselves:** after a merge to `main`, `deploy-db` runs `supabase db push`
+    to `lock-in-dev` once `db-tests` passed (secret `SUPABASE_DB_URL`, README → "Automatic
+    database deploys"). **Nobody, human or Claude, runs `db push` or anything else against the
+    hosted project by hand.** After merging a PR with a migration, check the `deploy-db` run on
+    the Actions tab and tell RoheenG if it failed.
   - Claude still only _works_ on its own developer's issues (see below); this rule is about merging.
 - Branch names: `feat/<issue-id>-<short-name>` (e.g. `feat/F5-lock-in-screen`), `fix/…`, `chore/…`.
 - Before opening a PR: `npm run check` passes; if you added a migration, `npm run db:reset` works
