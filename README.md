@@ -64,7 +64,8 @@ Ask RoheenG to invite you under **Organization → Team** on supabase.com, then 
 anon key in step 4. This is how it was set up (repeat for a new project, e.g. production):
 
 1. Create the project at supabase.com.
-2. Link it and push the migrations and the Edge Function:
+2. Link it and push the migrations and the Edge Function (first time only — after that,
+   merges deploy migrations automatically, see "Automatic database deploys"):
 
    ```bash
    npx supabase link --project-ref YOUR_PROJECT_REF
@@ -134,6 +135,37 @@ npm start
 Scan the QR code with the Camera app (iOS) or Expo Go (Android). The map works in Expo Go
 with no API key (a Google Maps key is only needed for real Android builds — ISSUES.md R1). Phone and computer must be on
 the same network (or run `npx expo start --tunnel`).
+
+## Automatic database deploys (lock-in-dev)
+
+Merging a PR that changes `supabase/migrations/` deploys those migrations to the hosted project
+**automatically** — nobody runs `supabase db push` by hand any more.
+
+How it works (`.github/workflows/deploy-db.yml`):
+
+1. A merge to `main` runs the `db-tests` workflow (pgTAP tests on a fresh database).
+2. **Only if `db-tests` passes**, `deploy-db` starts. If that merge changed
+   `supabase/migrations/`, it shows a dry run, then runs
+   `supabase db push --remote=$SUPABASE_DB_URL --skip-vault --yes`. Otherwise it does nothing.
+3. One deploy runs at a time. To retry a failed deploy: **Actions → deploy-db → Run workflow**
+   (a manual run pushes any pending migrations).
+
+### One-time setup: the `SUPABASE_DB_URL` secret
+
+1. **Get the connection string** — Supabase dashboard → project **lock-in-dev** → **Connect**
+   (top bar) → **Session pooler** → copy the **URI**. It looks like
+   `postgresql://postgres.<project-ref>:[YOUR-PASSWORD]@aws-0-<region>.pooler.supabase.com:5432/postgres`.
+   Replace `[YOUR-PASSWORD]` with the database password (Project Settings → Database → reset it
+   if you don't have it). If the password has special characters (`@ : / ? # %`),
+   URL-encode them (e.g. `@` → `%40`).
+2. **Add it to GitHub** — <https://github.com/RoheenG/lock-in/settings/secrets/actions> (repo →
+   **Settings** → left sidebar **Secrets and variables** → **Actions** → **Repository secrets** tab
+   → **New repository secret**). Name: `SUPABASE_DB_URL`, Secret: the URI → **Add secret**.
+3. Done. Never put this string in the repo, in `.env.example`, in chat or in a PR. The workflow
+   only reads it from an env var and GitHub masks it in logs.
+
+If the secret is missing, `deploy-db` fails with "Repository secret SUPABASE_DB_URL is not set"
+(the merge itself is unaffected — fix the secret, then **Run workflow**).
 
 ## Android builds: Google Maps key
 

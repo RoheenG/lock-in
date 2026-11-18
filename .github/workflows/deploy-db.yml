@@ -1,0 +1,80 @@
+name: deploy-db
+
+# Pushes new migrations to the hosted Supabase project `lock-in-dev`.
+# Runs ONLY after the `db-tests` workflow succeeded for a push to main (i.e. a merge),
+# and only pushes when that merge changed supabase/migrations/. "Run workflow" on the
+# Actions tab re-runs it by hand (e.g. after a failed deploy) and always pushes pending ones.
+#
+# Secret: SUPABASE_DB_URL = the session pooler connection string (see README →
+# "Automatic database deploys"). It is only ever read from an env var — never echoed,
+# never written into the command text — and GitHub masks it in logs.
+on:
+  workflow_run:
+    workflows: [db-tests]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; never cancel one that is already applying migrations.
+concurrency:
+  group: deploy-db
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  push-migrations:
+    # From workflow_run: only when the tests passed on a push to main (not a PR run).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Deploy exactly the commit the tests passed on.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+
+      - name: Did this merge change supabase/migrations?
+        id: changes
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "migrations=true" >> "$GITHUB_OUTPUT"; echo "Manual run: pushing any pending migrations."
+          elif git diff --quiet HEAD^1 HEAD -- supabase/migrations; then
+            echo "migrations=false" >> "$GITHUB_OUTPUT"; echo "No migration changes in this merge — nothing to deploy."
+          else
+            echo "migrations=true" >> "$GITHUB_OUTPUT"; echo "Changed migrations:"; git diff --name-only HEAD^1 HEAD -- supabase/migrations
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.changes.outputs.migrations == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - if: steps.changes.outputs.migrations == 'true'
+        run: npm ci
+
+      - name: Check the secret is configured (without printing it)
+        if: steps.changes.outputs.migrations == 'true'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Repository secret SUPABASE_DB_URL is not set (README → Automatic database deploys)."
+            exit 1
+          fi
+
+      - name: Preview (dry run)
+        if: steps.changes.outputs.migrations == 'true'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: npx supabase db push --remote="$SUPABASE_DB_URL" --dry-run --skip-vault --yes
+
+      - name: Push migrations to lock-in-dev
+        if: steps.changes.outputs.migrations == 'true'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: npx supabase db push --remote="$SUPABASE_DB_URL" --skip-vault --yes
