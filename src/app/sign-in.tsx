@@ -15,25 +15,38 @@ export default function SignInScreen() {
   useEffect(() => {
     fetchAllowedDomains()
       .then(setDomains)
-      .catch(() => setDomains([])); // server hook still enforces the rule
+      .catch(() => setDomains([])); // retried on submit; the server trigger enforces the rule anyway
   }, []);
 
   const domainList = domains.map((d) => `@${d}`).join(', ');
+
+  /** Allowed domains, re-fetching once if the first load failed. Empty = unknown. */
+  async function allowedDomains(): Promise<string[]> {
+    if (domains.length > 0) return domains;
+    try {
+      const fresh = await fetchAllowedDomains();
+      setDomains(fresh);
+      return fresh;
+    } catch {
+      return [];
+    }
+  }
 
   async function onSubmit() {
     setError(null);
     const domain = emailDomain(email);
     if (!domain) return setError(t('auth.invalidEmail'));
-    if (domains.length > 0 && !domains.includes(domain)) {
-      return setError(t('auth.domainNotAllowed', { domains: domainList }));
-    }
     setLoading(true);
+    const allowed = await allowedDomains();
+    // "Use your university email" only when we KNOW the domain isn't allowed.
+    if (allowed.length > 0 && !allowed.includes(domain)) {
+      setLoading(false);
+      return setError(t('auth.domainNotAllowed', { domains: allowed.map((d) => `@${d}`).join(', ') }));
+    }
     const code = await sendEmailCode(email);
     setLoading(false);
     if (code === null) {
       router.push({ pathname: '/verify-code', params: { email: email.trim().toLowerCase() } });
-    } else if (code === 'domain_not_allowed') {
-      setError(t('auth.domainNotAllowed', { domains: domainList || '@uottawa.ca' }));
     } else if (code === 'rate_limited') {
       setError(t('auth.tooManyRequests'));
     } else {

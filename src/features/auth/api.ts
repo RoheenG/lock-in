@@ -16,16 +16,20 @@ export async function fetchAllowedDomains(): Promise<string[]> {
   return data.map((row) => row.domain);
 }
 
-export type AuthErrorCode = 'domain_not_allowed' | 'invalid_code' | 'rate_limited' | 'unknown';
+/**
+ * `domain_not_allowed` is NOT produced here: the sign-in screen checks the email's domain
+ * against `school_email_domains` before calling Auth, and only that check shows
+ * "Use your university email". Anything the server rejects after that (including
+ * "Database error saving new user" from the `enforce_signup_email` trigger, e.g. a
+ * blocked email) is a generic failure — logged here, shown as "try again".
+ */
+export type AuthErrorCode = 'invalid_code' | 'rate_limited' | 'unknown';
 
 function toAuthErrorCode(error: { status?: number; message?: string; code?: string }): AuthErrorCode {
   if (error.status === 429 || error.code === 'over_email_send_rate_limit') return 'rate_limited';
-  // The `enforce_signup_email` trigger rejects non-university (and blocked) emails while the
-  // user is being created; Supabase Auth reports that as a 500 "Database error saving new user".
-  // (403 is kept for any future Auth hook.)
-  if (error.status === 500 && /database error saving new user/i.test(error.message ?? '')) return 'domain_not_allowed';
-  if (error.status === 403 && /university|sign up/i.test(error.message ?? '')) return 'domain_not_allowed';
   if (error.code === 'otp_expired' || /token|otp|expired|invalid/i.test(error.message ?? '')) return 'invalid_code';
+  // Never log the email address — status, code and message only.
+  console.error('[auth] request failed', { status: error.status, code: error.code, message: error.message });
   return 'unknown';
 }
 
