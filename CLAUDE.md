@@ -71,11 +71,13 @@ src/
     _layout.tsx        Providers, fonts, auth gate (Stack.Protected by AuthStage)
     index.tsx          "/" — redirects each AuthStage to its home (features/auth/stages.ts)
     sign-in.tsx  verify-code.tsx  date-of-birth.tsx  age-blocked.tsx  terms.tsx
+    about-you.tsx  your-classes.tsx   Onboarding (stage needsProfile)
     (app)/             Signed-in app (Stack): settings.tsx, about.tsx, other pushed pages
       (tabs)/          Tab bar: map.tsx, lock-in.tsx, friends.tsx, me.tsx
   components/ui/       Shared, small, theme-only components (AppText, Button, TextField…)
   features/<name>/     One folder per feature: api.ts (Supabase calls), hooks, components
     auth/              AuthProvider, sign-in/OTP, DOB, delete account
+    onboarding/        name, program, year, classes → complete_onboarding()
     lockin/            start/end lock-in, buildings, campus activity (map) + Realtime
     stats/             lock-in stats + streaks (get_my_stats / get_user_stats)
   lib/                 supabase.ts (typed client), config.ts, dates.ts, hooks/ (useNow…)

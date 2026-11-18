@@ -44,6 +44,30 @@
     "blockedBody": "You need to be 18 or older to use Lock In, so this account has been locked. You can delete it from here.",
     "deleteAccount": "Delete this account"
   },
+  "onboarding": {
+    "detailsTitle": "Tell us about you",
+    "detailsSubtitle": "This is what friends and classmates see on your profile.",
+    "name": "Name",
+    "nameHint": "Your first name, or how friends know you.",
+    "program": "Program",
+    "programPlaceholder": "e.g. Software Engineering",
+    "year": "Year of study",
+    "yearOption": "Year {{year}}",
+    "nameRequired": "Add your name.",
+    "programRequired": "Add your program.",
+    "yearRequired": "Pick your year.",
+    "classesTitle": "What are you taking?",
+    "classesSubtitle": "Add your course codes so you can find classmates and lock in together. You can change these later.",
+    "courseCode": "Course code",
+    "courseCodePlaceholder": "SEG 3102",
+    "addCourse": "Add",
+    "removeCourse": "Remove {{code}}",
+    "noCoursesYet": "No classes yet. You can skip this and add them later.",
+    "courseInvalid": "Use 3 letters and 4 numbers, like SEG 3102.",
+    "courseDuplicate": "You already added that one.",
+    "courseTooMany": "That's the max: 12 classes.",
+    "finish": "Finish"
+  },
   "terms": {
     "title": "Terms (draft)",
     "body": "DRAFT — replace with real terms before launch.\n\n1. You must be 18 or older to use Lock In.\n2. You must sign up with your own university email.\n3. Lock In only shows the building and floor you choose. It never uses your GPS location.\n4. Be kind. Harassment, spam and fake accounts are removed. You can block or report anyone.\n5. You can delete your account at any time from Settings."

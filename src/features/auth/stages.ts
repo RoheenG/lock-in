@@ -7,5 +7,6 @@ export const HOME_FOR_STAGE: Record<Exclude<AuthStage, 'loading'>, Href> = {
   signedOut: '/sign-in',
   ageBlocked: '/age-blocked',
   needsDob: '/date-of-birth',
+  needsProfile: '/about-you',
   ready: '/map',
 };
