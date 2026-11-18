@@ -177,7 +177,8 @@ Push your branch and open a pull request. **Never push to `main`.** Full rules i
 npm run db:new add_something
 ```
 
-Write SQL in the new file (enable RLS + policies for any new table), then:
+Write SQL in the new file (enable RLS + policies for any new table), add tests for it in
+`supabase/tests/` (see the existing files and CLAUDE.md), then:
 
 ```bash
 npm run db:reset
@@ -185,6 +186,10 @@ npm run db:reset
 
 ```bash
 npm run db:types
+```
+
+```bash
+npm run db:test
 ```
 
 Commit the migration and the regenerated `src/types/database.ts` together.
@@ -201,4 +206,5 @@ Commit the migration and the regenerated `src/types/database.ts` together.
 | `npm run db:start/stop` | Start/stop local Supabase                     |
 | `npm run db:reset`      | Re-apply migrations + seed locally            |
 | `npm run db:new <name>` | Create a migration file                       |
+| `npm run db:test`       | Run the database (RLS/RPC) tests              |
 | `npm run db:types`      | Regenerate TypeScript types from the local DB |

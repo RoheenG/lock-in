@@ -95,6 +95,7 @@ supabase/
   templates/           Auth email templates (6-digit code)
   config.toml          Local Supabase config (auth hook, OTP email)
   seed.sql             Local-only dev seed (reference data lives in migrations)
+  tests/               pgTAP tests for RLS + RPCs (`npm run db:test`); 000_helpers = tests.* helpers
 ```
 
 ## Coding conventions
@@ -108,6 +109,10 @@ supabase/
   go through `security definer` RPCs in SQL, not client-side checks.
 - **SQL:** `security definer` functions always `set search_path = ''` and fully qualify names.
   Revoke `execute` from `public, anon` on anything clients shouldn't call.
+- **Every new table, policy or RPC gets tests** in `supabase/tests/NN_<area>.test.sql` (pgTAP, one
+  transaction, `rollback` at the end). Use `tests.create_user('ana')`, `tests.as_user('ana')`,
+  `tests.as_service()`. Test who CAN and who CANNOT (blocked, suspended, not onboarded, stranger).
+  CI (`db-tests`) runs them and fails if `src/types/database.ts` is stale.
 - Imports: `@/…` alias for `src/…`. Formatting: Prettier (`npm run format`).
 - **New package?** Install it (`npx expo install …`) so it lands in `package.json` +
   `package-lock.json` — never rely on something that only happens to be in `node_modules`.
@@ -125,6 +130,7 @@ npm run format         # prettier --write
 npm run db:start       # local Supabase (Docker)
 npm run db:reset       # re-apply all migrations + seed locally
 npm run db:new <name>  # new migration file
+npm run db:test        # pgTAP tests in supabase/tests (needs local Supabase / `npx supabase db start`)
 npm run db:types       # regenerate src/types/database.ts from the local DB
 ```
 

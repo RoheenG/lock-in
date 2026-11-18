@@ -1,0 +1,34 @@
+name: db-tests
+
+# Runs the pgTAP suite in supabase/tests against a fresh database built from
+# supabase/migrations, and checks src/types/database.ts matches the schema.
+on:
+  pull_request:
+    paths:
+      - 'supabase/**'
+      - 'src/types/database.ts'
+      - '.github/workflows/db-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - 'src/types/database.ts'
+
+jobs:
+  db:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start Postgres with all migrations
+        run: npx supabase db start
+      - name: RLS + RPC tests (pgTAP)
+        run: npm run db:test
+      - name: Generated types are up to date (run `npm run db:types` if this fails)
+        run: |
+          npm run db:types
+          git diff --exit-code src/types/database.ts
