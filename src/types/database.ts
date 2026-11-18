@@ -621,7 +621,9 @@ export type Database = {
         };
       };
       are_friends: { Args: { a: string; b: string }; Returns: boolean };
+      can_see_session: { Args: { p_session_id: string; p_viewer: string }; Returns: boolean };
       can_see_user: { Args: { target: string; viewer: string }; Returns: boolean };
+      cancel_invite: { Args: { p_invite_id: string }; Returns: undefined };
       close_expired_lock_ins: { Args: Record<PropertyKey, never>; Returns: undefined };
       complete_onboarding: { Args: Record<PropertyKey, never>; Returns: undefined };
       current_school_id: { Args: Record<PropertyKey, never>; Returns: string };
@@ -697,6 +699,24 @@ export type Database = {
           year: number;
         }[];
       };
+      get_my_invites: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          building_id: string;
+          building_name: string;
+          created_at: string;
+          direction: string;
+          expires_at: string;
+          floor: string;
+          invite_id: string;
+          kind: Database['public']['Enums']['invite_kind'];
+          other_avatar: Json;
+          other_display_name: string;
+          other_user_id: string;
+          session_id: string;
+          status: Database['public']['Enums']['invite_status'];
+        }[];
+      };
       get_my_stats: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -729,6 +749,26 @@ export type Database = {
       is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };
       photo_owner: { Args: { p_name: string }; Returns: string };
       remove_friend: { Args: { p_user_id: string }; Returns: undefined };
+      request_to_join: {
+        Args: { p_session_id: string };
+        Returns: {
+          created_at: string;
+          expires_at: string;
+          from_user: string;
+          id: string;
+          kind: Database['public']['Enums']['invite_kind'];
+          responded_at: string | null;
+          session_id: string | null;
+          status: Database['public']['Enums']['invite_status'];
+          to_user: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'session_invites';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       respond_friend_request: {
         Args: { p_accept: boolean; p_request_id: string };
         Returns: {
@@ -742,6 +782,26 @@ export type Database = {
         SetofOptions: {
           from: '*';
           to: 'friendships';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      respond_invite: {
+        Args: { p_accept: boolean; p_invite_id: string };
+        Returns: {
+          created_at: string;
+          expires_at: string;
+          from_user: string;
+          id: string;
+          kind: Database['public']['Enums']['invite_kind'];
+          responded_at: string | null;
+          session_id: string | null;
+          status: Database['public']['Enums']['invite_status'];
+          to_user: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'session_invites';
           isOneToOne: true;
           isSetofReturn: false;
         };
@@ -771,6 +831,26 @@ export type Database = {
         SetofOptions: {
           from: '*';
           to: 'friendships';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      send_invite: {
+        Args: { p_session_id?: string; p_to_user: string };
+        Returns: {
+          created_at: string;
+          expires_at: string;
+          from_user: string;
+          id: string;
+          kind: Database['public']['Enums']['invite_kind'];
+          responded_at: string | null;
+          session_id: string | null;
+          status: Database['public']['Enums']['invite_status'];
+          to_user: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'session_invites';
           isOneToOne: true;
           isSetofReturn: false;
         };

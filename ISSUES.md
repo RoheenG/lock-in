@@ -17,7 +17,7 @@ How to use this file (humans and Claude):
 | S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude     | `main` (initial push)     | Done      |
 | B1  | BE   | Lock-in RPCs + expiry job               | —          | RoheenG    | `feat/B1-lock-in-rpcs`    | Done      |
 | B2  | BE   | Friends RPCs, people search, mutuals    | —          | RoheenG    | `feat/B2-friends-rpcs`    | In review |
-| B3  | BE   | Invites + join-request RPCs             | B1, B2     | RoheenG    |                           | Todo      |
+| B3  | BE   | Invites + join-request RPCs             | B1, B2     | RoheenG    | `feat/B3-invites-rpcs`    | In review |
 | B4  | BE   | Stats + streak RPCs                     | B1         | RoheenG    | `feat/B4-stats`           | Done      |
 | B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG | `feat/B5-safety-rpcs`     | Done      |
 | B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                           | Todo      |
@@ -93,6 +93,14 @@ DOB rules, column protection, Storage folder policies, account deletion incl. ph
   to see the session), `respond_invite(id, accept)`, `cancel_invite(id)`.
 - Expiry: tied to the session's `expires_at`, else 2 h (trigger already exists). Mark
   `expired` lazily in reads + in B1's cron job. Rate limit: max 10 pending invites per sender.
+
+- **Built** (`20261118031000_invites_rpcs.sql`): `send_invite(to, session?)` (friends only; an
+  attached session must be my active one; re-send returns the same invite), `request_to_join(session)`
+  (only sessions I can see — new helper `can_see_session`, same rule as the map), `respond_invite`
+  (returns the row; status `expired` if too late instead of an error), `cancel_invite`,
+  `get_my_invites()` (both directions + answered in the last 24 h, with name/avatar and building/floor).
+  Max 10 pending per sender. New trigger: ending a session expires its pending invites/requests.
+  Client: `src/features/invites/api.ts` (incl. `subscribeToInvites` for Realtime).
 
 ### B4 — Stats + streak (BE)
 
@@ -224,6 +232,11 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 
 ## Notes between devs
 
+- **B3 → F9 (Younes-SEG):** use `@/features/invites` — `sendInvite(friendId, mySessionId?)`,
+  `requestToJoin(sessionId)` (map sheet rows have `session_id`), `respondToInvite` (returns the
+  status: show "expired" when it returns `'expired'`), `cancelInvite`, `fetchMyInvites`, and
+  `subscribeToInvites` for the in-app banner (refetch in the callback). Typed `InvitesError.code`.
+
 - **B2 → F7 (Younes-SEG):** everything the Friends tab + profile screen need is in
   `@/features/friends` (`searchPeople`, `sendFriendRequest`, `respondToFriendRequest`,
   `removeFriend`, `fetchMyFriends`, `fetchFriendRequests`, `fetchMutuals`) with typed error codes
@@ -244,11 +257,7 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   list screens. Push full-screen pages (profile, report…) as files in `src/app/(app)/` so they
   open over the tabs.
 
-- **B1 → B3 (Younes-SEG):** `end_lock_in()` does not touch `session_invites`. Invites tied to a
-  session keep `expires_at` = the session's planned expiry, so after an early End they stay
-  `pending` until then. Suggest B3 cancels/expires pending invites for that session when it ends
-  (e.g. a trigger on `lock_in_sessions` when `ended_at` is set). The hourly job already marks
-  invites past `expires_at` as `expired`.
+- ~~**B1 → B3:** ending a session left its invites pending~~ — fixed in B3 (trigger expires them).
 - **B1 → F5/F8 testing before F1 lands:** `start_lock_in` requires an onboarded user. Until the
   onboarding screens exist, onboard yourself locally in the SQL editor / psql (local DB only):
   `update profiles set display_name = 'Me', program = 'SEG', year = 3, onboarded_at = now() where id = '<your user id>';`

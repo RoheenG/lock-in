@@ -79,6 +79,7 @@ src/
     lockin/            start/end lock-in, buildings, campus activity (map) + Realtime
     stats/             lock-in stats + streaks (get_my_stats / get_user_stats)
     friends/           requests, search, friends list, mutuals (B2 RPCs)
+    invites/           invites + join requests + Realtime (B3 RPCs)
   lib/                 supabase.ts (typed client), config.ts, dates.ts, hooks/ (useNow…)
   theme/               tokens.ts — ALL colours, spacing, radii, fonts, motion
   i18n/                index.ts + locales/en.json — ALL user-facing text
