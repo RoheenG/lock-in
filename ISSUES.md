@@ -18,7 +18,7 @@ How to use this file (humans and Claude):
 | B1  | BE   | Lock-in RPCs + expiry job               | —          | RoheenG    | `feat/B1-lock-in-rpcs`   | Done      |
 | B2  | BE   | Friends RPCs, people search, mutuals    | —          | Younes-SEG |                          | Todo      |
 | B3  | BE   | Invites + join-request RPCs             | B1, B2     | Younes-SEG |                          | Todo      |
-| B4  | BE   | Stats + streak RPCs                     | B1         | RoheenG    |                          | Todo      |
+| B4  | BE   | Stats + streak RPCs                     | B1         | RoheenG    | `feat/B4-stats`          | In review |
 | B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG |                          | Todo      |
 | B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                          | Todo      |
 | B7  | BE   | Verify uOttawa building coords + floors | —          | RoheenG    |                          | Todo      |
@@ -90,6 +90,11 @@ DOB rules, column protection, Storage folder policies, account deletion incl. ph
   daily streak and longest streak (days in the school timezone with ≥ 1 session; a session counts
   `least(coalesce(ended_at, now()), expires_at) - started_at`), hours this week (Mon–Sun),
   last 7 days per-day minutes, member since.
+- **Built** (`20261118000200_stats.sql`): `get_user_stats(user_id)` / `get_my_stats()`. A day
+  counts for streaks at ≥ 5 min total; a session counts toward the day it started; running
+  sessions count up to now; current streak stays alive until the end of today if you studied
+  yesterday. Client: `src/features/stats/api.ts` (`fetchMyStats`, `fetchUserStats`) — F7's
+  profile screen can use `fetchUserStats`.
 
 ### B5 — Safety RPCs (BE)
 

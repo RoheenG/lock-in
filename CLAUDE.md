@@ -74,6 +74,7 @@ src/
   features/<name>/     One folder per feature: api.ts (Supabase calls), hooks, components
     auth/              AuthProvider, sign-in/OTP, DOB, delete account
     lockin/            start/end lock-in, buildings, campus activity (map) + Realtime
+    stats/             lock-in stats + streaks (get_my_stats / get_user_stats)
   lib/                 supabase.ts (typed client), config.ts, dates.ts, hooks/ (useNow…)
   theme/               tokens.ts — ALL colours, spacing, radii, fonts, motion
   i18n/                index.ts + locales/en.json — ALL user-facing text
