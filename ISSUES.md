@@ -12,26 +12,26 @@ How to use this file (humans and Claude):
 
 ## Board
 
-| ID  | Type | Task                                    | Needs      | Owner      | Branch                 | Status    |
-| --- | ---- | --------------------------------------- | ---------- | ---------- | ---------------------- | --------- |
-| S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude     | `main` (initial push)  | Done      |
-| B1  | BE   | Lock-in RPCs + expiry job               | —          | RoheenG    | `feat/B1-lock-in-rpcs` | In review |
-| B2  | BE   | Friends RPCs, people search, mutuals    | —          | Younes-SEG |                        | Todo      |
-| B3  | BE   | Invites + join-request RPCs             | B1, B2     | Younes-SEG |                        | Todo      |
-| B4  | BE   | Stats + streak RPCs                     | B1         | RoheenG    |                        | Todo      |
-| B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG |                        | Todo      |
-| B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                        | Todo      |
-| B7  | BE   | Verify uOttawa building coords + floors | —          | RoheenG    |                        | Todo      |
-| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG |                        | Todo      |
-| F2  | FE   | Onboarding: optional profile photo      | F1         | Younes-SEG |                        | Todo      |
-| F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG |                        | Todo      |
-| F4  | FE   | Tab shell + Settings screen             | —          | RoheenG    |                        | Todo      |
-| F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | RoheenG    |                        | Todo      |
-| F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG |                        | Todo      |
-| F7  | FE   | Friends screen + user profile screen    | B2, F6     | Younes-SEG |                        | Todo      |
-| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    |                        | Todo      |
-| F9  | FE   | Invites screen + in-app alerts          | B3, F7     | Younes-SEG |                        | Todo      |
-| F10 | FE   | Stats screen + profile stats            | B4         | RoheenG    |                        | Todo      |
+| ID  | Type | Task                                    | Needs      | Owner      | Branch                  | Status    |
+| --- | ---- | --------------------------------------- | ---------- | ---------- | ----------------------- | --------- |
+| S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude     | `main` (initial push)   | Done      |
+| B1  | BE   | Lock-in RPCs + expiry job               | —          | RoheenG    | `feat/B1-lock-in-rpcs`  | Done      |
+| B2  | BE   | Friends RPCs, people search, mutuals    | —          | Younes-SEG |                         | Todo      |
+| B3  | BE   | Invites + join-request RPCs             | B1, B2     | Younes-SEG |                         | Todo      |
+| B4  | BE   | Stats + streak RPCs                     | B1         | RoheenG    |                         | Todo      |
+| B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG |                         | Todo      |
+| B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                         | Todo      |
+| B7  | BE   | Verify uOttawa building coords + floors | —          | RoheenG    |                         | Todo      |
+| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG |                         | Todo      |
+| F2  | FE   | Onboarding: optional profile photo      | F1         | Younes-SEG |                         | Todo      |
+| F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG |                         | Todo      |
+| F4  | FE   | Tab shell + Settings screen             | —          | RoheenG    | `feat/F4-tabs-settings` | In review |
+| F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | RoheenG    |                         | Todo      |
+| F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG |                         | Todo      |
+| F7  | FE   | Friends screen + user profile screen    | B2, F6     | Younes-SEG |                         | Todo      |
+| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    |                         | Todo      |
+| F9  | FE   | Invites screen + in-app alerts          | B3, F7     | Younes-SEG |                         | Todo      |
+| F10 | FE   | Stats screen + profile stats            | B4         | RoheenG    |                         | Todo      |
 
 **Split (vertical slices = fewer conflicts):**
 
@@ -176,6 +176,13 @@ DOB rules, column protection, Storage folder policies, account deletion incl. ph
   member since. Same numbers on profile screens.
 
 ## Notes between devs
+
+- **F4 → F6/F7 (Younes-SEG):** Settings is `src/app/(app)/settings.tsx` — add your "Blocked
+  users" row there (a comment marks the spot). The Friends tab is a placeholder at
+  `src/app/(app)/(tabs)/friends.tsx`, and Me (`(tabs)/me.tsx`) is waiting for your profile
+  header. Use `ListGroup`/`ListRow` from `@/components/ui`, and `<Screen centered={false}>` for
+  list screens. Push full-screen pages (profile, report…) as files in `src/app/(app)/` so they
+  open over the tabs.
 
 - **B1 → B3 (Younes-SEG):** `end_lock_in()` does not touch `session_invites`. Invites tied to a
   session keep `expires_at` = the session's planned expiry, so after an early End they stay

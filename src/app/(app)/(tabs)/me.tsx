@@ -1,0 +1,17 @@
+import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+
+import { AppText, ListGroup, ListRow, Screen } from '@/components/ui';
+
+// Profile header (photo, badge, classes…) arrives with F7; stats row with F10.
+export default function MeTab() {
+  const { t } = useTranslation();
+  return (
+    <Screen centered={false}>
+      <AppText variant="title">{t('tabs.me')}</AppText>
+      <ListGroup>
+        <ListRow icon="settings-outline" label={t('settings.title')} onPress={() => router.push('/settings')} />
+      </ListGroup>
+    </Screen>
+  );
+}

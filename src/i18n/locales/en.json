@@ -43,16 +43,30 @@
     "blockedBody": "You need to be 18 or older to use Lock In, so this account has been locked. You can delete it from here.",
     "deleteAccount": "Delete this account"
   },
-  "home": {
-    "title": "You're in!",
-    "body": "Sign-in works. Profile, classes and avatar steps are next (see ISSUES.md).",
+  "terms": {
+    "title": "Terms (draft)",
+    "body": "DRAFT — replace with real terms before launch.\n\n1. You must be 18 or older to use Lock In.\n2. You must sign up with your own university email.\n3. Lock In only shows the building and floor you choose. It never uses your GPS location.\n4. Be kind. Harassment, spam and fake accounts are removed. You can block or report anyone.\n5. You can delete your account at any time from Settings."
+  },
+  "tabs": {
+    "map": "Map",
+    "lockIn": "Lock In",
+    "friends": "Friends",
+    "me": "Me"
+  },
+  "shell": {
+    "comingSoon": "Coming soon — we're still building this part."
+  },
+  "settings": {
+    "title": "Settings",
+    "legal": "Legal",
+    "account": "Account",
+    "terms": "Terms",
+    "about": "About & credits",
+    "creditsAvatars": "Avatars: Avataaars by Pablo Stanley (avataaars.com), via DiceBear.",
+    "creditsFont": "Font: Nunito by The Nunito Project Authors, SIL Open Font License 1.1.",
     "deleteAccount": "Delete my account",
     "deleteConfirmTitle": "Delete your account?",
     "deleteConfirmBody": "This permanently deletes your profile, photo, friends and lock-in history. This can't be undone.",
     "deleteConfirm": "Delete forever"
-  },
-  "terms": {
-    "title": "Terms (draft)",
-    "body": "DRAFT — replace with real terms before launch.\n\n1. You must be 18 or older to use Lock In.\n2. You must sign up with your own university email.\n3. Lock In only shows the building and floor you choose. It never uses your GPS location.\n4. Be kind. Harassment, spam and fake accounts are removed. You can block or report anyone.\n5. You can delete your account at any time from Settings."
   }
 }

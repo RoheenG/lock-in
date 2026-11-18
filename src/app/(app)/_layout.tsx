@@ -1,6 +1,25 @@
 import { Stack } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
-// Becomes the tab navigator (Map, Lock In, Friends, Me) — see ISSUES.md.
+import { colors, fonts } from '@/theme';
+
+/** Signed-in app: the tab bar plus screens that push over it. */
 export default function AppLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  const { t } = useTranslation();
+  return (
+    <Stack
+      screenOptions={{
+        contentStyle: { backgroundColor: colors.background },
+        headerStyle: { backgroundColor: colors.background },
+        headerTitleStyle: { fontFamily: fonts.bold, color: colors.text },
+        headerTintColor: colors.primary,
+        headerShadowVisible: false,
+        headerBackButtonDisplayMode: 'minimal',
+      }}
+    >
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
+      <Stack.Screen name="about" options={{ title: t('settings.about') }} />
+    </Stack>
+  );
 }
