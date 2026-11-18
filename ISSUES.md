@@ -2,8 +2,7 @@
 
 How to use this file (humans and Claude):
 
-- **Owner** = who does it (`git config user.name`). Only work on your own issues. Set owners
-  before merging the scaffold PR (a suggested split is below).
+- **Owner** = GitHub username of who does it. Only work on your own issues.
 - **Status:** `Todo` → `In progress` → `In review` (PR open) → `Done` (merged).
 - Update your row **in the same PR** as the work. Add follow-ups as new rows at the bottom.
 - Branch: `feat/<ID>-<short-name>`. One issue per PR where possible.
@@ -13,31 +12,31 @@ How to use this file (humans and Claude):
 
 ## Board
 
-| ID  | Type | Task                                    | Needs      | Owner  | Branch                | Status |
-| --- | ---- | --------------------------------------- | ---------- | ------ | --------------------- | ------ |
-| S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude | `main` (initial push) | Done   |
-| B1  | BE   | Lock-in RPCs + expiry job               | —          | TBD    |                       | Todo   |
-| B2  | BE   | Friends RPCs, people search, mutuals    | —          | TBD    |                       | Todo   |
-| B3  | BE   | Invites + join-request RPCs             | B1, B2     | TBD    |                       | Todo   |
-| B4  | BE   | Stats + streak RPCs                     | B1         | TBD    |                       | Todo   |
-| B5  | BE   | Safety RPCs (blocked list, report)      | —          | TBD    |                       | Todo   |
-| B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | TBD    |                       | Todo   |
-| B7  | BE   | Verify uOttawa building coords + floors | —          | TBD    |                       | Todo   |
-| F1  | FE   | Onboarding: details + classes           | —          | TBD    |                       | Todo   |
-| F2  | FE   | Onboarding: optional profile photo      | F1         | TBD    |                       | Todo   |
-| F3  | FE   | Avatar builder (Avataaars)              | F1         | TBD    |                       | Todo   |
-| F4  | FE   | Tab shell + Settings screen             | —          | TBD    |                       | Todo   |
-| F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | TBD    |                       | Todo   |
-| F6  | FE   | Block + report UI                       | B5, F4     | TBD    |                       | Todo   |
-| F7  | FE   | Friends screen + user profile screen    | B2, F6     | TBD    |                       | Todo   |
-| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | TBD    |                       | Todo   |
-| F9  | FE   | Invites screen + in-app alerts          | B3, F7     | TBD    |                       | Todo   |
-| F10 | FE   | Stats screen + profile stats            | B4         | TBD    |                       | Todo   |
+| ID  | Type | Task                                    | Needs      | Owner      | Branch                | Status |
+| --- | ---- | --------------------------------------- | ---------- | ---------- | --------------------- | ------ |
+| S0  | Both | Scaffold, docs, schema, sign-in + 18+   | —          | Claude     | `main` (initial push) | Done   |
+| B1  | BE   | Lock-in RPCs + expiry job               | —          | RoheenG    |                       | Todo   |
+| B2  | BE   | Friends RPCs, people search, mutuals    | —          | Younes-SEG |                       | Todo   |
+| B3  | BE   | Invites + join-request RPCs             | B1, B2     | Younes-SEG |                       | Todo   |
+| B4  | BE   | Stats + streak RPCs                     | B1         | RoheenG    |                       | Todo   |
+| B5  | BE   | Safety RPCs (blocked list, report)      | —          | Younes-SEG |                       | Todo   |
+| B6  | BE   | RLS test suite (pgTAP) + CI job         | —          | Younes-SEG |                       | Todo   |
+| B7  | BE   | Verify uOttawa building coords + floors | —          | RoheenG    |                       | Todo   |
+| F1  | FE   | Onboarding: details + classes           | —          | Younes-SEG |                       | Todo   |
+| F2  | FE   | Onboarding: optional profile photo      | F1         | Younes-SEG |                       | Todo   |
+| F3  | FE   | Avatar builder (Avataaars)              | F1         | Younes-SEG |                       | Todo   |
+| F4  | FE   | Tab shell + Settings screen             | —          | RoheenG    |                       | Todo   |
+| F5  | FE   | Lock In screen (picker, timer, end)     | B1, F4     | RoheenG    |                       | Todo   |
+| F6  | FE   | Block + report UI                       | B5, F4     | Younes-SEG |                       | Todo   |
+| F7  | FE   | Friends screen + user profile screen    | B2, F6     | Younes-SEG |                       | Todo   |
+| F8  | FE   | Map + building sheet (live)             | B1, F3, F6 | RoheenG    |                       | Todo   |
+| F9  | FE   | Invites screen + in-app alerts          | B3, F7     | Younes-SEG |                       | Todo   |
+| F10 | FE   | Stats screen + profile stats            | B4         | RoheenG    |                       | Todo   |
 
-**Suggested split (vertical slices = fewer conflicts):**
+**Split (vertical slices = fewer conflicts):**
 
-- **Dev A — "Lock In + Map":** B1, B4, B7, F4, F5, F8, F10
-- **Dev B — "People + Safety":** B2, B3, B5, B6, F1, F2, F3, F6, F7, F9
+- **RoheenG — "Lock In + Map":** B1, B4, B7, F4, F5, F8, F10
+- **Younes-SEG — "People + Safety":** B2, B3, B5, B6, F1, F2, F3, F6, F7, F9
 
 **Ship order rule:** F6 (block + report) must be merged before F7, F8 or F9 reach testers.
 
