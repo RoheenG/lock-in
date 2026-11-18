@@ -2,17 +2,11 @@ name: db-tests
 
 # Runs the pgTAP suite in supabase/tests against a fresh database built from
 # supabase/migrations, and checks src/types/database.ts matches the schema.
+# Runs on EVERY PR: the merge rule requires this job to be green, never skipped.
 on:
   pull_request:
-    paths:
-      - 'supabase/**'
-      - 'src/types/database.ts'
-      - '.github/workflows/db-tests.yml'
   push:
     branches: [main]
-    paths:
-      - 'supabase/**'
-      - 'src/types/database.ts'
 
 jobs:
   db:

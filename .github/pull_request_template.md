@@ -8,20 +8,18 @@
 
 <!-- device / Expo Go, local Supabase, SQL checks… -->
 
-## Merge label
+## Merging
 
-<!-- needs-review = touches supabase/, auth/sign-up, features/safety or session visibility → the
-other developer must approve first. auto-merge-ok = none of those → may merge once CI passes.
-See CLAUDE.md → Merge rule. Run: git diff --name-only origin/main...HEAD -->
+<!-- CLAUDE.md → Merge rule: anyone may merge once ALL CI jobs (app + db) are green on the latest
+commit and the branch is up to date with main. Never merge red/skipped/running CI. -->
 
-- [ ] `needs-review`
-- [ ] `auto-merge-ok`
+- [ ] Adds a migration → tell RoheenG to run `supabase db push` after merging
 
 ## Checklist
 
 - [ ] `npm run check` passes
 - [ ] Hard rules in CLAUDE.md still hold (18+, uni email, no GPS, expiry, block/report, avatars on map, no secrets)
-- [ ] New tables have RLS + policies; migration is a **new** file; `npm run db:reset` works
+- [ ] New tables have RLS + policies + tests in `supabase/tests/`; migration is a **new** file; `npm run db:reset` works
 - [ ] `src/types/database.ts` regenerated if the schema changed
 - [ ] No hardcoded user-facing strings (all in `src/i18n/locales/en.json`) and no raw colours/spacing
 - [ ] ISSUES.md status updated (and README / CLAUDE.md / ROADMAP.md if affected)
