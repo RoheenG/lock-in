@@ -66,8 +66,10 @@ Expo Go only has bundled native modules; everything we use so far works in Expo 
 src/
   app/                 Expo Router routes — screens only, thin. Every file here is a route.
     _layout.tsx        Providers, fonts, auth gate (Stack.Protected by AuthStage)
+    index.tsx          "/" — redirects each AuthStage to its home (features/auth/stages.ts)
     sign-in.tsx  verify-code.tsx  date-of-birth.tsx  age-blocked.tsx  terms.tsx
-    (app)/             Signed-in app (becomes tabs: map, lock-in, friends, me)
+    (app)/             Signed-in app (Stack): settings.tsx, about.tsx, other pushed pages
+      (tabs)/          Tab bar: map.tsx, lock-in.tsx, friends.tsx, me.tsx
   components/ui/       Shared, small, theme-only components (AppText, Button, TextField…)
   features/<name>/     One folder per feature: api.ts (Supabase calls), hooks, components
     auth/              AuthProvider, sign-in/OTP, DOB, delete account
@@ -102,6 +104,7 @@ supabase/
 
 ```bash
 npm start              # Expo dev server (scan QR with Expo Go)
+npm run web            # quick preview in a browser (no maps; Alert dialogs don't show)
 npm run check          # typecheck + prettier check — run before every PR
 npm run format         # prettier --write
 npm run db:start       # local Supabase (Docker)

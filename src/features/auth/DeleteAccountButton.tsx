@@ -12,10 +12,10 @@ export function DeleteAccountButton({ label }: { label: string }) {
   const [loading, setLoading] = useState(false);
 
   function onPress() {
-    Alert.alert(t('home.deleteConfirmTitle'), t('home.deleteConfirmBody'), [
+    Alert.alert(t('settings.deleteConfirmTitle'), t('settings.deleteConfirmBody'), [
       { text: t('common.cancel'), style: 'cancel' },
       {
-        text: t('home.deleteConfirm'),
+        text: t('settings.deleteConfirm'),
         style: 'destructive',
         onPress: async () => {
           setLoading(true);
