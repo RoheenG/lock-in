@@ -68,6 +68,31 @@
     "courseTooMany": "That's the max: 12 classes.",
     "finish": "Finish"
   },
+  "avatar": {
+    "stepTitle": "Make your avatar",
+    "stepSubtitle": "This is how you show up on the map. Your real photo never does.",
+    "editTitle": "Your avatar",
+    "save": "Save",
+    "previewLabel": "Your avatar",
+    "partsLabel": "Avatar parts",
+    "tabs": {
+      "look": "Colours",
+      "face": "Face",
+      "hair": "Hair",
+      "outfit": "Outfit",
+      "hat": "Hat",
+      "glasses": "Glasses"
+    },
+    "background": "Background",
+    "skin": "Skin tone",
+    "hairStyle": "Hairstyle",
+    "hairColor": "Hair colour",
+    "outfitStyle": "Style",
+    "outfitColor": "Colour",
+    "none": "None",
+    "optionLabel": "{{part}} {{n}} of {{total}}",
+    "hairUnderHat": "Your hat covers your hair. Pick \"None\" under Hat to show it."
+  },
   "terms": {
     "title": "Terms (draft)",
     "body": "DRAFT — replace with real terms before launch.\n\n1. You must be 18 or older to use Lock In.\n2. You must sign up with your own university email.\n3. Lock In only shows the building and floor you choose. It never uses your GPS location.\n4. Be kind. Harassment, spam and fake accounts are removed. You can block or report anyone.\n5. You can delete your account at any time from Settings."

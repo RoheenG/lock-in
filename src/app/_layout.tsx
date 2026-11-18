@@ -69,6 +69,7 @@ function RootNavigator() {
       <Stack.Protected guard={stage === 'needsProfile'} redirectTo={home}>
         <Stack.Screen name="about-you" />
         <Stack.Screen name="your-classes" />
+        <Stack.Screen name="your-avatar" />
       </Stack.Protected>
       <Stack.Protected guard={stage === 'ready'} redirectTo={home}>
         <Stack.Screen name="(app)" />
