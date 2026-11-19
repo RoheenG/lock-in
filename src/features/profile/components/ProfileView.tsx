@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AppText, Button } from '@/components/ui';
 import { FriendshipButton } from '@/features/friends';
+import { InviteToLockInButton } from '@/features/invites';
 import { BlockButton, ReportButton } from '@/features/safety';
 import { StatsView } from '@/features/stats/components/StatsView';
 import { colors, spacing } from '@/theme';
@@ -42,7 +43,9 @@ export function ProfileView({ userId }: { userId: string }) {
         requestId={profile.incomingRequestId}
         onChanged={() => void reload()}
       />
-      {/* F9 (Younes-SEG): "Invite to lock in" for friends goes here. */}
+      {profile.friendship === 'friends' ? (
+        <InviteToLockInButton userId={profile.userId} name={profile.displayName} />
+      ) : null}
       <ProfileDetails courses={data.courses} mutualCourses={data.mutualCourses} mutualFriends={data.mutualFriends} />
       {data.stats ? (
         <View style={styles.section}>

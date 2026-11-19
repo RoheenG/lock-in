@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -18,6 +19,8 @@ export default function LockInTab() {
 function LockInScreen({ userId }: { userId: string }) {
   const { t } = useTranslation();
   const lockIn = useLockIn(userId);
+  // F9: accepting an invite opens this tab with the inviter's building/floor.
+  const { buildingId, floor } = useLocalSearchParams<{ buildingId?: string; floor?: string }>();
   const { session } = lockIn;
 
   return (
@@ -42,6 +45,9 @@ function LockInScreen({ userId }: { userId: string }) {
         />
       ) : (
         <LockInForm
+          key={`${buildingId ?? ''}:${floor ?? ''}`}
+          initialBuildingId={buildingId ?? null}
+          initialFloor={floor ?? null}
           buildings={lockIn.buildings}
           courses={lockIn.courses}
           busy={lockIn.busy}

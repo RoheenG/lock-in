@@ -221,6 +221,49 @@
       "too_many_pending_requests": "You have a lot of requests waiting. Cancel some before sending more."
     }
   },
+  "invites": {
+    "screenTitle": "Invites",
+    "received": "Received",
+    "sent": "Sent",
+    "noneReceived": "No invites right now.",
+    "noneSent": "You haven't invited anyone or asked to join anyone.",
+    "title": {
+      "incoming": {
+        "invite": "{{name}} invited you to lock in",
+        "join_request": "{{name}} wants to join you"
+      },
+      "outgoing": {
+        "invite": "You invited {{name}} to lock in",
+        "join_request": "You asked to join {{name}}"
+      }
+    },
+    "placeWithFloor": "{{building}} · floor {{floor}}",
+    "validUntil": "Until {{time}}",
+    "status": {
+      "pending": "Waiting",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
+    },
+    "accept": "Accept",
+    "decline": "Decline",
+    "cancel": "Cancel",
+    "tooLate": "Too late: that invite has expired.",
+    "joinAccepted": "{{name}} can come join you.",
+    "inviteToLockIn": "Invite to lock in",
+    "inviteSent": "Invite sent to {{name}} ✓",
+    "askToJoin": "Ask to join",
+    "askSent": "Asked ✓",
+    "askFailed": "Couldn't ask",
+    "errors": {
+      "not_allowed": "You can only invite friends.",
+      "invalid_user": "We couldn't find this person.",
+      "session_not_active": "That lock-in session has ended.",
+      "invite_not_found": "That invite is no longer there.",
+      "too_many_pending_invites": "You have a lot of invites waiting. Cancel some first."
+    }
+  },
   "profile": {
     "title": "Profile",
     "photoOf": "Photo of {{name}}",

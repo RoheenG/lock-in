@@ -1,7 +1,10 @@
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { AppText, Screen } from '@/components/ui';
+import { router } from 'expo-router';
+
+import { AppText, ListGroup, ListRow, Screen } from '@/components/ui';
+import { useInvites } from '@/features/invites/useInvites';
 import { colors, spacing } from '@/theme';
 
 import { useFriends } from '../useFriends';
@@ -14,11 +17,20 @@ import { PersonRow } from './PersonRow';
 export function FriendsScreen() {
   const { t } = useTranslation();
   const { friends, incoming, outgoing, loaded, failed, reload } = useFriends();
+  const { incomingPending: incomingInvites } = useInvites();
   const changed = () => void reload();
 
   return (
     <Screen centered={false}>
       <AppText variant="title">{t('tabs.friends')}</AppText>
+      <ListGroup>
+        <ListRow
+          icon="mail-unread-outline"
+          label={t('invites.screenTitle')}
+          detail={incomingInvites.length > 0 ? String(incomingInvites.length) : undefined}
+          onPress={() => router.push('/invites')}
+        />
+      </ListGroup>
       <FriendSearch onChanged={changed} />
 
       {incoming.length > 0 ? (
