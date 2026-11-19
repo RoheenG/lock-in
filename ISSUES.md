@@ -28,7 +28,7 @@ How to use this file (humans and Claude):
 | F4  | FE   | Tab shell + Settings screen                  | —          | RoheenG    | `feat/F4-tabs-settings`   | Done      |
 | F5  | FE   | Lock In screen (picker, timer, end)          | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`  | Done      |
 | F6  | FE   | Block + report UI                            | B5, F4     | Younes-SEG | `feat/F6-block-report`    | Done      |
-| F7  | FE   | Friends screen + user profile screen         | B2, F6     | Younes-SEG |                           | Todo      |
+| F7  | FE   | Friends screen + user profile screen         | B2, F6     | Younes-SEG | `feat/F7-friends-profile` | In review |
 | F8  | FE   | Map + building sheet (live)                  | B1, F3, F6 | RoheenG    | `feat/F8-map`             | Done      |
 | F9  | FE   | Invites screen + in-app alerts               | B3, F7     | Younes-SEG |                           | Todo      |
 | F10 | FE   | Stats screen + profile stats                 | B4         | RoheenG    | `feat/F10-stats-screen`   | Done      |
@@ -227,6 +227,15 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 - Friends tab: search (B2), incoming/outgoing requests (accept/decline/cancel), friend list.
 - `profile/[id]`: real photo (only here), verified badge, program/year, classes, mutual friends +
   classes, stats (F10), actions: add friend, invite, block, report.
+- **Built:** new RPC `get_user_profile(user_id)` (migration `20261119205603`, tests in
+  `supabase/tests/08_user_profile.test.sql`): one row only if `can_see_user`, with
+  `friendship` ('self' | 'none' | 'friends' | 'request_sent' | 'request_received', declines
+  hidden) + `incoming_request_id`. Friends tab = `FriendsScreen` (debounced search ≥ 2 chars,
+  requests in/out, friends list). `FriendshipButton` = Add · Requested (cancel) · Accept /
+  Decline · Friends (unfriend). `PersonRow` (avatar only) → `/(app)/profile/[id]`:
+  `ProfileView` (photo — the only place it's shown — with avatar badge, verified mark,
+  classes with shared ones highlighted, mutual friends, `StatsView`, Report + Block). Your
+  own id redirects to the Me tab. Invite button: placeholder for F9.
 
 ### F8 — Map + building sheet (FE)
 
