@@ -58,6 +58,10 @@ It prints an `API URL` and an anon/publishable key — use them in step 4.
 - To use the local backend from your phone, replace `127.0.0.1` in the URL with your computer's
   LAN IP (e.g. `http://192.168.1.20:54321`) and keep the phone on the same Wi-Fi.
 - Reset the DB to a clean state any time: `npm run db:reset`.
+- Fake classmates for testing (Ana, Bob, Cy, Dee, with classes, avatars and some friendships):
+  `npm run db:dev-accounts` (re-run after every reset). In a dev build pointed at the local DB,
+  the sign-in screen shows a **Dev accounts** panel to sign in as them without a code. They
+  have a dev password; real accounts never do, and the panel never appears in production.
 
 **Option B — the shared hosted project `lock-in-dev` (already set up; sign-in works).**
 Ask RoheenG to invite you under **Organization → Team** on supabase.com, then use its URL and
@@ -244,15 +248,16 @@ Commit the migration and the regenerated `src/types/database.ts` together.
 
 ## Scripts
 
-| Command                 | What it does                                  |
-| ----------------------- | --------------------------------------------- |
-| `npm start`             | Expo dev server                               |
-| `npm run web`           | Quick browser preview (no maps / Alerts)      |
-| `npm run check`         | Typecheck + dependency check + formatting     |
-| `npm run check:deps`    | Imported packages are declared + installed    |
-| `npm run format`        | Format everything with Prettier               |
-| `npm run db:start/stop` | Start/stop local Supabase                     |
-| `npm run db:reset`      | Re-apply migrations + seed locally            |
-| `npm run db:new <name>` | Create a migration file                       |
-| `npm run db:test`       | Run the database (RLS/RPC) tests              |
-| `npm run db:types`      | Regenerate TypeScript types from the local DB |
+| Command                   | What it does                                            |
+| ------------------------- | ------------------------------------------------------- |
+| `npm start`               | Expo dev server                                         |
+| `npm run web`             | Quick browser preview (no maps / Alerts)                |
+| `npm run check`           | Typecheck + dependency check + formatting               |
+| `npm run check:deps`      | Imported packages are declared + installed              |
+| `npm run format`          | Format everything with Prettier                         |
+| `npm run db:start/stop`   | Start/stop local Supabase                               |
+| `npm run db:reset`        | Re-apply migrations + seed locally                      |
+| `npm run db:new <name>`   | Create a migration file                                 |
+| `npm run db:test`         | Run the database (RLS/RPC) tests                        |
+| `npm run db:types`        | Regenerate TypeScript types from the local DB           |
+| `npm run db:dev-accounts` | Add fake classmates (Ana, Bob, Cy, Dee) to the local DB |
