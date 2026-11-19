@@ -328,3 +328,24 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   `update profiles set display_name = 'Me', program = 'SEG', year = 3, onboarded_at = now() where id = '<your user id>';`
 - **Realtime + local dev:** right after `npm run db:reset`, Realtime needs a few seconds to warm
   up before it delivers changes.
+
+## Polish (found while testing, do after F9)
+
+| ID  | Area    | What                                                  | Reported by | Owner | Status |
+| --- | ------- | ----------------------------------------------------- | ----------- | ----- | ------ |
+| P1  | Lock In | Flexible session length: "until I stop" + custom time | Younes-SEG  | TBD   | Todo   |
+
+### P1 — Flexible lock-in length
+
+- Today you must pick exactly 1 / 2 / 3 / 4 h (`LockInForm`), and the DB only accepts those
+  (`lock_in_sessions.planned_minutes in (60,120,180,240)` + the check in `start_lock_in`).
+- Wanted: lock in and out whenever you like. Keep the quick 1–4 h buttons, add:
+  - **"Until I stop"** (default?): no planned end; you tap End when done.
+  - **Custom**: pick any length (e.g. 15-minute steps).
+- Hard rule 4 still applies: every session auto-expires (DB cap 4 h), so "until I stop" =
+  ends when you tap End **or** at the 4 h cap, whichever is first. Decide: is 4 h still the
+  right cap for open sessions?
+- Needs a **new migration** (relax `planned_minutes` to a range, e.g. 15–240, or nullable for
+  "until I stop" with `expires_at = started_at + 4 h`) + update `start_lock_in`, the timer UI
+  ("ends automatically at…" when there's no planned end), pgTAP tests in `03_lockin_stats`.
+- Lock-in area is RoheenG's (B1/F5): agree who does it before starting.
