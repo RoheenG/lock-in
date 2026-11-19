@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText, Button } from '@/components/ui';
+import { AskToJoinButton } from '@/features/invites';
 import { PersonMenuButton } from '@/features/safety';
 import { AvatarView } from '@/features/avatar';
 import { formatMinutes } from '@/features/stats/format';
@@ -54,6 +55,11 @@ export function BuildingSheet({
                     <AppText variant="caption" tone="muted">
                       {details}
                     </AppText>
+                    {p.session_id && p.user_id && p.user_id !== myUserId ? (
+                      <View style={styles.ask}>
+                        <AskToJoinButton sessionId={p.session_id} />
+                      </View>
+                    ) : null}
                   </View>
                   <AppText variant="caption" tone="muted">
                     {t('map.timeSoFar', { time: formatMinutes(t, Math.max(0, minutes)) })}
@@ -69,7 +75,6 @@ export function BuildingSheet({
               );
             })}
           </ScrollView>
-          {/* F9 (Younes-SEG): "Ask to join" per row. */}
           <Button label={t('common.close')} variant="secondary" onPress={onClose} />
         </View>
       ) : null}
@@ -97,4 +102,5 @@ const styles = StyleSheet.create({
   list: { gap: spacing.md, paddingVertical: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   rowText: { flex: 1, gap: spacing.xxs },
+  ask: { alignSelf: 'flex-start', marginTop: spacing.xs },
 });

@@ -36,6 +36,8 @@ begin
       '00000000-0000-0000-0000-000000000000', r.id, 'authenticated', 'authenticated', r.email, v_pass, now(),
       '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''
     ) on conflict (id) do nothing;
+    -- Re-running restores the dev password (e.g. after testing Settings → Password as them).
+    update auth.users set encrypted_password = v_pass where id = r.id;
 
     insert into auth.identities (id, user_id, provider_id, provider, identity_data, last_sign_in_at, created_at, updated_at)
     values (gen_random_uuid(), r.id, r.id::text, 'email',

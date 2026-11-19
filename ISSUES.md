@@ -20,21 +20,21 @@ How to use this file (humans and Claude):
 | B3  | BE   | Invites + join-request RPCs                  | B1, B2     | RoheenG    | `feat/B3-invites-rpcs`    | Done      |
 | B4  | BE   | Stats + streak RPCs                          | B1         | RoheenG    | `feat/B4-stats`           | Done      |
 | B5  | BE   | Safety RPCs (blocked list, report)           | —          | Younes-SEG | `feat/B5-safety-rpcs`     | Done      |
-| B6  | BE   | RLS test suite (pgTAP) + CI job              | —          | RoheenG    | `feat/B6-rls-tests`       | In review |
-| B7  | BE   | Verify uOttawa building coords + floors      | —          | RoheenG    | `feat/B7-F8-map-fixes`    | In review |
+| B6  | BE   | RLS test suite (pgTAP) + CI job              | —          | RoheenG    | `feat/B6-rls-tests`       | Done      |
+| B7  | BE   | Verify uOttawa building coords + floors      | —          | RoheenG    | `feat/B7-F8-map-fixes`    | Done      |
 | F1  | FE   | Onboarding: details + classes                | —          | Younes-SEG | `feat/F1-onboarding`      | Done      |
 | F2  | FE   | Onboarding: optional profile photo           | F1         | Younes-SEG | `feat/F2-profile-photo`   | Done      |
 | F3  | FE   | Avatar builder (Avataaars)                   | F1         | Younes-SEG | `feat/F3-avatar-builder`  | Done      |
 | F4  | FE   | Tab shell + Settings screen                  | —          | RoheenG    | `feat/F4-tabs-settings`   | Done      |
 | F5  | FE   | Lock In screen (picker, timer, end)          | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`  | Done      |
 | F6  | FE   | Block + report UI                            | B5, F4     | Younes-SEG | `feat/F6-block-report`    | Done      |
-| F7  | FE   | Friends screen + user profile screen         | B2, F6     | Younes-SEG | `feat/F7-friends-profile` | In review |
+| F7  | FE   | Friends screen + user profile screen         | B2, F6     | Younes-SEG | `feat/F7-friends-profile` | Done      |
 | F8  | FE   | Map + building sheet (live)                  | B1, F3, F6 | RoheenG    | `feat/F8-map`             | Done      |
-| F9  | FE   | Invites screen + in-app alerts               | B3, F7     | Younes-SEG |                           | Todo      |
+| F9  | FE   | Invites screen + in-app alerts               | B3, F7     | Younes-SEG | `feat/F9-invites`         | In review |
 | F10 | FE   | Stats screen + profile stats                 | B4         | RoheenG    | `feat/F10-stats-screen`   | Done      |
 | R1  | BE   | Google Maps API key for Android builds       | F8         | RoheenG    | `feat/R1-google-maps-key` | Done      |
-| H1  | BE   | Sign-up email trigger (hook broke on hosted) | —          | RoheenG    | `fix/domain-trigger`      | In review |
-| H2  | FE   | Resume onboarding for incomplete profiles    | F1         | RoheenG    | `fix/resume-onboarding`   | In review |
+| H1  | BE   | Sign-up email trigger (hook broke on hosted) | —          | RoheenG    | `fix/domain-trigger`      | Done      |
+| H2  | FE   | Resume onboarding for incomplete profiles    | F1         | RoheenG    | `fix/resume-onboarding`   | Done      |
 
 **Split (vertical slices = fewer conflicts):**
 
@@ -270,6 +270,14 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 - Invite a friend from their profile / your active session; ask to join from the map sheet.
 - Invites screen (received / sent), accept / decline / cancel; in-app banner via Realtime on
   `session_invites`. Accepting an invite pre-fills the Lock In screen with that building.
+- **Built:** `/(app)/invites` (`InvitesList`: received / sent, Accept · Decline · Cancel, live,
+  answered ones faded for 24 h). Profile: **Invite to lock in** (friends only; attaches your
+  active session if you're locked in, else an open invite). Map sheet rows: **Ask to join**.
+  `InviteBanner` in `(app)/_layout.tsx`: slides in for NEW incoming invites/requests while the app
+  is open, tap → Invites. Accepting an invite → `/lock-in?buildingId=…&floor=…` and `LockInForm`
+  pre-fills (new optional `initialBuildingId` / `initialFloor` props). Friends tab: **Invites**
+  row with the pending count. `subscribeToInvites` now uses a unique channel name per subscriber
+  (banner + screen listen at once).
 
 ### F10 — Stats (FE)
 

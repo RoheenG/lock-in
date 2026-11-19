@@ -104,8 +104,9 @@ export async function fetchMyInvites(): Promise<Invite[]> {
  * callback. Returns an unsubscribe function.
  */
 export function subscribeToInvites(onChange: () => void): () => void {
+  // Unique name per subscriber: the banner and the Invites screen can both listen at once.
   const channel = supabase
-    .channel('session-invites')
+    .channel(`session-invites-${Math.random().toString(36).slice(2)}`)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'session_invites' }, () => onChange())
     .subscribe();
   return () => {

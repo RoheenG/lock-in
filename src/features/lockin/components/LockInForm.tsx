@@ -24,15 +24,20 @@ export function LockInForm({
   courses,
   busy,
   onStart,
+  initialBuildingId,
+  initialFloor,
 }: {
   buildings: Building[];
   courses: MyCourse[];
   busy: boolean;
   onStart: (input: StartLockInInput) => void;
+  /** Pre-fill (e.g. from an accepted invite: "come lock in with me at Morisset, floor 2"). */
+  initialBuildingId?: string | null;
+  initialFloor?: string | null;
 }) {
   const { t } = useTranslation();
-  const [buildingId, setBuildingId] = useState<string | null>(null);
-  const [floor, setFloor] = useState<string | null>(null);
+  const [buildingId, setBuildingId] = useState<string | null>(initialBuildingId ?? null);
+  const [floor, setFloor] = useState<string | null>(initialFloor ?? null);
   const [courseId, setCourseId] = useState<string>(NONE);
   const [note, setNote] = useState<SessionNoteType | typeof NONE>(NONE);
   const [visibility, setVisibility] = useState<SessionVisibility>('friends');
