@@ -136,6 +136,7 @@ npm run db:reset       # re-apply all migrations + seed locally
 npm run db:new <name>  # new migration file
 npm run db:test        # pgTAP tests in supabase/tests (needs local Supabase / `npx supabase db start`)
 npm run db:types       # regenerate src/types/database.ts from the local DB
+npm run db:dev-accounts # fake classmates for local testing (supabase/dev-accounts.sql; NOT in seed.sql — CI tests need an empty DB)
 ```
 
 ## How to work

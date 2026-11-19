@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AppText, Button, Screen, TextField } from '@/components/ui';
 import { emailDomain, fetchAllowedDomains, sendEmailCode } from '@/features/auth';
+import { DevAccounts } from '@/features/auth/DevAccounts';
 
 export default function SignInScreen() {
   const { t } = useTranslation();
@@ -75,6 +76,7 @@ export default function SignInScreen() {
         onSubmitEditing={onSubmit}
       />
       <Button label={t('auth.sendCode')} onPress={onSubmit} loading={loading} />
+      <DevAccounts />
     </Screen>
   );
 }
