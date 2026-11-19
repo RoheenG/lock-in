@@ -90,7 +90,10 @@ transaction blocks` and broke sign-in.
 
 3. **Authentication → Sign In / Providers:** keep **Email** on and turn off every other
    provider (phone, OAuth, anonymous). Under Email: **Email OTP length = 6**, OTP expiry
-   **3600** s.
+   **3600** s, **Confirm email = ON** (required now that users can set a password: without it,
+   anyone could sign up with someone else's email + a password).
+   **Authentication → Passwords** (or Policies): minimum length **8**, require **letters and
+   digits**. Same as `supabase/config.toml` locally.
 4. **Authentication → Emails → SMTP Settings → custom SMTP via Resend** (the built-in mailer is
    heavily rate-limited):
 

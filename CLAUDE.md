@@ -19,7 +19,12 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
    permanently age-blocked (`profiles.age_blocked_at`), the DOB is **not stored**, onboarding
    is locked (no retry with another date). A trigger on `profile_private` re-checks 18+ on every
    insert/update. Terms say 18+.
-2. **Verified university email only.** Email one-time code is the only sign-in method. Allowed
+2. **Verified university email only.** **Sign-UP is email one-time code only** (proves the
+   inbox). After that, a user may set a password (Settings → Password) and sign IN with email +
+   password; the code always still works (and is the "forgot password" path). Auth must keep
+   **Confirm email ON** (`enable_confirmations`) and passwords ≥ 8 with letters + digits, so a
+   password sign-up for someone else's email can never get in. (Password sign-in added by
+   Younes-SEG, 2026-11-19.) Allowed
    domains live in the `school_email_domains` table (add a school = new migration, no app
    change). Enforced by the BEFORE INSERT trigger `enforce_signup_email` on `auth.users`
    (also blocks re-sign-up of deleted under-18 emails), plus `handle_new_user` as a second
