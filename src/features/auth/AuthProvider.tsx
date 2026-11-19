@@ -26,6 +26,11 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+/** PostgREST "0 rows for .single()" — the profile row doesn't exist. */
+function isMissingRow(e: unknown): boolean {
+  return typeof e === 'object' && e !== null && (e as { code?: unknown }).code === 'PGRST116';
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [sessionLoaded, setSessionLoaded] = useState(false);
@@ -50,6 +55,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       setStatus(await fetchAccountStatus(userId));
     } catch (e) {
+      // Signed in, but the account no longer has a profile (deleted on another device, or
+      // a wiped local dev database). Without this the app sits on the splash forever.
+      if (isMissingRow(e)) {
+        await supabase.auth.signOut({ scope: 'local' });
+        return;
+      }
       console.warn('Could not load account status', e);
     }
   }, [userId]);
