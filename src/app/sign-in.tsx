@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { AppText, Button, Screen, TextField } from '@/components/ui';
 import { emailDomain, fetchAllowedDomains, sendEmailCode } from '@/features/auth';
 import { DevAccounts } from '@/features/auth/DevAccounts';
+import { PasswordSignIn } from '@/features/auth/PasswordSignIn';
 
 export default function SignInScreen() {
   const { t } = useTranslation();
@@ -12,6 +13,7 @@ export default function SignInScreen() {
   const [domains, setDomains] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [usePassword, setUsePassword] = useState(false);
 
   useEffect(() => {
     fetchAllowedDomains()
@@ -72,10 +74,34 @@ export default function SignInScreen() {
         autoCorrect={false}
         keyboardType="email-address"
         textContentType="emailAddress"
-        returnKeyType="send"
-        onSubmitEditing={onSubmit}
+        returnKeyType={usePassword ? 'next' : 'send'}
+        onSubmitEditing={usePassword ? undefined : onSubmit}
       />
-      <Button label={t('auth.sendCode')} onPress={onSubmit} loading={loading} />
+      {usePassword ? (
+        <>
+          <PasswordSignIn email={email} onError={setError} />
+          <Button
+            label={t('auth.useCodeInstead')}
+            variant="ghost"
+            onPress={() => {
+              setError(null);
+              setUsePassword(false);
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <Button label={t('auth.sendCode')} onPress={onSubmit} loading={loading} />
+          <Button
+            label={t('auth.usePassword')}
+            variant="ghost"
+            onPress={() => {
+              setError(null);
+              setUsePassword(true);
+            }}
+          />
+        </>
+      )}
       <DevAccounts />
     </Screen>
   );

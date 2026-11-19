@@ -30,6 +30,7 @@ export default function SettingsScreen() {
         {t('settings.account')}
       </AppText>
       <ListGroup>
+        <ListRow icon="key-outline" label={t('auth.passwordTitle')} onPress={() => router.push('/password')} />
         <ListRow icon="log-out-outline" label={t('common.signOut')} onPress={() => void signOut()} />
       </ListGroup>
       <DeleteAccountButton label={t('settings.deleteAccount')} />

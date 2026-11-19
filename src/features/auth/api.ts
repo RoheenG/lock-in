@@ -42,6 +42,39 @@ export async function sendEmailCode(email: string): Promise<AuthErrorCode | null
   return error ? toAuthErrorCode(error) : null;
 }
 
+export type PasswordSignInError = 'wrong_credentials' | 'rate_limited' | 'unknown';
+
+/**
+ * Email + password, for accounts that already set a password (Settings → Password).
+ * New accounts still start with the email code: that's what proves the university email.
+ * "Wrong credentials" also covers "no password set yet" — we don't reveal which.
+ */
+export async function signInWithPassword(email: string, password: string): Promise<PasswordSignInError | null> {
+  const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+  if (!error) return null;
+  if (error.status === 429) return 'rate_limited';
+  if (error.status === 400 || error.code === 'invalid_credentials' || error.code === 'email_not_confirmed') {
+    return 'wrong_credentials';
+  }
+  return 'unknown';
+}
+
+export const PASSWORD_MIN_LENGTH = 8;
+
+/** Same rule as the server (config: min 8, letters + digits). */
+export function isStrongEnough(password: string): boolean {
+  return password.length >= PASSWORD_MIN_LENGTH && /[A-Za-z]/.test(password) && /\d/.test(password);
+}
+
+/** Sets or changes the signed-in user's password. */
+export async function setMyPassword(password: string): Promise<'ok' | 'weak' | 'same' | 'unknown'> {
+  const { error } = await supabase.auth.updateUser({ password });
+  if (!error) return 'ok';
+  if (error.code === 'weak_password') return 'weak';
+  if (error.code === 'same_password') return 'same';
+  return 'unknown';
+}
+
 export async function verifyEmailCode(email: string, token: string): Promise<AuthErrorCode | null> {
   const { error } = await supabase.auth.verifyOtp({
     email: email.trim().toLowerCase(),
