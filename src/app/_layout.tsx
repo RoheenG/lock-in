@@ -13,7 +13,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AuthProvider, HOME_FOR_STAGE, useAuth } from '@/features/auth';
+import { AuthProvider, homeFor, useAuth } from '@/features/auth';
 import { colors, fonts } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
@@ -33,7 +33,7 @@ export default function RootLayout() {
  * The server enforces the same rules — this is only navigation.
  */
 function RootNavigator() {
-  const { stage } = useAuth();
+  const { stage, status } = useAuth();
   const { t } = useTranslation();
   const [fontsLoaded] = useFonts({ Nunito_400Regular, Nunito_600SemiBold, Nunito_700Bold, Nunito_800ExtraBold });
   const ready = fontsLoaded && stage !== 'loading';
@@ -43,7 +43,7 @@ function RootNavigator() {
   }, [ready]);
 
   if (!ready) return null; // splash stays up (ready implies stage !== 'loading')
-  const home = HOME_FOR_STAGE[stage];
+  const home = homeFor(stage, status);
 
   return (
     <Stack

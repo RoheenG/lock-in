@@ -240,7 +240,8 @@
       "invalid_floor": "That floor doesn't exist in this building.",
       "building_not_in_school": "That building isn't on your campus.",
       "unknown": "Something went wrong. Please try again."
-    }
+    },
+    "finishProfile": "Finish setting up your profile →"
   },
   "stats": {
     "title": "Stats",
@@ -278,5 +279,18 @@
     "clusterLabel_other": "{{names}} · {{count}} locked in",
     "clusterBuildings_one": "{{count}} building",
     "clusterBuildings_other": "{{count}} buildings"
+  },
+  "me": {
+    "yearLabel": "Year {{year}}",
+    "noName": "Your name",
+    "noClasses": "No classes yet",
+    "editProfile": "Edit profile",
+    "editProfileTitle": "Edit profile",
+    "editClassesTitle": "Your classes",
+    "completeTitle": "Complete your profile",
+    "completeBody": "Add {{missing}} so classmates can find you.",
+    "missingClasses": "your classes",
+    "missingAvatar": "an avatar",
+    "and": " and "
   }
 }

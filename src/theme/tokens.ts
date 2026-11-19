@@ -94,6 +94,7 @@ export const motion = {
 /** Fixed component sizes. */
 export const sizes = {
   lockInButton: 200,
+  profileAvatar: 72,
 } as const;
 
 /** Chart geometry (see the dataviz rules: thin marks, 4px rounded data-ends). */
