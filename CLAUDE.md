@@ -86,7 +86,8 @@ src/
     lockin/            start/end lock-in, buildings, campus activity (map) + Realtime
     me/                Me tab: own profile card + "Complete your profile" banner
     stats/             lock-in stats + streaks (get_my_stats / get_user_stats)
-    friends/           requests, search, friends list, mutuals (B2 RPCs)
+    friends/           Friends tab: search, requests, list, FriendshipButton, PersonRow (B2 RPCs)
+    profile/           someone's profile: get_user_profile, photo (only here), mutuals, stats
     invites/           invites + join requests + Realtime (B3 RPCs)
   lib/                 supabase.ts (typed client), config.ts, dates.ts, hooks/ (useNow…)
   theme/               tokens.ts — ALL colours, spacing, radii, fonts, motion

@@ -170,6 +170,53 @@
     "skip": "Skip for now",
     "failed": "Couldn't save your photo. Please try again."
   },
+  "friends": {
+    "searchLabel": "Find people",
+    "searchPlaceholder": "Search by name",
+    "noResults": "Nobody at your school matches that name.",
+    "openProfile": "Open {{name}}'s profile",
+    "incoming_one": "{{count}} friend request",
+    "incoming_other": "{{count}} friend requests",
+    "outgoing_one": "{{count}} request sent",
+    "outgoing_other": "{{count}} requests sent",
+    "yourFriends_one": "{{count}} friend",
+    "yourFriends_other": "{{count}} friends",
+    "noFriends": "No friends yet. Search for classmates above to add them.",
+    "add": "Add friend",
+    "requested": "Requested",
+    "accept": "Accept",
+    "decline": "Decline",
+    "isFriend": "Friends ✓",
+    "unfriend": "Unfriend",
+    "unfriendTitle": "Unfriend {{name}}?",
+    "unfriendBody": "You won't see each other's friends-only lock-ins anymore. They aren't told.",
+    "cancelRequest": "Cancel request",
+    "cancelTitle": "Cancel your request to {{name}}?",
+    "cancelBody": "You can send a new one later.",
+    "errors": {
+      "not_allowed": "You can't add this person.",
+      "invalid_user": "We couldn't find this person.",
+      "request_declined": "You can't send another request to this person right now.",
+      "request_not_found": "That request is no longer there.",
+      "too_many_pending_requests": "You have a lot of requests waiting. Cancel some before sending more."
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "photoOf": "Photo of {{name}}",
+    "verified": "Verified student",
+    "verifiedHint": "Verified university email",
+    "classes": "Classes",
+    "noClasses": "No classes added",
+    "sharedClasses_one": "You share {{count}} class",
+    "sharedClasses_other": "You share {{count}} classes",
+    "mutualFriends_one": "{{count}} mutual friend",
+    "mutualFriends_other": "{{count}} mutual friends",
+    "namesAndMore": "{{names}} and {{count}} more",
+    "stats": "Lock-in stats",
+    "unavailable": "This profile isn't available.",
+    "retry": "Try again"
+  },
   "terms": {
     "title": "Terms (draft)",
     "body": "DRAFT — replace with real terms before launch.\n\n1. You must be 18 or older to use Lock In.\n2. You must sign up with your own university email.\n3. Lock In only shows the building and floor you choose. It never uses your GPS location.\n4. Be kind. Harassment, spam and fake accounts are removed. You can block or report anyone.\n5. You can delete your account at any time from Settings."

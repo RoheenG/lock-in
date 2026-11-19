@@ -730,6 +730,20 @@ export type Database = {
           week_minutes: number;
         }[];
       };
+      get_user_profile: {
+        Args: { p_user_id: string };
+        Returns: {
+          avatar: Json;
+          display_name: string;
+          friendship: string;
+          incoming_request_id: string;
+          photo_path: string;
+          program: string;
+          user_id: string;
+          verified: boolean;
+          year: number;
+        }[];
+      };
       get_user_stats: {
         Args: { p_user_id: string };
         Returns: {
