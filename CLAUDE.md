@@ -21,10 +21,13 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
    insert/update. Terms say 18+.
 2. **Verified university email only.** **Sign-UP is email one-time code only** (proves the
    inbox). After that, a user may set a password (Settings → Password) and sign IN with email +
-   password; the code always still works (and is the "forgot password" path). App flow: sign-in
-   screen = email + "Log in with password" / "Email me a code" (code = the only sign-up); an
-   optional "Create a password" step right after 18+; "Forgot password?" → code → "Set a new
-   password". Tested by `tests/auth` (CI job `auth`). Auth must keep
+   password; the code always still works (and is the "forgot password" path). App flow: Welcome
+   (`sign-in.tsx`) = **Log in** / **Sign up**. Sign up (`sign-up.tsx`) = email → code
+   (`shouldCreateUser: true`) → onboarding. Log in (`log-in.tsx`) = email → "Log in with
+   password" or "Email me a code" (`shouldCreateUser: false`, so a log-in code never creates an
+   account; unknown email → "no account" + "Sign up with this email"); an optional "Create a
+   password" step right after 18+; "Forgot password?" → code → "Set a new password". Me and
+   About show a build stamp (commit · date) so a phone test can confirm what code it runs. Tested by `tests/auth` (CI job `auth`). Auth must keep
    **Confirm email ON** (`enable_confirmations`) and passwords ≥ 8 with letters + digits, so a
    password sign-up for someone else's email can never get in. (Password sign-in added by
    Younes-SEG, 2026-11-19.) Allowed

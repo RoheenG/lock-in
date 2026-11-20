@@ -6,3 +6,4 @@ export * from './TextField';
 export * from './ListRow';
 export * from './ComingSoon';
 export * from './Chip';
+export * from './BuildStamp';

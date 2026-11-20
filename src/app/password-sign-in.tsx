@@ -17,13 +17,14 @@ export default function PasswordSignInScreen() {
   async function onForgot() {
     setError(null);
     setSending(true);
-    // Same code as normal sign-in (never reveals whether the email has an account).
-    const result = await sendEmailCode(email);
+    // Log-in code: never creates an account; an unknown email gets "no account" + Sign up.
+    const result = await sendEmailCode(email, 'login');
     setSending(false);
+    if (result === 'no_account') return setError(t('welcome.noAccount'));
     if (result === 'rate_limited') return setError(t('auth.tooManyRequests'));
     if (result !== null) return setError(t('common.tryAgain'));
     setFlow({ passwordResetPending: true });
-    router.push({ pathname: '/verify-code', params: { email, reset: '1' } });
+    router.push({ pathname: '/verify-code', params: { email, mode: 'login' } });
   }
 
   return (
@@ -32,6 +33,11 @@ export default function PasswordSignInScreen() {
       <AppText tone="muted">{email}</AppText>
       <PasswordSignIn email={email} onError={setError} onForgot={() => void onForgot()} forgotLoading={sending} />
       {error ? <AppText tone="danger">{error}</AppText> : null}
+      <Button
+        label={t('welcome.newHere')}
+        variant="ghost"
+        onPress={() => router.replace({ pathname: '/sign-up', params: { email } })}
+      />
       <Button label={t('auth.useDifferentEmail')} variant="ghost" onPress={() => router.back()} />
     </Screen>
   );

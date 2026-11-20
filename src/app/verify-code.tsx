@@ -8,7 +8,7 @@ import { config } from '@/lib/config';
 
 export default function VerifyCodeScreen() {
   const { t } = useTranslation();
-  const { email = '' } = useLocalSearchParams<{ email: string }>();
+  const { email = '', mode = 'signup' } = useLocalSearchParams<{ email: string; mode?: string }>();
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -26,7 +26,7 @@ export default function VerifyCodeScreen() {
 
   async function onResend() {
     setError(null);
-    const result = await sendEmailCode(email);
+    const result = await sendEmailCode(email, mode === 'login' ? 'login' : 'signup');
     if (result === null) setInfo(t('auth.codeResent'));
     else setError(result === 'rate_limited' ? t('auth.tooManyRequests') : t('common.tryAgain'));
   }

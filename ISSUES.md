@@ -35,7 +35,8 @@ How to use this file (humans and Claude):
 | R1  | BE   | Google Maps API key for Android builds       | F8         | RoheenG    | `feat/R1-google-maps-key` | Done      |
 | H1  | BE   | Sign-up email trigger (hook broke on hosted) | —          | RoheenG    | `fix/domain-trigger`      | Done      |
 | H2  | FE   | Resume onboarding for incomplete profiles    | F1         | RoheenG    | `fix/resume-onboarding`   | Done      |
-| H3  | FE   | Clear login: password / code, reset, tests   | #32        | RoheenG    | `feat/clear-login`        | In review |
+| H3  | FE   | Clear login: password / code, reset, tests   | #32        | RoheenG    | `feat/clear-login`        | Done      |
+| H4  | FE   | Welcome (Log in / Sign up) + build stamp     | H3         | RoheenG    | `feat/welcome-login`      | In review |
 
 **Split (vertical slices = fewer conflicts):**
 
@@ -290,6 +291,14 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   into the profile screen.
 
 ## Notes between devs
+
+- **H4 (RoheenG, phone test):** the first screen is now a Welcome with **Log in** / **Sign up**.
+  Log-in codes use `shouldCreateUser: false`, so they never create accounts; an unknown email
+  gets "There's no Lock In account for this email yet" + "Sign up with this email" (this tells
+  someone whether an address has an account — accepted trade-off, rate-limited by Auth). The
+  Me tab and About show "Build <commit> · <date>" (`app.config.ts` → `extra.build`) — check it
+  matches `main` before reporting a phone bug. Younes-SEG: `auth.logInWithPassword` /
+  `auth.newHereHint` keys were removed (moved to the new `welcome` key).
 
 - **H2 (RoheenG, phone test):** an account could reach the map with an incomplete profile and
   get stuck ("Finish setting up your profile" on Lock In, nothing to tap). Now `AuthStage` is

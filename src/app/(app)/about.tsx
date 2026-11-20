@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { AppText, Screen } from '@/components/ui';
+import { AppText, BuildStamp, Screen } from '@/components/ui';
 
 /** Credits required/promised in LICENSES.md. */
 export default function AboutScreen() {
@@ -10,6 +10,7 @@ export default function AboutScreen() {
       <AppText variant="title">{t('common.appName')}</AppText>
       <AppText>{t('settings.creditsAvatars')}</AppText>
       <AppText>{t('settings.creditsFont')}</AppText>
+      <BuildStamp />
     </Screen>
   );
 }

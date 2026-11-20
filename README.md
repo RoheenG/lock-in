@@ -11,7 +11,8 @@ you're studying in a building + floor; friends and classmates can see it and joi
 
 ## What works today
 
-- Email one-time-code sign-in, restricted to allowed university domains (server-side auth hook).
+- Welcome screen with **Log in** (password or email code) and **Sign up** (email code), restricted
+  to allowed university domains (server-side `enforce_signup_email` trigger).
 - Date-of-birth step: 18+ only. Under 18 locks the account for good and the date isn't stored.
 - Account deletion (removes profile photo files and all data).
 - Full v1 database schema with Row Level Security, Storage bucket and Realtime publication.

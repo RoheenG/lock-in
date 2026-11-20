@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { ActivityIndicator } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { AppText, ListGroup, ListRow, Screen } from '@/components/ui';
+import { AppText, BuildStamp, ListGroup, ListRow, Screen } from '@/components/ui';
 import { useAuth } from '@/features/auth';
 import { CompleteProfileBanner } from '@/features/me/components/CompleteProfileBanner';
 import { ProfileCard } from '@/features/me/components/ProfileCard';
@@ -31,6 +31,7 @@ export default function MeTab() {
         <ListRow icon="stats-chart-outline" label={t('stats.title')} onPress={() => router.push('/stats')} />
         <ListRow icon="settings-outline" label={t('settings.title')} onPress={() => router.push('/settings')} />
       </ListGroup>
+      <BuildStamp />
     </Screen>
   );
 }
