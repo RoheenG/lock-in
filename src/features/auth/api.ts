@@ -23,10 +23,13 @@ export async function fetchAllowedDomains(): Promise<string[]> {
  * "Database error saving new user" from the `enforce_signup_email` trigger, e.g. a
  * blocked email) is a generic failure — logged here, shown as "try again".
  */
-export type AuthErrorCode = 'invalid_code' | 'rate_limited' | 'unknown';
+/** `no_account`: a Log-in code was requested for an email that has never signed up. */
+export type AuthErrorCode = 'invalid_code' | 'rate_limited' | 'no_account' | 'unknown';
 
 function toAuthErrorCode(error: { status?: number; message?: string; code?: string }): AuthErrorCode {
   if (error.status === 429 || error.code === 'over_email_send_rate_limit') return 'rate_limited';
+  // Log-in codes never create accounts; Auth answers "Signups not allowed for otp".
+  if (error.code === 'otp_disabled' || /signups not allowed/i.test(error.message ?? '')) return 'no_account';
   if (error.code === 'otp_expired' || /token|otp|expired|invalid/i.test(error.message ?? '')) return 'invalid_code';
   // Never log the email address — status, code and message only.
   console.error('[auth] request failed', { status: error.status, code: error.code, message: error.message });
@@ -34,10 +37,16 @@ function toAuthErrorCode(error: { status?: number; message?: string; code?: stri
 }
 
 /** Emails a one-time code. Creates the user on first sign-in (if the auth hook allows the domain). */
-export async function sendEmailCode(email: string): Promise<AuthErrorCode | null> {
+/**
+ * Emails a 6-digit code. `signup` creates the account if it's new (the ONLY way to sign up);
+ * `login` never creates one and returns `no_account` for an unknown email.
+ */
+export type CodeMode = 'signup' | 'login';
+
+export async function sendEmailCode(email: string, mode: CodeMode = 'signup'): Promise<AuthErrorCode | null> {
   const { error } = await supabase.auth.signInWithOtp({
     email: email.trim().toLowerCase(),
-    options: { shouldCreateUser: true },
+    options: { shouldCreateUser: mode === 'signup' },
   });
   return error ? toAuthErrorCode(error) : null;
 }

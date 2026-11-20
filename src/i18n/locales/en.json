@@ -29,7 +29,7 @@
     "tooManyRequests": "Too many tries. Wait a minute and try again.",
     "passwordLabel": "Password",
     "passwordRequired": "Enter your password.",
-    "wrongPassword": "Wrong password, or this email has no password yet. Use \"Email me a code\" instead.",
+    "wrongPassword": "Wrong password, or there's no account for this email yet.",
     "passwordTitle": "Password",
     "passwordIntro": "Set a password so you can sign in without an email code next time. You can always still use a code.",
     "newPassword": "New password",
@@ -44,9 +44,7 @@
     "devAccountsTitle": "Dev accounts (local testing only)",
     "devAccountsHint": "Sign in as a fake classmate without a code. Only shows when the app uses your local test database.",
     "devAccountsFailed": "Couldn't sign in. Run `npm run db:dev-accounts` on your computer first.",
-    "logInWithPassword": "Log in with password",
     "emailMeACode": "Email me a code",
-    "newHereHint": "New here? Use \"Email me a code\" — that's how you create your account.",
     "passwordSignInTitle": "Log in with password",
     "logIn": "Log in",
     "forgotPassword": "Forgot password?",
@@ -409,5 +407,18 @@
     "missingClasses": "your classes",
     "missingAvatar": "an avatar",
     "and": " and "
+  },
+  "welcome": {
+    "logIn": "Log in",
+    "signUp": "Sign up",
+    "logInTitle": "Log in",
+    "signUpTitle": "Create your account",
+    "signUpSubtitle": "Use your university email. We'll send you a 6-digit code.",
+    "withPassword": "Log in with password",
+    "noAccount": "There's no Lock In account for this email yet.",
+    "signUpInstead": "Sign up with this email",
+    "newHere": "New here? Sign up",
+    "haveAccount": "Already have an account? Log in",
+    "build": "Build {{commit}} · {{date}}"
   }
 }

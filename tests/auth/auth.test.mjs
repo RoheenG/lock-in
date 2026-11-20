@@ -87,6 +87,28 @@ test('brand-new email: password log-in fails, "Email me a code" creates the acco
   assert.equal((await c.auth.getUser()).data.user?.email, to);
 });
 
+test('Log in by code never creates an account: unknown email → "no account"', async () => {
+  const to = email('stranger');
+  const first = await client().auth.signInWithOtp({ email: to, options: { shouldCreateUser: false } });
+  assert.equal(first.error?.code, 'otp_disabled');
+  await sleep(1100);
+  // Still unknown: the first request created nothing.
+  const second = await client().auth.signInWithOtp({ email: to, options: { shouldCreateUser: false } });
+  assert.equal(second.error?.code, 'otp_disabled');
+});
+
+test('Log in by code works for an existing account', async () => {
+  const to = email('returning');
+  await signInWithCode(to); // Sign up
+  await sleep(1100);
+  const c = client();
+  const sent = await c.auth.signInWithOtp({ email: to, options: { shouldCreateUser: false } });
+  assert.equal(sent.error, null);
+  const verified = await c.auth.verifyOtp({ email: to, token: await codeFor(to), type: 'email' });
+  assert.equal(verified.error, null);
+  assert.ok(verified.data.session);
+});
+
 test('right password logs in; wrong password is refused', async () => {
   const to = email('ana');
   await accountWithPassword(to, STRONG);

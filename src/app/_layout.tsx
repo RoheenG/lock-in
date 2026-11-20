@@ -58,6 +58,8 @@ function RootNavigator() {
     >
       <Stack.Protected guard={stage === 'signedOut'} redirectTo={home}>
         <Stack.Screen name="sign-in" />
+        <Stack.Screen name="log-in" />
+        <Stack.Screen name="sign-up" />
         <Stack.Screen name="verify-code" />
         <Stack.Screen name="password-sign-in" />
       </Stack.Protected>
