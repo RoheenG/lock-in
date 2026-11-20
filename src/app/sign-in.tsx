@@ -5,15 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { AppText, Button, Screen, TextField } from '@/components/ui';
 import { emailDomain, fetchAllowedDomains, sendEmailCode } from '@/features/auth';
 import { DevAccounts } from '@/features/auth/DevAccounts';
-import { PasswordSignIn } from '@/features/auth/PasswordSignIn';
 
 export default function SignInScreen() {
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [domains, setDomains] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [usePassword, setUsePassword] = useState(false);
+  const [loading, setLoading] = useState<'code' | 'password' | null>(null);
 
   useEffect(() => {
     fetchAllowedDomains()
@@ -35,26 +33,41 @@ export default function SignInScreen() {
     }
   }
 
-  async function onSubmit() {
+  /** Checks format + allowed domain. Returns the normalised email, or null after showing why. */
+  async function validEmail(): Promise<string | null> {
     setError(null);
     const domain = emailDomain(email);
-    if (!domain) return setError(t('auth.invalidEmail'));
-    setLoading(true);
+    if (!domain) {
+      setError(t('auth.invalidEmail'));
+      return null;
+    }
     const allowed = await allowedDomains();
     // "Use your university email" only when we KNOW the domain isn't allowed.
     if (allowed.length > 0 && !allowed.includes(domain)) {
-      setLoading(false);
-      return setError(t('auth.domainNotAllowed', { domains: allowed.map((d) => `@${d}`).join(', ') }));
+      setError(t('auth.domainNotAllowed', { domains: allowed.map((d) => `@${d}`).join(', ') }));
+      return null;
     }
-    const code = await sendEmailCode(email);
-    setLoading(false);
-    if (code === null) {
-      router.push({ pathname: '/verify-code', params: { email: email.trim().toLowerCase() } });
-    } else if (code === 'rate_limited') {
-      setError(t('auth.tooManyRequests'));
-    } else {
-      setError(t('common.tryAgain'));
-    }
+    return email.trim().toLowerCase();
+  }
+
+  /** "Email me a code": signs in existing accounts and is the ONLY way to sign up. */
+  async function onEmailCode() {
+    setLoading('code');
+    const address = await validEmail();
+    if (!address) return setLoading(null);
+    const code = await sendEmailCode(address);
+    setLoading(null);
+    if (code === null) router.push({ pathname: '/verify-code', params: { email: address } });
+    else if (code === 'rate_limited') setError(t('auth.tooManyRequests'));
+    else setError(t('common.tryAgain'));
+  }
+
+  /** "Log in with password": next screen asks for the password (accounts that set one). */
+  async function onPassword() {
+    setLoading('password');
+    const address = await validEmail();
+    setLoading(null);
+    if (address) router.push({ pathname: '/password-sign-in', params: { email: address } });
   }
 
   return (
@@ -74,34 +87,19 @@ export default function SignInScreen() {
         autoCorrect={false}
         keyboardType="email-address"
         textContentType="emailAddress"
-        returnKeyType={usePassword ? 'next' : 'send'}
-        onSubmitEditing={usePassword ? undefined : onSubmit}
+        returnKeyType="go"
+        onSubmitEditing={() => void onPassword()}
       />
-      {usePassword ? (
-        <>
-          <PasswordSignIn email={email} onError={setError} />
-          <Button
-            label={t('auth.useCodeInstead')}
-            variant="ghost"
-            onPress={() => {
-              setError(null);
-              setUsePassword(false);
-            }}
-          />
-        </>
-      ) : (
-        <>
-          <Button label={t('auth.sendCode')} onPress={onSubmit} loading={loading} />
-          <Button
-            label={t('auth.usePassword')}
-            variant="ghost"
-            onPress={() => {
-              setError(null);
-              setUsePassword(true);
-            }}
-          />
-        </>
-      )}
+      <Button label={t('auth.logInWithPassword')} onPress={() => void onPassword()} loading={loading === 'password'} />
+      <Button
+        label={t('auth.emailMeACode')}
+        variant="secondary"
+        onPress={() => void onEmailCode()}
+        loading={loading === 'code'}
+      />
+      <AppText variant="caption" tone="muted">
+        {t('auth.newHereHint')}
+      </AppText>
       <DevAccounts />
     </Screen>
   );

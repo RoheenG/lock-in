@@ -35,6 +35,7 @@ How to use this file (humans and Claude):
 | R1  | BE   | Google Maps API key for Android builds       | F8         | RoheenG    | `feat/R1-google-maps-key` | Done      |
 | H1  | BE   | Sign-up email trigger (hook broke on hosted) | —          | RoheenG    | `fix/domain-trigger`      | Done      |
 | H2  | FE   | Resume onboarding for incomplete profiles    | F1         | RoheenG    | `fix/resume-onboarding`   | Done      |
+| H3  | FE   | Clear login: password / code, reset, tests   | #32        | RoheenG    | `feat/clear-login`        | In review |
 
 **Split (vertical slices = fewer conflicts):**
 

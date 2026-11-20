@@ -21,7 +21,10 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
    insert/update. Terms say 18+.
 2. **Verified university email only.** **Sign-UP is email one-time code only** (proves the
    inbox). After that, a user may set a password (Settings → Password) and sign IN with email +
-   password; the code always still works (and is the "forgot password" path). Auth must keep
+   password; the code always still works (and is the "forgot password" path). App flow: sign-in
+   screen = email + "Log in with password" / "Email me a code" (code = the only sign-up); an
+   optional "Create a password" step right after 18+; "Forgot password?" → code → "Set a new
+   password". Tested by `tests/auth` (CI job `auth`). Auth must keep
    **Confirm email ON** (`enable_confirmations`) and passwords ≥ 8 with letters + digits, so a
    password sign-up for someone else's email can never get in. (Password sign-in added by
    Younes-SEG, 2026-11-19.) Allowed
@@ -122,6 +125,8 @@ supabase/
   transaction, `rollback` at the end). Use `tests.create_user('ana')`, `tests.as_user('ana')`,
   `tests.as_service()`. Test who CAN and who CANNOT (blocked, suspended, not onboarded, stranger).
   CI (`db-tests`) runs them and fails if `src/types/database.ts` is stale.
+- **Auth behaviour** (sign-up, log-in, passwords, confirmation) is tested in `tests/auth/*.test.mjs`
+  against a real local Supabase Auth + Mailpit (CI job `auth`). Change auth → add a test there.
 - Imports: `@/…` alias for `src/…`. Formatting: Prettier (`npm run format`).
 - **New package?** Install it (`npx expo install …`) so it lands in `package.json` +
   `package-lock.json` — never rely on something that only happens to be in `node_modules`.
@@ -140,6 +145,7 @@ npm run db:start       # local Supabase (Docker)
 npm run db:reset       # re-apply all migrations + seed locally
 npm run db:new <name>  # new migration file
 npm run db:test        # pgTAP tests in supabase/tests (needs local Supabase / `npx supabase db start`)
+npm run test:auth      # sign-up / log-in / password tests in tests/auth (needs full `npx supabase start`)
 npm run db:types       # regenerate src/types/database.ts from the local DB
 npm run db:dev-accounts # fake classmates for local testing (supabase/dev-accounts.sql; NOT in seed.sql — CI tests need an empty DB)
 ```

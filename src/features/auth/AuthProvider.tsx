@@ -22,6 +22,16 @@ type AuthContextValue = {
   status: AccountStatus | null;
   /** Re-read the account status after an onboarding step. */
   refresh: () => Promise<void>;
+  /** Short-lived navigation hints (not stored): see `homeFor` in stages.ts. */
+  flow: AuthFlow;
+  setFlow: (patch: Partial<AuthFlow>) => void;
+};
+
+export type AuthFlow = {
+  /** "Forgot password?" was used: after the code, land on "Set a new password". */
+  passwordResetPending: boolean;
+  /** The 18+ step just passed: offer "Create a password (optional)" before onboarding. */
+  offerPassword: boolean;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -35,6 +45,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [sessionLoaded, setSessionLoaded] = useState(false);
   const [status, setStatus] = useState<AccountStatus | null>(null);
+  const [flow, setFlowState] = useState<AuthFlow>({ passwordResetPending: false, offerPassword: false });
+  const setFlow = useCallback((patch: Partial<AuthFlow>) => setFlowState((f) => ({ ...f, ...patch })), []);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -82,7 +94,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return 'ready';
   }, [sessionLoaded, session, status]);
 
-  const value = useMemo(() => ({ session, stage, status, refresh }), [session, stage, status, refresh]);
+  // Signing out clears any pending hints.
+  useEffect(() => {
+    if (!session) setFlowState({ passwordResetPending: false, offerPassword: false });
+  }, [session]);
+
+  const value = useMemo(
+    () => ({ session, stage, status, refresh, flow, setFlow }),
+    [session, stage, status, refresh, flow, setFlow],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

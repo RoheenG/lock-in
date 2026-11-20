@@ -7,7 +7,7 @@ import { homeFor, useAuth } from '@/features/auth';
  * never fall through to an unrelated screen; sends each stage to its home.
  */
 export default function Index() {
-  const { stage, status } = useAuth();
+  const { stage, status, flow } = useAuth();
   if (stage === 'loading') return null;
-  return <Redirect href={homeFor(stage, status)} />;
+  return <Redirect href={homeFor(stage, status, flow)} />;
 }

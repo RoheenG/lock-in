@@ -1,0 +1,23 @@
+name: auth-tests
+
+# Sign-up / log-in / password rules (tests/auth) against a real local Supabase Auth + Mailpit.
+# Runs on every PR: the merge rule requires every job to be green, never skipped.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start Supabase (database, Auth, API gateway, Mailpit)
+        run: npx supabase start -x studio,imgproxy,logflare,vector,supavisor,postgres-meta,edge-runtime,realtime,storage-api
+      - name: Auth tests
+        run: npm run test:auth

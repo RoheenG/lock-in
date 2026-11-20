@@ -42,7 +42,12 @@ export async function sendEmailCode(email: string): Promise<AuthErrorCode | null
   return error ? toAuthErrorCode(error) : null;
 }
 
-export type PasswordSignInError = 'wrong_credentials' | 'rate_limited' | 'unknown';
+/**
+ * `wrong_credentials` = wrong password OR no account/no password for that email (Supabase
+ * deliberately doesn't say which). `not_confirmed` = signed up with a password but never
+ * confirmed the email.
+ */
+export type PasswordSignInError = 'wrong_credentials' | 'not_confirmed' | 'rate_limited' | 'unknown';
 
 /**
  * Email + password, for accounts that already set a password (Settings → Password).
@@ -53,9 +58,8 @@ export async function signInWithPassword(email: string, password: string): Promi
   const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
   if (!error) return null;
   if (error.status === 429) return 'rate_limited';
-  if (error.status === 400 || error.code === 'invalid_credentials' || error.code === 'email_not_confirmed') {
-    return 'wrong_credentials';
-  }
+  if (error.code === 'email_not_confirmed') return 'not_confirmed';
+  if (error.status === 400 || error.code === 'invalid_credentials') return 'wrong_credentials';
   return 'unknown';
 }
 
