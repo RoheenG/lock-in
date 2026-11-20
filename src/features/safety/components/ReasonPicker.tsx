@@ -25,7 +25,7 @@ export function ReasonPicker({ value, onChange }: { value: ReportReason | null; 
             <Ionicons
               name={selected ? 'radio-button-on' : 'radio-button-off'}
               size={fontSizes.lg}
-              color={selected ? colors.primary : colors.textMuted}
+              color={selected ? colors.primaryText : colors.textMuted}
             />
             <View style={styles.text}>
               <AppText variant="subtitle">{t(`safety.reasons.${reason}.title`)}</AppText>

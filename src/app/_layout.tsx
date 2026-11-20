@@ -14,14 +14,14 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AuthProvider, homeFor, useAuth } from '@/features/auth';
-import { colors, fonts } from '@/theme';
+import { colorScheme, colors, fonts } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <StatusBar style="dark" />
+      <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
       <RootNavigator />
     </AuthProvider>
   );
@@ -52,7 +52,7 @@ function RootNavigator() {
         contentStyle: { backgroundColor: colors.background },
         headerStyle: { backgroundColor: colors.background },
         headerTitleStyle: { fontFamily: fonts.bold, color: colors.text },
-        headerTintColor: colors.primary,
+        headerTintColor: colors.primaryText,
         headerShadowVisible: false,
       }}
     >

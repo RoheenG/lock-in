@@ -44,8 +44,9 @@ How to use this file (humans and Claude):
 | S1  | FE   | Settings: Account section                     | —          | RoheenG    | `feat/S1-settings-account`       | Done      |
 | S2  | Both | Settings: Privacy & safety (server-enforced)  | S1         | RoheenG    | `feat/S2-settings-privacy`       | Done      |
 | S3  | FE   | Settings: Notifications (placeholders)        | S1         | RoheenG    | `feat/S3-settings-notifications` | Done      |
-| S4  | FE   | Settings: App — language (fr) + appearance    | S1         | RoheenG    | —                                | Todo      |
+| S4  | FE   | Settings: App — language (fr) + appearance    | S1         | RoheenG    | `feat/S4-settings-app`           | In review |
 | S5  | FE   | Settings: Support + Legal                     | S1         | RoheenG    | `feat/S5-settings-support-legal` | In review |
+| S6  | BE   | French building names (buildings.name_fr)     | S4         | RoheenG    | —                                | Todo      |
 | L1  | —    | Real Privacy Policy + support email (launch)  | S5         | RoheenG    | —                                | Todo      |
 
 **Split (vertical slices = fewer conflicts):**
@@ -301,6 +302,11 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   into the profile screen.
 
 ## Notes between devs
+
+- **S4 (RoheenG): French + dark mode.** Younes-SEG, when you add a string to `en.json`, add the
+  same key to `fr.json` too (it won't compile otherwise). For colours, use `colors.primaryText`
+  for accent text/icons; `colors.primary` is for fills/borders. Both palettes live in
+  `src/theme/tokens.ts`; the scheme is chosen at startup (changing it reloads the app).
 
 - **S2 Privacy & safety (RoheenG):** `privacy_settings` (one row per user, owner-only RLS; no
   row = defaults). All enforced in SQL, tested in `11_privacy_settings`:

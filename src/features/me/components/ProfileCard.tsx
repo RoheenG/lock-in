@@ -65,5 +65,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
   },
-  chipText: { color: colors.primary },
+  chipText: { color: colors.primaryText },
 });

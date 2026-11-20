@@ -1,11 +1,10 @@
-import { colors } from './tokens';
-
 /**
  * Colours for the preset public icons (src/features/icon/art.tsx). Our own artwork —
  * see LICENSES.md "Public icons". Backgrounds reuse the pastel accents.
  */
 export const iconArt = {
-  ink: colors.text,
+  /** Fixed dark plum: icon faces look the same in light and dark mode. */
+  ink: '#2E2640',
   white: '#FFFFFF',
   blush: '#FF9EB5',
   orange: '#F7A76C',

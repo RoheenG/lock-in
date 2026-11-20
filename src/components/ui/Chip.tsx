@@ -58,5 +58,5 @@ const styles = StyleSheet.create({
   selected: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
   disabled: { opacity: 0.4 },
   text: { color: colors.text },
-  selectedText: { color: colors.primary },
+  selectedText: { color: colors.primaryText },
 });

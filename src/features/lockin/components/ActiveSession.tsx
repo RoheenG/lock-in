@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.extrabold,
     fontSize: fontSizes.hero,
     lineHeight: fontSizes.hero * 1.2,
-    color: colors.primary,
+    color: colors.primaryText,
     textAlign: 'center',
     fontVariant: ['tabular-nums'],
   },

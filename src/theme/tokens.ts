@@ -1,9 +1,13 @@
+import { Appearance } from 'react-native';
+
+import { getAppearancePref } from '@/lib/preferences';
+
 /**
  * Lock In design tokens — the ONLY place colours, spacing, radii and fonts are defined.
  * Components must import from '@/theme', never hardcode values.
  */
 
-export const colors = {
+const lightColors = {
   // Base
   background: '#FFF7F2', // warm cream
   surface: '#FFFFFF',
@@ -18,6 +22,7 @@ export const colors = {
   // Brand
   primary: '#6F57D6', // strong lavender — buttons (white text passes contrast)
   primarySoft: '#E4DCFF', // lavender tint — chips, highlights
+  primaryText: '#6F57D6', // accent TEXT / icons (links, selected chips, tints)
 
   // Pastel accents (icon backgrounds, building pins, badges)
   lavender: '#CFC3FA',
@@ -37,6 +42,57 @@ export const colors = {
   overlay: 'rgba(46, 38, 64, 0.35)',
   transparent: 'transparent',
 } as const;
+
+type Palette = { [K in keyof typeof lightColors]: string };
+
+/**
+ * Light / Dark / System (Settings → App → Appearance). Picked ONCE at startup, because styles are
+ * created when modules load; changing it reloads the app (features/settings/appearance.ts).
+ */
+export const colorScheme: 'light' | 'dark' = (() => {
+  const pref = getAppearancePref();
+  if (pref !== 'system') return pref;
+  return Appearance.getColorScheme() === 'dark' ? 'dark' : 'light';
+})();
+
+/** Dark pastel theme: deep plum surfaces, the same pastel family in deeper tones. */
+const darkColors: Palette = {
+  // Base
+  background: '#1C1828',
+  surface: '#272237',
+  surfaceMuted: '#302A44',
+  border: '#3B3452',
+
+  // Text
+  text: '#F3EEFF',
+  textMuted: '#B4AACB',
+  textOnPrimary: '#FFFFFF',
+
+  // Brand (white text on primary: 5.0:1)
+  primary: '#7259DD',
+  primarySoft: '#3A3163',
+  primaryText: '#C4B6FF', // light lavender: ≥ 6:1 on every dark surface
+
+  // Pastel accents, deepened so light text reads on them
+  lavender: '#5A4C94',
+  mint: '#2E6A55',
+  peach: '#7E5440',
+  pink: '#7D3F5A',
+  sky: '#365C85',
+  butter: '#6E6131',
+
+  // Feedback
+  danger: '#FF7D93',
+  dangerSoft: '#4A2432',
+  success: '#62D3A2',
+  successSoft: '#1E4437',
+
+  // Misc
+  overlay: 'rgba(0, 0, 0, 0.55)',
+  transparent: 'transparent',
+};
+
+export const colors: Palette = colorScheme === 'dark' ? darkColors : lightColors;
 
 export const spacing = {
   xxs: 2,
@@ -77,7 +133,7 @@ export const fontSizes = {
 
 export const shadows = {
   card: {
-    shadowColor: '#6F57D6',
+    shadowColor: colors.primary,
     shadowOpacity: 0.12,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },

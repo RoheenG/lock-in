@@ -1,0 +1,633 @@
+{
+  "common": {
+    "appName": "Lock In",
+    "continue": "Continuer",
+    "back": "Retour",
+    "cancel": "Annuler",
+    "signOut": "Se déconnecter",
+    "loading": "Chargement…",
+    "tryAgain": "Un problème est survenu. Réessaie.",
+    "close": "Fermer"
+  },
+  "auth": {
+    "welcomeTitle": "Étudie avec ta gang",
+    "welcomeSubtitle": "Montre que tu étudies sur le campus et laisse tes amis te rejoindre.",
+    "emailLabel": "Courriel universitaire",
+    "emailPlaceholder": "toi@{{domain}}",
+    "emailHint": "Seulement les courriels universitaires vérifiés ({{domains}}).",
+    "sendCode": "M'envoyer un code",
+    "invalidEmail": "Entre une adresse courriel valide.",
+    "domainNotAllowed": "Utilise ton courriel universitaire ({{domains}}).",
+    "codeTitle": "Vérifie ta boîte de réception",
+    "codeSubtitle": "Nous avons envoyé un code de {{length}} chiffres à {{email}}.",
+    "codeLabel": "Code",
+    "verify": "Vérifier",
+    "invalidCode": "Ce code n'a pas fonctionné. Vérifie-le et réessaie.",
+    "resend": "Envoyer un nouveau code",
+    "codeResent": "Nouveau code envoyé.",
+    "useDifferentEmail": "Utiliser un autre courriel",
+    "tooManyRequests": "Trop de tentatives. Attends une minute et réessaie.",
+    "passwordLabel": "Mot de passe",
+    "passwordRequired": "Entre ton mot de passe.",
+    "wrongPassword": "Mot de passe incorrect, ou il n'y a pas encore de compte pour ce courriel.",
+    "passwordTitle": "Mot de passe",
+    "passwordIntro": "Crée un mot de passe pour te connecter sans code par courriel la prochaine fois. Tu peux toujours utiliser un code.",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "passwordRules": "Au moins {{min}} caractères, avec des lettres et des chiffres.",
+    "passwordWeak": "Utilise au moins {{min}} caractères, avec des lettres et des chiffres.",
+    "passwordMismatch": "Les deux mots de passe ne correspondent pas.",
+    "passwordSame": "C'est déjà ton mot de passe.",
+    "savePassword": "Enregistrer le mot de passe",
+    "passwordSavedTitle": "Mot de passe enregistré",
+    "passwordSavedBody": "La prochaine fois, touche « Se connecter avec un mot de passe » à l'écran de connexion.",
+    "devAccountsTitle": "Comptes de test (tests locaux seulement)",
+    "devAccountsHint": "Connecte-toi comme un faux camarade sans code. S'affiche seulement quand l'app utilise ta base de données de test locale.",
+    "devAccountsFailed": "Connexion impossible. Lance d'abord `npm run db:dev-accounts` sur ton ordinateur.",
+    "emailMeACode": "M'envoyer un code par courriel",
+    "passwordSignInTitle": "Se connecter avec un mot de passe",
+    "logIn": "Se connecter",
+    "forgotPassword": "Mot de passe oublié?",
+    "emailNotConfirmed": "Ce courriel n'est pas encore confirmé. Reviens en arrière et choisis « M'envoyer un code par courriel ».",
+    "createPasswordTitle": "Créer un mot de passe (facultatif)",
+    "resetPasswordTitle": "Choisir un nouveau mot de passe",
+    "skipForNow": "Plus tard"
+  },
+  "age": {
+    "title": "C'est quand, ta fête?",
+    "subtitle": "Lock In est réservé aux étudiants de 18 ans et plus. Ta date de naissance reste privée.",
+    "day": "Jour",
+    "month": "Mois",
+    "year": "Année",
+    "invalidDate": "Entre une vraie date.",
+    "acceptTerms": "J'ai 18 ans ou plus et j'accepte les Conditions",
+    "viewTerms": "Lire les Conditions",
+    "viewPrivacy": "Lire la Politique de confidentialité",
+    "mustAcceptTerms": "Accepte les Conditions pour continuer.",
+    "confirmTitle": "C'est bien ça?",
+    "confirmBody": "Tu ne pourras pas changer ta date de naissance plus tard.",
+    "blockedTitle": "Désolé, Lock In est réservé aux 18 ans et plus",
+    "blockedBody": "Tu dois avoir 18 ans ou plus pour utiliser Lock In, alors ce compte a été bloqué. Tu peux le supprimer ici.",
+    "deleteAccount": "Supprimer ce compte"
+  },
+  "safety": {
+    "privacy": "Confidentialité et sécurité",
+    "report": "Signaler",
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "someone": "cette personne",
+    "moreOptions": "Plus d'options pour {{name}}",
+    "reportName": "Signaler {{name}}",
+    "blockName": "Bloquer {{name}}",
+    "blockConfirmTitle": "Bloquer {{name}}?",
+    "blockConfirmBody": "Vous ne vous verrez plus nulle part dans Lock In : ni sur la carte, ni dans la recherche, ni dans les invitations. Vous ne serez plus amis. Cette personne n'est pas avertie.",
+    "blockedTitle": "{{name}} est bloqué·e",
+    "blockedBody": "Tu peux débloquer cette personne en tout temps dans Paramètres → Utilisateurs bloqués.",
+    "unblockConfirmTitle": "Débloquer {{name}}?",
+    "unblockConfirmBody": "Vous pourrez vous voir de nouveau. Vous ne redeviendrez amis que si l'un de vous envoie une nouvelle demande.",
+    "blockedUsers": "Utilisateurs bloqués",
+    "blockedUsersHint": "Les personnes que tu as bloquées ne peuvent ni te voir ni te contacter, et tu ne les vois pas.",
+    "noBlockedUsers": "Tu n'as bloqué personne.",
+    "blockedOn": "Bloqué·e le {{date}}",
+    "reportTitle": "Signaler {{name}}",
+    "reportSubtitle": "Les signalements sont privés. {{name}} ne saura pas qui l'a signalé·e. Nous examinons chaque signalement.",
+    "reasonLabel": "Quel est le problème?",
+    "pickReason": "Choisis le problème.",
+    "reasons": {
+      "safety_concern": {
+        "title": "Je ne me sens pas en sécurité",
+        "hint": "Menaces, harcèlement criminel ou tout ce qui t'inquiète."
+      },
+      "harassment": {
+        "title": "Harcèlement ou intimidation",
+        "hint": "Messages non désirés, insultes ou pression."
+      },
+      "underage": {
+        "title": "Cette personne a peut-être moins de 18 ans",
+        "hint": "Lock In est réservé aux 18 ans et plus."
+      },
+      "inappropriate_avatar_or_photo": {
+        "title": "Photo inappropriée",
+        "hint": "Nudité, symboles haineux ou contenu offensant."
+      },
+      "fake_account": {
+        "title": "Faux compte",
+        "hint": "Se fait passer pour quelqu'un d'autre ou n'est pas étudiant·e."
+      },
+      "spam": {
+        "title": "Pourriel",
+        "hint": "Publicités, arnaques ou contenu répétitif."
+      },
+      "other": {
+        "title": "Autre chose",
+        "hint": "Explique-nous ci-dessous."
+      }
+    },
+    "detailsLabel": "Détails (facultatif)",
+    "detailsHint": "Que s'est-il passé? Jusqu'à {{max}} caractères.",
+    "sendReport": "Envoyer le signalement",
+    "reportSentTitle": "Merci de nous l'avoir dit",
+    "reportSentBody": "Nous allons l'examiner. Si tu ne veux plus voir cette personne, tu peux aussi la bloquer.",
+    "emergency": "Si tu es en danger en ce moment, appelle le 911 ou le Service de la protection de l'Université d'Ottawa (613-562-5411).",
+    "done": "Terminé",
+    "errors": {
+      "rate_limited": "Tu as envoyé beaucoup de signalements aujourd'hui. Réessaie demain.",
+      "details_too_long": "Garde les détails sous 1000 caractères.",
+      "user_not_found": "Nous n'avons pas trouvé cette personne. Elle a peut-être supprimé son compte."
+    }
+  },
+  "onboarding": {
+    "detailsTitle": "Parle-nous de toi",
+    "detailsSubtitle": "C'est ce que tes amis et camarades voient sur ton profil.",
+    "name": "Nom",
+    "nameHint": "Ton prénom, ou le nom que tes amis connaissent.",
+    "program": "Programme",
+    "programPlaceholder": "p. ex. Génie logiciel",
+    "year": "Année d'études",
+    "yearOption": "{{year}}e année",
+    "nameRequired": "Ajoute ton nom.",
+    "programRequired": "Ajoute ton programme.",
+    "yearRequired": "Choisis ton année.",
+    "classesTitle": "Quels cours suis-tu?",
+    "classesSubtitle": "Ajoute tes codes de cours pour trouver tes camarades et étudier ensemble. Tu pourras les changer plus tard.",
+    "courseCode": "Code de cours",
+    "courseCodePlaceholder": "SEG 3102",
+    "addCourse": "Ajouter",
+    "removeCourse": "Retirer {{code}}",
+    "noCoursesYet": "Aucun cours pour l'instant. Tu peux passer cette étape et les ajouter plus tard.",
+    "courseInvalid": "Utilise 3 lettres et 4 chiffres, comme SEG 3102.",
+    "courseDuplicate": "Tu as déjà ajouté ce cours.",
+    "courseTooMany": "C'est le maximum : 12 cours.",
+    "finish": "Terminer"
+  },
+  "icon": {
+    "stepTitle": "Choisis ton icône",
+    "stepSubtitle": "C'est comme ça que tout le monde te voit : sur la carte, dans la recherche et sur ton profil.",
+    "pickerLabel": "Icônes",
+    "editTitle": "Ton icône",
+    "editHint": "Tous ceux qui peuvent te voir voient cette icône.",
+    "saved": "Icône enregistrée.",
+    "names": {
+      "cat": "Chat",
+      "bear": "Ours",
+      "bunny": "Lapin",
+      "frog": "Grenouille",
+      "panda": "Panda",
+      "chick": "Poussin",
+      "penguin": "Pingouin",
+      "fox": "Renard",
+      "book": "Livre",
+      "coffee": "Café",
+      "plant": "Plante",
+      "star": "Étoile",
+      "moon": "Lune",
+      "cloud": "Nuage",
+      "strawberry": "Fraise",
+      "mushroom": "Champignon",
+      "owl": "Hibou",
+      "koala": "Koala",
+      "pig": "Cochon",
+      "hamster": "Hamster",
+      "whale": "Baleine",
+      "dino": "Dino",
+      "cactus": "Cactus",
+      "cupcake": "Petit gâteau"
+    }
+  },
+  "photo": {
+    "title": "Ajouter une photo? (seuls tes amis la voient)",
+    "subtitle": "Facultatif. Tes amis voient ta photo; tous les autres voient ton icône.",
+    "yourPhoto": "Ta photo de profil",
+    "noPhoto": "Aucune photo",
+    "remove": "Retirer la photo",
+    "failed": "Impossible d'enregistrer ta photo. Réessaie.",
+    "editTitle": "Photo de profil",
+    "friendsOnly": "Seuls toi et tes amis pouvez voir ta photo.",
+    "chooseFromLibrary": "Choisir dans la photothèque",
+    "changeFromLibrary": "Changer depuis la photothèque",
+    "takePhoto": "Prendre une photo",
+    "cameraDenied": "L'accès à l'appareil photo est désactivé. Autorise-le dans les Réglages de ton téléphone, ou choisis une photo dans ta photothèque."
+  },
+  "friends": {
+    "searchLabel": "Trouver des gens",
+    "searchPlaceholder": "Rechercher par nom",
+    "noResults": "Personne à ton université ne correspond à ce nom.",
+    "openProfile": "Ouvrir le profil de {{name}}",
+    "incoming_one": "{{count}} demande d'ami",
+    "incoming_other": "{{count}} demandes d'ami",
+    "outgoing_one": "{{count}} demande envoyée",
+    "outgoing_other": "{{count}} demandes envoyées",
+    "yourFriends_one": "{{count}} ami",
+    "yourFriends_other": "{{count}} amis",
+    "noFriends": "Pas encore d'amis. Cherche tes camarades ci-dessus pour les ajouter.",
+    "add": "Ajouter",
+    "requested": "Demande envoyée",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "isFriend": "Amis ✓",
+    "unfriend": "Retirer des amis",
+    "unfriendTitle": "Retirer {{name}} de tes amis?",
+    "unfriendBody": "Vous ne verrez plus les sessions « amis seulement » de l'autre. Cette personne n'est pas avertie.",
+    "cancelRequest": "Annuler la demande",
+    "cancelTitle": "Annuler ta demande à {{name}}?",
+    "cancelBody": "Tu pourras en envoyer une nouvelle plus tard.",
+    "errors": {
+      "not_allowed": "Tu ne peux pas ajouter cette personne.",
+      "invalid_user": "Nous n'avons pas trouvé cette personne.",
+      "request_declined": "Tu ne peux pas envoyer une autre demande à cette personne pour l'instant.",
+      "request_not_found": "Cette demande n'existe plus.",
+      "too_many_pending_requests": "Tu as beaucoup de demandes en attente. Annules-en quelques-unes avant d'en envoyer d'autres.",
+      "not_accepting_requests": "Cette personne n'accepte pas de demandes d'ami."
+    }
+  },
+  "invites": {
+    "screenTitle": "Invitations",
+    "received": "Reçues",
+    "sent": "Envoyées",
+    "noneReceived": "Aucune invitation pour l'instant.",
+    "noneSent": "Tu n'as invité personne et tu n'as demandé à rejoindre personne.",
+    "title": {
+      "incoming": {
+        "invite": "{{name}} t'invite à étudier",
+        "join_request": "{{name}} veut te rejoindre"
+      },
+      "outgoing": {
+        "invite": "Tu as invité {{name}} à étudier",
+        "join_request": "Tu as demandé à rejoindre {{name}}"
+      }
+    },
+    "placeWithFloor": "{{building}} · étage {{floor}}",
+    "validUntil": "Jusqu'à {{time}}",
+    "status": {
+      "pending": "En attente",
+      "accepted": "Acceptée",
+      "declined": "Refusée",
+      "cancelled": "Annulée",
+      "expired": "Expirée"
+    },
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "cancel": "Annuler",
+    "tooLate": "Trop tard : cette invitation a expiré.",
+    "joinAccepted": "{{name}} peut venir te rejoindre.",
+    "inviteToLockIn": "Inviter à étudier",
+    "inviteSent": "Invitation envoyée à {{name}} ✓",
+    "askToJoin": "Demander à rejoindre",
+    "askSent": "Demandé ✓",
+    "askFailed": "Demande impossible",
+    "errors": {
+      "not_allowed": "Tu peux seulement inviter tes amis.",
+      "invalid_user": "Nous n'avons pas trouvé cette personne.",
+      "session_not_active": "Cette session est terminée.",
+      "invite_not_found": "Cette invitation n'existe plus.",
+      "too_many_pending_invites": "Tu as beaucoup d'invitations en attente. Annules-en quelques-unes d'abord."
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "photoOf": "Photo de {{name}}",
+    "verified": "Étudiant·e vérifié·e",
+    "verifiedHint": "Courriel universitaire vérifié",
+    "classes": "Cours",
+    "noClasses": "Aucun cours ajouté",
+    "sharedClasses_one": "Vous avez {{count}} cours en commun",
+    "sharedClasses_other": "Vous avez {{count}} cours en commun",
+    "mutualFriends_one": "{{count}} ami en commun",
+    "mutualFriends_other": "{{count}} amis en commun",
+    "namesAndMore": "{{names}} et {{count}} autres",
+    "stats": "Statistiques d'étude",
+    "unavailable": "Ce profil n'est pas disponible.",
+    "retry": "Réessayer"
+  },
+  "terms": {
+    "title": "Conditions d'utilisation"
+  },
+  "tabs": {
+    "map": "Carte",
+    "lockIn": "Lock In",
+    "friends": "Amis",
+    "me": "Moi"
+  },
+  "shell": {
+    "comingSoon": "Bientôt — nous construisons encore cette partie."
+  },
+  "settings": {
+    "title": "Paramètres",
+    "legal": "Mentions légales",
+    "account": "Compte",
+    "email": "Courriel",
+    "terms": "Conditions",
+    "creditsIcons": "Icônes : illustrations originales créées pour Lock In.",
+    "creditsFont": "Police : Nunito par The Nunito Project Authors, SIL Open Font License 1.1.",
+    "deleteAccount": "Supprimer mon compte",
+    "deleteConfirmTitle": "Supprimer ton compte?",
+    "deleteConfirmBody": "Cela supprime définitivement ton profil, ta photo, tes amis et ton historique d'études. C'est irréversible.",
+    "deleteConfirm": "Supprimer pour toujours"
+  },
+  "lockIn": {
+    "title": "Où étudies-tu?",
+    "activeTitle": "Tu es en mode étude ✨",
+    "button": "Lock In",
+    "building": "Pavillon",
+    "floor": "Étage",
+    "floorLabel": "Étage {{floor}}",
+    "course": "Cours (facultatif)",
+    "noCourse": "Aucun",
+    "note": "Ambiance (facultatif)",
+    "noNote": "Aucune",
+    "noteType": {
+      "silent": "🤫 Étude en silence",
+      "together": "🤝 On travaille ensemble"
+    },
+    "whoCanSee": "Qui peut me voir",
+    "visibility": {
+      "private": "Moi seulement",
+      "friends": "Amis seulement",
+      "classmates": "Amis + camarades"
+    },
+    "visibilityHint": {
+      "private": "Toi seul·e vois cette session. C'est juste une minuterie.",
+      "friends": "Seuls tes amis peuvent voir ton pavillon et ton étage.",
+      "classmates": "Tes amis, plus les gens de {{course}}, peuvent voir ton pavillon et ton étage."
+    },
+    "length": "Durée",
+    "hours_one": "{{count}} h",
+    "hours_other": "{{count}} h",
+    "pickPlace": "Choisis d'abord un pavillon et un étage.",
+    "lockedInAt": "En mode étude à",
+    "elapsed": "En mode étude depuis {{time}}",
+    "endsAt": "Se termine automatiquement à {{time}} · il reste {{left}}",
+    "end": "Terminer la session",
+    "autoEnded": "Ta dernière session s'est terminée automatiquement. Beau travail!",
+    "errors": {
+      "not_allowed": "Termine ton profil avant de commencer une session.",
+      "invalid_session_length": "Choisis 1, 2, 3 ou 4 heures.",
+      "invalid_visibility": "Choisis qui peut te voir.",
+      "classmates_needs_course": "Choisis un cours pour partager avec tes camarades.",
+      "not_enrolled_in_course": "Tu n'es plus dans ce cours. Choisis-en un autre.",
+      "invalid_floor": "Cet étage n'existe pas dans ce pavillon.",
+      "building_not_in_school": "Ce pavillon n'est pas sur ton campus.",
+      "unknown": "Un problème est survenu. Réessaie.",
+      "ghost_mode": "Le mode fantôme est activé. Choisis « Moi seulement », ou désactive le mode fantôme dans les Paramètres."
+    },
+    "finishProfile": "Termine ton profil →",
+    "thisCourse": "ce cours",
+    "pickCourseForClassmates": "Choisis un cours ci-dessus pour partager avec tes camarades"
+  },
+  "stats": {
+    "title": "Statistiques",
+    "currentStreak": "jours de suite 🔥",
+    "streakValue_one": "{{count}}",
+    "streakValue_other": "{{count}}",
+    "bestStreak_one": "Record : {{count}} jour",
+    "bestStreak_other": "Record : {{count}} jours",
+    "totalHours": "Heures au total",
+    "hoursValue": "{{value}} h",
+    "thisWeek": "Cette semaine",
+    "sessions": "Sessions",
+    "memberSince": "Membre depuis",
+    "last7Days": "7 derniers jours",
+    "today": "Aujourd'hui",
+    "dayValue": "{{day}} · {{value}}",
+    "minutesShort_one": "{{count}} min",
+    "minutesShort_other": "{{count}} min",
+    "hoursShort_one": "{{count}} h",
+    "hoursShort_other": "{{count}} h",
+    "hoursMinutesShort": "{{h}} h {{m}} min"
+  },
+  "map": {
+    "title": "Qui étudie",
+    "campusCount_one": "{{count}} personne étudie sur le campus",
+    "campusCount_other": "{{count}} personnes étudient sur le campus",
+    "pinLabel_one": "{{name}} · {{count}} en mode étude",
+    "pinLabel_other": "{{name}} · {{count}} en mode étude",
+    "lockedInCount_one": "{{count}} en mode étude",
+    "lockedInCount_other": "{{count}} en mode étude",
+    "nobodyHere": "Personne que tu peux voir n'est ici pour l'instant. Sois le premier ou la première!",
+    "you": "Toi",
+    "timeSoFar": "{{time}}",
+    "clusterLabel_one": "{{names}} · {{count}} en mode étude",
+    "clusterLabel_other": "{{names}} · {{count}} en mode étude",
+    "clusterBuildings_one": "{{count}} pavillon",
+    "clusterBuildings_other": "{{count}} pavillons"
+  },
+  "me": {
+    "yearLabel": "{{year}}e année",
+    "noName": "Ton nom",
+    "noClasses": "Aucun cours pour l'instant",
+    "editProfile": "Modifier le profil",
+    "editProfileTitle": "Modifier le profil",
+    "editClassesTitle": "Tes cours",
+    "completeTitle": "Complète ton profil",
+    "completeBody": "Ajoute {{missing}} pour compléter ton profil.",
+    "missingClasses": "tes cours",
+    "and": " et ",
+    "missingPhoto": "une photo pour tes amis"
+  },
+  "welcome": {
+    "logIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "logInTitle": "Se connecter",
+    "signUpTitle": "Crée ton compte",
+    "signUpSubtitle": "Utilise ton courriel universitaire. Nous t'enverrons un code à 6 chiffres.",
+    "withPassword": "Se connecter avec un mot de passe",
+    "noAccount": "Il n'y a pas encore de compte Lock In pour ce courriel.",
+    "signUpInstead": "S'inscrire avec ce courriel",
+    "newHere": "Nouveau ici? Inscris-toi",
+    "haveAccount": "Tu as déjà un compte? Connecte-toi",
+    "build": "Version {{commit}} · {{date}}"
+  },
+  "privacy": {
+    "ghostMode": "Mode fantôme",
+    "ghostModeHint": "Te cache partout (carte, recherche, profils, listes d'amis) et termine ta session en cours. Tant qu'il est activé, seule une minuterie privée « Moi seulement » fonctionne.",
+    "friendRequestsFrom": "Qui peut m'envoyer des demandes d'ami",
+    "everyoneAtSchool": "Tout le monde à mon université",
+    "nobody": "Personne",
+    "showInSearch": "M'afficher dans la recherche",
+    "showInSearchHint": "Désactivé, personne ne peut te trouver par ton nom. Les gens qui te connaissent déjà peuvent quand même ouvrir ton profil.",
+    "showClasses": "Afficher mes cours",
+    "everyone": "Tout le monde",
+    "friendsOnly": "Amis seulement",
+    "showStats": "Montrer mes statistiques à mes amis",
+    "showStatsHint": "Heures, séries et graphiques sur ton profil. Seuls tes amis peuvent les voir.",
+    "ghostOnLockIn": "Le mode fantôme est activé : seule l'option « Moi seulement » fonctionne. Désactive-le dans les Paramètres pour partager où tu es."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "friendRequests": "Demandes d'ami",
+    "invites": "Invitations",
+    "joinRequests": "Demandes pour te rejoindre",
+    "comingSoon": "Bientôt",
+    "hint": "Les notifications push s'en viennent. Pour l'instant, tu les vois dans l'app dès qu'elles arrivent."
+  },
+  "support": {
+    "title": "Aide",
+    "help": "Aide et FAQ",
+    "reportBug": "Signaler un bogue",
+    "rate": "Évaluer l'app",
+    "bugSubject": "Lock In : signalement de bogue",
+    "bugIntro": "Que s'est-il passé? À quoi t'attendais-tu? (Les captures d'écran aident!)",
+    "noMailApp": "Aucune app de courriel trouvée. Écris-nous à {{email}}."
+  },
+  "legal": {
+    "privacyPolicy": "Politique de confidentialité",
+    "licenses": "Licences et crédits",
+    "version": "Version",
+    "versionValue": "{{version}} ({{commit}})",
+    "creditsMaps": "Cartes : Plans d'Apple (iOS) et Google Maps (Android), selon les conditions de leurs fournisseurs.",
+    "creditsOpenSource": "Conçu avec des logiciels libres (Expo, React Native, Supabase et plus) sous leurs propres licences (surtout MIT)."
+  },
+  "help": {
+    "more": "Encore coincé·e? Paramètres → Aide → Signaler un bogue.",
+    "faq": {
+      "what": {
+        "q": "C'est quoi, Lock In?",
+        "a": "Touche Lock In pour montrer que tu étudies dans un pavillon et à un étage du campus. Tes amis (et, si tu veux, tes camarades d'un cours) peuvent le voir et te rejoindre."
+      },
+      "whoSees": {
+        "q": "Qui peut voir où j'étudie?",
+        "a": "Tu choisis chaque fois : Moi seulement, Amis seulement, ou Amis + camarades (les gens du cours que tu as choisi). Nous n'utilisons jamais le GPS."
+      },
+      "photo": {
+        "q": "Qui voit ma photo?",
+        "a": "Seulement toi et tes amis. Tous les autres voient ton icône."
+      },
+      "ghost": {
+        "q": "À quoi sert le mode fantôme?",
+        "a": "Il te cache partout et termine ta session en cours. Tant qu'il est activé, seule une minuterie privée « Moi seulement » fonctionne. Désactive-le dans Paramètres → Confidentialité et sécurité."
+      },
+      "autoEnd": {
+        "q": "Pourquoi ma session s'est-elle terminée toute seule?",
+        "a": "Les sessions se terminent automatiquement après la durée choisie (4 heures au maximum), pour que personne ne semble étudier après être parti."
+      },
+      "classmates": {
+        "q": "Pourquoi je ne peux pas choisir Amis + camarades?",
+        "a": "Il faut un cours : choisis-en un sous Cours d'abord. Ajoute tes cours dans Moi → Modifier le profil."
+      },
+      "block": {
+        "q": "Comment bloquer ou signaler quelqu'un?",
+        "a": "Ouvre son profil et touche le menu •••. Les personnes bloquées ne peuvent ni te voir ni te contacter. Débloque-les dans Paramètres → Confidentialité et sécurité → Utilisateurs bloqués."
+      },
+      "delete": {
+        "q": "Comment supprimer mon compte?",
+        "a": "Paramètres → Compte → Supprimer mon compte. Cela efface définitivement ton profil, ta photo, tes amis et ton historique."
+      }
+    }
+  },
+  "app": {
+    "title": "App",
+    "language": "Langue",
+    "english": "English",
+    "french": "Français",
+    "appearance": "Apparence",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système",
+    "appearanceHint": "Lock In redémarre pour appliquer la nouvelle apparence.",
+    "restartToApply": "Ferme et rouvre Lock In pour voir la nouvelle apparence."
+  },
+  "legalDocs": {
+    "updated": "Dernière mise à jour : 20 novembre 2026",
+    "contactLine": "Des questions? Écris-nous à {{email}}.",
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "intro": "Ces conditions sont les règles pour utiliser Lock In. En créant un compte, tu les acceptes. Prends le temps de les lire, elles sont courtes.",
+      "about": {
+        "title": "1. Ce qu'est Lock In",
+        "body": "Lock In permet aux étudiants universitaires de montrer dans quel pavillon et à quel étage du campus ils étudient, pour que leurs amis et camarades puissent les rejoindre. L'app est gérée par deux fondateurs étudiants. Lock In n'est ni affilié à l'Université d'Ottawa ni à aucun autre établissement, et n'est approuvé par aucun d'eux."
+      },
+      "eligibility": {
+        "title": "2. Qui peut l'utiliser",
+        "body": "Tu dois avoir 18 ans ou plus et t'inscrire avec ta propre adresse courriel universitaire d'un établissement que nous prenons en charge. Un compte par personne. Tu ne peux pas utiliser le courriel de quelqu'un d'autre, partager ton compte ni créer un compte pour une autre personne. Si tu as moins de 18 ans, tu ne peux pas utiliser Lock In et ton compte sera bloqué."
+      },
+      "account": {
+        "title": "3. Ton compte",
+        "body": "Garde ton profil honnête (ton vrai nom ou le nom que tes amis connaissent, ton programme et ton année). Si tu crées un mot de passe, garde-le privé. Tu es responsable de ce qui se passe sur ton compte. Avise-nous tout de suite si tu penses que quelqu'un d'autre l'utilise."
+      },
+      "rules": {
+        "title": "4. Règles de la communauté",
+        "body": "Sois gentil·le. Il est INTERDIT de :\n• harceler, intimider, menacer, traquer ou effrayer qui que ce soit;\n• utiliser Lock In pour suivre, pister ou rejoindre quelqu'un qui ne veut pas de toi;\n• partager la position, la photo ou les renseignements d'une autre personne sans sa permission;\n• publier du contenu haineux, sexuel, violent ou illégal (y compris dans ta photo ou ton nom);\n• te faire passer pour quelqu'un d'autre, ou créer de faux comptes ou des comptes en double;\n• envoyer du pourriel, faire de la publicité, arnaquer ou recueillir les renseignements d'autres utilisateurs;\n• briser, surcharger ou essayer de contourner la sécurité ou les paramètres de confidentialité de l'app.\nSi quelqu'un te met mal à l'aise, bloque-le et signale-le. On ne lui dit jamais qui l'a signalé."
+      },
+      "meeting": {
+        "title": "5. Rencontrer des gens en sécurité",
+        "body": "Lock In t'aide à trouver des gens avec qui étudier, mais c'est toi qui décides qui rencontrer. Nous vérifions seulement que les gens ont un courriel universitaire; nous ne faisons pas de vérification des antécédents. Rencontre les gens dans des espaces publics du campus, écoute ton instinct et pars si tu ne te sens pas en sécurité. Si tu es en danger, appelle le 911 ou la sécurité du campus. Tu es responsable de tes propres interactions avec les autres utilisateurs."
+      },
+      "content": {
+        "title": "6. Ton contenu",
+        "body": "Ce que tu ajoutes (ton profil, ta photo et tes cours) t'appartient. Tu nous donnes la permission de le conserver et de le montrer aux personnes permises par tes paramètres, uniquement pour faire fonctionner Lock In. Nous ne le vendons pas. Quand tu supprimes quelque chose ou ton compte, nous arrêtons de l'afficher."
+      },
+      "moderation": {
+        "title": "7. Signalements et sanctions",
+        "body": "Nous examinons les signalements et pouvons retirer du contenu, limiter des fonctions, ou suspendre ou supprimer les comptes qui enfreignent ces règles ou mettent d'autres personnes en danger, avec ou sans avertissement. Les menaces graves peuvent être transmises à la sécurité du campus ou à la police. Si tu penses que nous avons fait une erreur, écris-nous."
+      },
+      "privacy": {
+        "title": "8. Confidentialité",
+        "body": "Notre Politique de confidentialité explique ce que nous recueillons et qui peut le voir. En bref : nous n'utilisons jamais ta position GPS, ta photo est réservée à tes amis, et tu peux supprimer ton compte en tout temps."
+      },
+      "service": {
+        "title": "9. Le service",
+        "body": "Lock In est un nouveau projet étudiant fourni « tel quel ». Les fonctions peuvent changer, contenir des bogues ou cesser de fonctionner, et nous pouvons mettre fin au service. Les sessions se terminent automatiquement et la carte n'est pas toujours à jour, alors ne t'y fie pas pour quoi que ce soit d'important."
+      },
+      "liability": {
+        "title": "10. Limites de notre responsabilité",
+        "body": "Dans la mesure permise par la loi, nous ne sommes pas responsables de ce que font les autres utilisateurs, des rencontres entre utilisateurs, ni des pertes indirectes liées à l'utilisation de Lock In. Rien dans ces conditions ne t'enlève les droits que te donne la loi sur la protection du consommateur."
+      },
+      "ending": {
+        "title": "11. Partir",
+        "body": "Tu peux supprimer ton compte en tout temps dans Paramètres → Compte. Nous pouvons suspendre ou fermer des comptes comme décrit ci-dessus."
+      },
+      "law": {
+        "title": "12. Loi applicable",
+        "body": "Ces conditions sont régies par les lois de l'Ontario et les lois fédérales du Canada qui s'y appliquent."
+      },
+      "changes": {
+        "title": "13. Modifications",
+        "body": "Nous pouvons mettre ces conditions à jour. Si les changements sont importants, nous te le dirons dans l'app avant qu'ils s'appliquent. Continuer à utiliser Lock In ensuite signifie que tu acceptes les nouvelles conditions."
+      }
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "intro": "Ce document explique ce que Lock In recueille, pourquoi, qui peut le voir et comment le supprimer. Nous l'avons volontairement écrit en langage simple.",
+      "collect": {
+        "title": "1. Ce que nous recueillons",
+        "body": "• Compte : ton courriel universitaire et, si tu en crées un, ton mot de passe (conservé seulement sous forme brouillée, « hachée »).\n• Vérification de l'âge : ta date de naissance, gardée privée et utilisée seulement pour confirmer que tu as 18 ans ou plus. Si tu as moins de 18 ans, nous ne gardons pas ta date de naissance; nous gardons une version brouillée de ton courriel pour que le compte ne puisse pas être recréé.\n• Profil : ton nom, ton programme, ton année d'études, tes cours, l'icône choisie et, si tu en ajoutes une, ta photo de profil.\n• Sessions d'étude : le pavillon et l'étage que tu choisis et, au besoin, le cours et l'ambiance, qui peut voir la session, et quand elle a commencé et s'est terminée.\n• Social : tes amis, tes demandes d'ami, tes invitations et demandes pour rejoindre, et les personnes que tu bloques.\n• Sécurité : les signalements que tu envoies et ceux qui te concernent.\n• Paramètres : tes choix de confidentialité (comme le mode fantôme et qui peut te trouver).\n• Technique : les jetons de connexion enregistrés sur ton téléphone et des journaux de serveur de base (comme l'adresse IP et l'heure), conservés pour la sécurité."
+      },
+      "notCollect": {
+        "title": "2. Ce que nous ne recueillons pas",
+        "body": "• Aucun GPS ni suivi de position, jamais. Tu choisis toi-même un pavillon et un étage.\n• Aucun accès à tes contacts, à ton appareil photo ou à ton micro. Les photos viennent seulement de celle que tu choisis.\n• Aucun traqueur publicitaire. Nous ne vendons ni ne louons tes renseignements."
+      },
+      "use": {
+        "title": "3. Comment nous les utilisons",
+        "body": "Seulement pour faire fonctionner Lock In : te connecter, vérifier que tu es un·e étudiant·e de 18 ans ou plus, te montrer aux personnes permises par tes paramètres, te mettre en contact avec tes amis et camarades, afficher tes statistiques d'étude, garder la communauté sécuritaire (gestion des signalements et des blocages) et corriger les bogues."
+      },
+      "visibility": {
+        "title": "4. Qui peut voir quoi",
+        "body": "• Ton icône, ton nom, ton programme et ton année : les autres étudiants de ton université (sauf si tu es en mode fantôme, si tu les as bloqués ou s'ils t'ont bloqué·e).\n• Ta photo : seulement toi et tes amis.\n• Tes sessions d'étude : seulement les personnes que tu choisis chaque fois (Moi seulement, Amis, ou Amis + camarades de ce cours). Les sessions se terminent automatiquement.\n• Tes cours : tout le monde à ton université ou tes amis seulement (à toi de choisir).\n• Tes statistiques : tes amis seulement, ou toi seulement (à toi de choisir).\n• Ton courriel, ta date de naissance, ton mot de passe, tes blocages et tes signalements : jamais montrés aux autres utilisateurs.\n• Les personnes que tu bloques (et celles qui te bloquent) ne peuvent te voir nulle part."
+      },
+      "providers": {
+        "title": "5. Services que nous utilisons",
+        "body": "Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app, et ils traitent les données seulement pour nous :\n• Supabase : conserve les données et les photos de l'app et gère la connexion.\n• Resend : envoie les courriels contenant tes codes de connexion.\n• Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta position.\nTes données peuvent être conservées ou traitées à l'extérieur du Canada (par exemple aux États-Unis) par ces fournisseurs."
+      },
+      "retention": {
+        "title": "6. Combien de temps nous les gardons",
+        "body": "Nous gardons tes renseignements tant que ton compte existe. Quand tu supprimes ton compte, nous supprimons ton profil, ta photo, tes cours, tes sessions, tes amis, tes invitations et tes paramètres. Les signalements que tu as envoyés restent pour la modération, sans ton nom. Les données supprimées peuvent rester peu de temps dans des copies de sauvegarde avant d'être écrasées."
+      },
+      "rights": {
+        "title": "7. Tes choix et tes droits",
+        "body": "Tu peux modifier ton profil, changer tes paramètres de confidentialité, activer le mode fantôme et supprimer ton compte en tout temps dans les Paramètres. Tu peux aussi nous demander une copie de tes renseignements, ou de les corriger, en nous écrivant."
+      },
+      "security": {
+        "title": "8. Sécurité",
+        "body": "Des règles d'accès sur nos serveurs décident qui peut voir chaque donnée, les photos sont conservées de façon privée et partagées par des liens de courte durée, et les mots de passe sont hachés. Aucun système n'est parfait, alors utilise un mot de passe que tu n'utilises nulle part ailleurs."
+      },
+      "age": {
+        "title": "9. 18 ans et plus seulement",
+        "body": "Lock In est réservé aux personnes de 18 ans et plus. Si nous apprenons qu'un compte appartient à une personne de moins de 18 ans, nous le bloquons."
+      },
+      "changes": {
+        "title": "10. Modifications",
+        "body": "Si nous modifions cette politique de façon importante, nous te le dirons dans l'app avant que les changements s'appliquent."
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ export default function AppLayout() {
           contentStyle: { backgroundColor: colors.background },
           headerStyle: { backgroundColor: colors.background },
           headerTitleStyle: { fontFamily: fonts.bold, color: colors.text },
-          headerTintColor: colors.primary,
+          headerTintColor: colors.primaryText,
           headerShadowVisible: false,
           headerBackButtonDisplayMode: 'minimal',
         }}

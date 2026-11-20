@@ -91,8 +91,14 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
   gone; `profiles.avatar` is unused and gets dropped in a later migration.
 - **Photos:** `expo-image-picker` (library or camera, square crop) → JPEG → private bucket
   `profile-photos/{user_id}/…`, path in `profile_photos`, shown via cached signed URLs.
-- **i18n:** `i18next` + `react-i18next` + `expo-localization`. English now, French later.
+- **i18n:** `i18next` + `react-i18next` + `expo-localization`. **English + French**: every key in
+  `en.json` must exist in `fr.json` (`src/i18n/index.ts` fails to compile otherwise). Settings →
+  App → Language switches live; the choice is per device (`src/lib/preferences.ts`).
 - **Font:** Nunito (rounded). Theme tokens in `src/theme/tokens.ts`.
+- **Light / dark:** `tokens.ts` has a light and a dark pastel palette with the same keys; the
+  scheme is picked ONCE at startup (Settings → App → Appearance, else the system) and changing
+  it reloads the app. Use `colors.primaryText` (not `primary`) for accent text/icons — it stays
+  readable on dark surfaces. Never hardcode a colour that assumes a light background.
 
 ### Expo changes fast — don't trust memory
 
@@ -148,7 +154,8 @@ supabase/
 - **Small components** (aim < ~150 lines). Screens in `src/app` stay thin; logic goes in `src/features/*`.
 - **Theme tokens only.** No hex colours, magic spacing numbers or font names outside `src/theme`.
 - **No hardcoded user-facing strings.** Use `t('feature.key')`; add keys to `src/i18n/locales/en.json`
-  under your feature's own top-level key (fewer merge conflicts). Keys are type-checked.
+  under your feature's own top-level key (fewer merge conflicts), **and the French text under the
+  same key in `fr.json`**. Keys are type-checked.
 - **Supabase calls live in `features/<name>/api.ts`**, typed via `Database`. Writes that need rules
   go through `security definer` RPCs in SQL, not client-side checks.
 - **SQL:** `security definer` functions always `set search_path = ''` and fully qualify names.
