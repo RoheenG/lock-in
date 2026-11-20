@@ -62,6 +62,7 @@
     "invalidDate": "Entre une vraie date.",
     "acceptTerms": "J'ai 18 ans ou plus et j'accepte les Conditions",
     "viewTerms": "Lire les Conditions",
+    "viewPrivacy": "Lire la Politique de confidentialité",
     "mustAcceptTerms": "Accepte les Conditions pour continuer.",
     "confirmTitle": "C'est bien ça?",
     "confirmBody": "Tu ne pourras pas changer ta date de naissance plus tard.",
@@ -299,8 +300,7 @@
     "retry": "Réessayer"
   },
   "terms": {
-    "title": "Conditions (ébauche)",
-    "body": "ÉBAUCHE — à remplacer par les vraies conditions avant le lancement.\n\n1. Tu dois avoir 18 ans ou plus pour utiliser Lock In.\n2. Tu dois t'inscrire avec ton propre courriel universitaire.\n3. Lock In montre seulement le pavillon et l'étage que tu choisis. L'app n'utilise jamais ta position GPS.\n4. Sois gentil·le. Le harcèlement, le pourriel et les faux comptes sont supprimés. Tu peux bloquer ou signaler n'importe qui.\n5. Tu peux supprimer ton compte en tout temps dans les Paramètres."
+    "title": "Conditions d'utilisation"
   },
   "tabs": {
     "map": "Carte",
@@ -474,14 +474,6 @@
     "licenses": "Licences et crédits",
     "version": "Version",
     "versionValue": "{{version}} ({{commit}})",
-    "privacyDraftNote": "Notre politique de confidentialité complète arrive avant le lancement. En bref :",
-    "privacySummary": {
-      "collect": "• Nous conservons ton courriel universitaire, ton nom, ton programme, ton année, tes cours, ton icône, ta photo (facultative) et tes sessions d'étude.",
-      "location": "• Nous n'utilisons jamais le GPS. Tu choisis toi-même un pavillon et un étage.",
-      "photo": "• Ta photo n'est montrée qu'à toi et à tes amis.",
-      "who": "• Tu contrôles qui te voit (visibilité Lock In, mode fantôme, paramètres de confidentialité et sécurité).",
-      "delete": "• Supprime ton compte en tout temps dans Paramètres → Compte; tes données et tes photos sont effacées."
-    },
     "creditsMaps": "Cartes : Plans d'Apple (iOS) et Google Maps (Android), selon les conditions de leurs fournisseurs.",
     "creditsOpenSource": "Conçu avec des logiciels libres (Expo, React Native, Supabase et plus) sous leurs propres licences (surtout MIT)."
   },
@@ -533,5 +525,109 @@
     "system": "Système",
     "appearanceHint": "Lock In redémarre pour appliquer la nouvelle apparence.",
     "restartToApply": "Ferme et rouvre Lock In pour voir la nouvelle apparence."
+  },
+  "legalDocs": {
+    "updated": "Dernière mise à jour : 20 novembre 2026",
+    "contactLine": "Des questions? Écris-nous à {{email}}.",
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "intro": "Ces conditions sont les règles pour utiliser Lock In. En créant un compte, tu les acceptes. Prends le temps de les lire, elles sont courtes.",
+      "about": {
+        "title": "1. Ce qu'est Lock In",
+        "body": "Lock In permet aux étudiants universitaires de montrer dans quel pavillon et à quel étage du campus ils étudient, pour que leurs amis et camarades puissent les rejoindre. L'app est gérée par deux fondateurs étudiants. Lock In n'est ni affilié à l'Université d'Ottawa ni à aucun autre établissement, et n'est approuvé par aucun d'eux."
+      },
+      "eligibility": {
+        "title": "2. Qui peut l'utiliser",
+        "body": "Tu dois avoir 18 ans ou plus et t'inscrire avec ta propre adresse courriel universitaire d'un établissement que nous prenons en charge. Un compte par personne. Tu ne peux pas utiliser le courriel de quelqu'un d'autre, partager ton compte ni créer un compte pour une autre personne. Si tu as moins de 18 ans, tu ne peux pas utiliser Lock In et ton compte sera bloqué."
+      },
+      "account": {
+        "title": "3. Ton compte",
+        "body": "Garde ton profil honnête (ton vrai nom ou le nom que tes amis connaissent, ton programme et ton année). Si tu crées un mot de passe, garde-le privé. Tu es responsable de ce qui se passe sur ton compte. Avise-nous tout de suite si tu penses que quelqu'un d'autre l'utilise."
+      },
+      "rules": {
+        "title": "4. Règles de la communauté",
+        "body": "Sois gentil·le. Il est INTERDIT de :\n• harceler, intimider, menacer, traquer ou effrayer qui que ce soit;\n• utiliser Lock In pour suivre, pister ou rejoindre quelqu'un qui ne veut pas de toi;\n• partager la position, la photo ou les renseignements d'une autre personne sans sa permission;\n• publier du contenu haineux, sexuel, violent ou illégal (y compris dans ta photo ou ton nom);\n• te faire passer pour quelqu'un d'autre, ou créer de faux comptes ou des comptes en double;\n• envoyer du pourriel, faire de la publicité, arnaquer ou recueillir les renseignements d'autres utilisateurs;\n• briser, surcharger ou essayer de contourner la sécurité ou les paramètres de confidentialité de l'app.\nSi quelqu'un te met mal à l'aise, bloque-le et signale-le. On ne lui dit jamais qui l'a signalé."
+      },
+      "meeting": {
+        "title": "5. Rencontrer des gens en sécurité",
+        "body": "Lock In t'aide à trouver des gens avec qui étudier, mais c'est toi qui décides qui rencontrer. Nous vérifions seulement que les gens ont un courriel universitaire; nous ne faisons pas de vérification des antécédents. Rencontre les gens dans des espaces publics du campus, écoute ton instinct et pars si tu ne te sens pas en sécurité. Si tu es en danger, appelle le 911 ou la sécurité du campus. Tu es responsable de tes propres interactions avec les autres utilisateurs."
+      },
+      "content": {
+        "title": "6. Ton contenu",
+        "body": "Ce que tu ajoutes (ton profil, ta photo et tes cours) t'appartient. Tu nous donnes la permission de le conserver et de le montrer aux personnes permises par tes paramètres, uniquement pour faire fonctionner Lock In. Nous ne le vendons pas. Quand tu supprimes quelque chose ou ton compte, nous arrêtons de l'afficher."
+      },
+      "moderation": {
+        "title": "7. Signalements et sanctions",
+        "body": "Nous examinons les signalements et pouvons retirer du contenu, limiter des fonctions, ou suspendre ou supprimer les comptes qui enfreignent ces règles ou mettent d'autres personnes en danger, avec ou sans avertissement. Les menaces graves peuvent être transmises à la sécurité du campus ou à la police. Si tu penses que nous avons fait une erreur, écris-nous."
+      },
+      "privacy": {
+        "title": "8. Confidentialité",
+        "body": "Notre Politique de confidentialité explique ce que nous recueillons et qui peut le voir. En bref : nous n'utilisons jamais ta position GPS, ta photo est réservée à tes amis, et tu peux supprimer ton compte en tout temps."
+      },
+      "service": {
+        "title": "9. Le service",
+        "body": "Lock In est un nouveau projet étudiant fourni « tel quel ». Les fonctions peuvent changer, contenir des bogues ou cesser de fonctionner, et nous pouvons mettre fin au service. Les sessions se terminent automatiquement et la carte n'est pas toujours à jour, alors ne t'y fie pas pour quoi que ce soit d'important."
+      },
+      "liability": {
+        "title": "10. Limites de notre responsabilité",
+        "body": "Dans la mesure permise par la loi, nous ne sommes pas responsables de ce que font les autres utilisateurs, des rencontres entre utilisateurs, ni des pertes indirectes liées à l'utilisation de Lock In. Rien dans ces conditions ne t'enlève les droits que te donne la loi sur la protection du consommateur."
+      },
+      "ending": {
+        "title": "11. Partir",
+        "body": "Tu peux supprimer ton compte en tout temps dans Paramètres → Compte. Nous pouvons suspendre ou fermer des comptes comme décrit ci-dessus."
+      },
+      "law": {
+        "title": "12. Loi applicable",
+        "body": "Ces conditions sont régies par les lois de l'Ontario et les lois fédérales du Canada qui s'y appliquent."
+      },
+      "changes": {
+        "title": "13. Modifications",
+        "body": "Nous pouvons mettre ces conditions à jour. Si les changements sont importants, nous te le dirons dans l'app avant qu'ils s'appliquent. Continuer à utiliser Lock In ensuite signifie que tu acceptes les nouvelles conditions."
+      }
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "intro": "Ce document explique ce que Lock In recueille, pourquoi, qui peut le voir et comment le supprimer. Nous l'avons volontairement écrit en langage simple.",
+      "collect": {
+        "title": "1. Ce que nous recueillons",
+        "body": "• Compte : ton courriel universitaire et, si tu en crées un, ton mot de passe (conservé seulement sous forme brouillée, « hachée »).\n• Vérification de l'âge : ta date de naissance, gardée privée et utilisée seulement pour confirmer que tu as 18 ans ou plus. Si tu as moins de 18 ans, nous ne gardons pas ta date de naissance; nous gardons une version brouillée de ton courriel pour que le compte ne puisse pas être recréé.\n• Profil : ton nom, ton programme, ton année d'études, tes cours, l'icône choisie et, si tu en ajoutes une, ta photo de profil.\n• Sessions d'étude : le pavillon et l'étage que tu choisis et, au besoin, le cours et l'ambiance, qui peut voir la session, et quand elle a commencé et s'est terminée.\n• Social : tes amis, tes demandes d'ami, tes invitations et demandes pour rejoindre, et les personnes que tu bloques.\n• Sécurité : les signalements que tu envoies et ceux qui te concernent.\n• Paramètres : tes choix de confidentialité (comme le mode fantôme et qui peut te trouver).\n• Technique : les jetons de connexion enregistrés sur ton téléphone et des journaux de serveur de base (comme l'adresse IP et l'heure), conservés pour la sécurité."
+      },
+      "notCollect": {
+        "title": "2. Ce que nous ne recueillons pas",
+        "body": "• Aucun GPS ni suivi de position, jamais. Tu choisis toi-même un pavillon et un étage.\n• Aucun accès à tes contacts, à ton appareil photo ou à ton micro. Les photos viennent seulement de celle que tu choisis.\n• Aucun traqueur publicitaire. Nous ne vendons ni ne louons tes renseignements."
+      },
+      "use": {
+        "title": "3. Comment nous les utilisons",
+        "body": "Seulement pour faire fonctionner Lock In : te connecter, vérifier que tu es un·e étudiant·e de 18 ans ou plus, te montrer aux personnes permises par tes paramètres, te mettre en contact avec tes amis et camarades, afficher tes statistiques d'étude, garder la communauté sécuritaire (gestion des signalements et des blocages) et corriger les bogues."
+      },
+      "visibility": {
+        "title": "4. Qui peut voir quoi",
+        "body": "• Ton icône, ton nom, ton programme et ton année : les autres étudiants de ton université (sauf si tu es en mode fantôme, si tu les as bloqués ou s'ils t'ont bloqué·e).\n• Ta photo : seulement toi et tes amis.\n• Tes sessions d'étude : seulement les personnes que tu choisis chaque fois (Moi seulement, Amis, ou Amis + camarades de ce cours). Les sessions se terminent automatiquement.\n• Tes cours : tout le monde à ton université ou tes amis seulement (à toi de choisir).\n• Tes statistiques : tes amis seulement, ou toi seulement (à toi de choisir).\n• Ton courriel, ta date de naissance, ton mot de passe, tes blocages et tes signalements : jamais montrés aux autres utilisateurs.\n• Les personnes que tu bloques (et celles qui te bloquent) ne peuvent te voir nulle part."
+      },
+      "providers": {
+        "title": "5. Services que nous utilisons",
+        "body": "Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app, et ils traitent les données seulement pour nous :\n• Supabase : conserve les données et les photos de l'app et gère la connexion.\n• Resend : envoie les courriels contenant tes codes de connexion.\n• Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta position.\nTes données peuvent être conservées ou traitées à l'extérieur du Canada (par exemple aux États-Unis) par ces fournisseurs."
+      },
+      "retention": {
+        "title": "6. Combien de temps nous les gardons",
+        "body": "Nous gardons tes renseignements tant que ton compte existe. Quand tu supprimes ton compte, nous supprimons ton profil, ta photo, tes cours, tes sessions, tes amis, tes invitations et tes paramètres. Les signalements que tu as envoyés restent pour la modération, sans ton nom. Les données supprimées peuvent rester peu de temps dans des copies de sauvegarde avant d'être écrasées."
+      },
+      "rights": {
+        "title": "7. Tes choix et tes droits",
+        "body": "Tu peux modifier ton profil, changer tes paramètres de confidentialité, activer le mode fantôme et supprimer ton compte en tout temps dans les Paramètres. Tu peux aussi nous demander une copie de tes renseignements, ou de les corriger, en nous écrivant."
+      },
+      "security": {
+        "title": "8. Sécurité",
+        "body": "Des règles d'accès sur nos serveurs décident qui peut voir chaque donnée, les photos sont conservées de façon privée et partagées par des liens de courte durée, et les mots de passe sont hachés. Aucun système n'est parfait, alors utilise un mot de passe que tu n'utilises nulle part ailleurs."
+      },
+      "age": {
+        "title": "9. 18 ans et plus seulement",
+        "body": "Lock In est réservé aux personnes de 18 ans et plus. Si nous apprenons qu'un compte appartient à une personne de moins de 18 ans, nous le bloquons."
+      },
+      "changes": {
+        "title": "10. Modifications",
+        "body": "Si nous modifions cette politique de façon importante, nous te le dirons dans l'app avant que les changements s'appliquent."
+      }
+    }
   }
 }

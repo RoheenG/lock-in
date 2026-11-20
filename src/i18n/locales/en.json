@@ -62,6 +62,7 @@
     "invalidDate": "Enter a real date.",
     "acceptTerms": "I'm 18 or older and agree to the Terms",
     "viewTerms": "Read the Terms",
+    "viewPrivacy": "Read the Privacy Policy",
     "mustAcceptTerms": "Please accept the Terms to continue.",
     "confirmTitle": "Is this right?",
     "confirmBody": "You can't change your birthday later.",
@@ -299,8 +300,7 @@
     "retry": "Try again"
   },
   "terms": {
-    "title": "Terms (draft)",
-    "body": "DRAFT — replace with real terms before launch.\n\n1. You must be 18 or older to use Lock In.\n2. You must sign up with your own university email.\n3. Lock In only shows the building and floor you choose. It never uses your GPS location.\n4. Be kind. Harassment, spam and fake accounts are removed. You can block or report anyone.\n5. You can delete your account at any time from Settings."
+    "title": "Terms of Use"
   },
   "tabs": {
     "map": "Map",
@@ -474,14 +474,6 @@
     "licenses": "Licenses & credits",
     "version": "Version",
     "versionValue": "{{version}} ({{commit}})",
-    "privacyDraftNote": "Our full privacy policy is coming before launch. In short:",
-    "privacySummary": {
-      "collect": "• We store your university email, name, program, year, classes, icon, optional photo and your lock-in sessions.",
-      "location": "• We never use GPS. You pick a building and floor yourself.",
-      "photo": "• Your photo is only shown to you and your friends.",
-      "who": "• You control who sees you (Lock In visibility, Ghost mode, Privacy & safety settings).",
-      "delete": "• Delete your account any time in Settings → Account; your data and photos are removed."
-    },
     "creditsMaps": "Maps: Apple Maps (iOS) and Google Maps (Android), under their providers' terms.",
     "creditsOpenSource": "Built with open-source software (Expo, React Native, Supabase and more) under their own licenses (mostly MIT)."
   },
@@ -533,5 +525,109 @@
     "system": "System",
     "appearanceHint": "Lock In restarts to apply a new look.",
     "restartToApply": "Close and reopen Lock In to see the new look."
+  },
+  "legalDocs": {
+    "updated": "Last updated: November 20, 2026",
+    "contactLine": "Questions? Email us at {{email}}.",
+    "terms": {
+      "title": "Terms of Use",
+      "intro": "These terms are the rules for using Lock In. By creating an account, you agree to them. Please read them, they're short.",
+      "about": {
+        "title": "1. What Lock In is",
+        "body": "Lock In lets university students show which campus building and floor they're studying in, so friends and classmates can join them. It's run by two student founders. Lock In is not affiliated with or endorsed by the University of Ottawa or any other school."
+      },
+      "eligibility": {
+        "title": "2. Who can use it",
+        "body": "You must be 18 or older and sign up with your own university email address from a school we support. One account per person. You can't use someone else's email, share your account, or make an account for someone else. If you're under 18, you may not use Lock In and your account will be locked."
+      },
+      "account": {
+        "title": "3. Your account",
+        "body": "Keep your profile honest (your real name or the name friends know you by, your program and year). If you set a password, keep it private. You're responsible for what happens on your account. Tell us right away if you think someone else is using it."
+      },
+      "rules": {
+        "title": "4. Community rules",
+        "body": "Be kind. You may NOT:\n• harass, bully, threaten, stalk or intimidate anyone;\n• use Lock In to follow, track or show up on someone who doesn't want you there;\n• share another person's location, photo or details without their permission;\n• post hateful, sexual, violent or illegal content (including in your photo or name);\n• pretend to be someone else, or make fake or duplicate accounts;\n• spam, advertise, scam, or collect other users' information;\n• break, overload or try to get around the app's security or privacy settings.\nIf someone makes you uncomfortable, block them and report them. They're never told who reported them."
+      },
+      "meeting": {
+        "title": "5. Meeting people safely",
+        "body": "Lock In helps you find people to study with, but you decide who to meet. We only check that people have a university email; we don't run background checks. Meet in public campus spaces, trust your instincts, and leave if you feel unsafe. If you're in danger, call 911 or campus security. You're responsible for your own interactions with other users."
+      },
+      "content": {
+        "title": "6. Your content",
+        "body": "You own what you add (your profile, photo and classes). You give us permission to store it and show it to the people your settings allow, only to run Lock In. We don't sell it. When you delete something or your account, we stop showing it."
+      },
+      "moderation": {
+        "title": "7. Reports and enforcement",
+        "body": "We review reports and may remove content, limit features, or suspend or delete accounts that break these rules or put others at risk, with or without warning. Serious threats may be passed to campus security or the police. If you think we made a mistake, email us."
+      },
+      "privacy": {
+        "title": "8. Privacy",
+        "body": "Our Privacy Policy explains what we collect and who can see it. In short: we never use your GPS location, your photo is for friends only, and you can delete your account at any time."
+      },
+      "service": {
+        "title": "9. The service",
+        "body": "Lock In is a new student project and is provided \"as is\". Features may change, have bugs, or stop working, and we may end the service. Lock-in sessions end automatically and the map may not always be up to date, so don't rely on it for anything important."
+      },
+      "liability": {
+        "title": "10. Limits on our responsibility",
+        "body": "As far as the law allows, we're not responsible for what other users do, for meetings between users, or for indirect losses from using Lock In. Nothing in these terms takes away rights you have under consumer protection law."
+      },
+      "ending": {
+        "title": "11. Leaving",
+        "body": "You can delete your account any time in Settings → Account. We may suspend or close accounts as described above."
+      },
+      "law": {
+        "title": "12. Law",
+        "body": "These terms are governed by the laws of Ontario and the federal laws of Canada that apply there."
+      },
+      "changes": {
+        "title": "13. Changes",
+        "body": "We may update these terms. If the changes are important, we'll tell you in the app before they apply. Using Lock In after that means you accept the new terms."
+      }
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This explains what Lock In collects, why, who can see it, and how to delete it. We wrote it in plain language on purpose.",
+      "collect": {
+        "title": "1. What we collect",
+        "body": "• Account: your university email, and your password if you choose to set one (stored only in scrambled, \"hashed\" form).\n• Age check: your date of birth, kept private and used only to confirm you're 18+. If you're under 18 we don't keep your date of birth; we keep a scrambled version of your email so the account can't be recreated.\n• Profile: your name, program, year of study, classes, chosen icon and, if you add one, a profile photo.\n• Lock-ins: the building and floor you pick, and optionally the course and study vibe, who can see it, and when it started and ended.\n• Social: your friends, friend requests, invites and join requests, and the people you block.\n• Safety: reports you send, and reports made about you.\n• Settings: your privacy choices (like Ghost mode and who can find you).\n• Technical: sign-in tokens saved on your phone, and basic server logs (like IP address and time) kept for security."
+      },
+      "notCollect": {
+        "title": "2. What we don't collect",
+        "body": "• No GPS or location tracking, ever. You pick a building and floor yourself.\n• No access to your contacts, camera or microphone. Photos come only from the photo you choose.\n• No advertising trackers. We don't sell or rent your information."
+      },
+      "use": {
+        "title": "3. How we use it",
+        "body": "Only to run Lock In: to sign you in, check you're an 18+ student, show you to the people your settings allow, connect you with friends and classmates, show your study stats, keep the community safe (handling reports and blocks), and fix bugs."
+      },
+      "visibility": {
+        "title": "4. Who can see what",
+        "body": "• Your icon, name, program and year: other students at your school (unless you're in Ghost mode, have blocked them, or they've blocked you).\n• Your photo: only you and your friends.\n• Your lock-ins: only who you choose each time (Just me, Friends, or Friends + classmates in that course). Lock-ins end automatically.\n• Your classes: everyone at your school or friends only (your choice).\n• Your stats: friends only, or only you (your choice).\n• Your email, date of birth, password, blocks and reports: never shown to other users.\n• People you block (and people who block you) can't see you anywhere."
+      },
+      "providers": {
+        "title": "5. Services we use",
+        "body": "We use a few trusted providers to run the app, and they only process data for us:\n• Supabase: stores the app's data and photos and handles sign-in.\n• Resend: sends your sign-in code emails.\n• Apple Maps (iPhone) and Google Maps (Android): draw the campus map. We don't send them your location.\nYour data may be stored or processed outside Canada (for example in the United States) by these providers."
+      },
+      "retention": {
+        "title": "6. How long we keep it",
+        "body": "We keep your information while your account exists. When you delete your account, we delete your profile, photo, classes, lock-ins, friends, invites and settings. Reports you sent stay for moderation, without your name attached. Deleted data may remain in backups for a short time before it's overwritten."
+      },
+      "rights": {
+        "title": "7. Your choices and rights",
+        "body": "You can edit your profile, change your privacy settings, turn on Ghost mode, and delete your account at any time in Settings. You can also ask us for a copy of your information, or to correct it, by emailing us."
+      },
+      "security": {
+        "title": "8. Security",
+        "body": "Access rules on our servers decide who can see each piece of data, photos are stored privately and shared through short-lived links, and passwords are hashed. No system is perfect, so please use a password you don't use anywhere else."
+      },
+      "age": {
+        "title": "9. 18+ only",
+        "body": "Lock In is only for people 18 and older. If we learn that an account belongs to someone under 18, we lock it."
+      },
+      "changes": {
+        "title": "10. Changes",
+        "body": "If we change this policy in an important way, we'll tell you in the app before it applies."
+      }
+    }
   }
 }

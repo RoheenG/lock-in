@@ -87,6 +87,9 @@ export default function DateOfBirthScreen() {
       <Link href="/terms" style={styles.link}>
         {t('age.viewTerms')}
       </Link>
+      <Link href="/privacy" style={styles.link}>
+        {t('age.viewPrivacy')}
+      </Link>
       {error ? (
         <AppText variant="caption" tone="danger">
           {error}
