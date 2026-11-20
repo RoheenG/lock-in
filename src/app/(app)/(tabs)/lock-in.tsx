@@ -29,6 +29,7 @@ function LockInScreen({ userId }: { userId: string }) {
   return (
     <Screen centered={false} scrollRef={scrollRef}>
       <AppText variant="title">{session ? t('lockIn.activeTitle') : t('lockIn.title')}</AppText>
+      {lockIn.ghost && !session ? <AppText tone="muted">{t('privacy.ghostOnLockIn')}</AppText> : null}
       {lockIn.autoEnded ? <AppText tone="success">{t('lockIn.autoEnded')}</AppText> : null}
       {lockIn.error === 'not_allowed' ? (
         <FinishProfileButton />
@@ -49,13 +50,13 @@ function LockInScreen({ userId }: { userId: string }) {
       ) : (
         <View onLayout={(e) => (formY.current = e.nativeEvent.layout.y)}>
           <LockInForm
-            key={`${buildingId ?? ''}:${floor ?? ''}:${lockIn.lastChoice?.visibility ?? ''}:${lockIn.lastChoice?.courseId ?? ''}`}
+            key={`${buildingId ?? ''}:${floor ?? ''}:${lockIn.lastChoice?.visibility ?? ''}:${lockIn.ghost}:${lockIn.lastChoice?.courseId ?? ''}`}
             initialBuildingId={buildingId ?? null}
             initialFloor={floor ?? null}
             buildings={lockIn.buildings}
             courses={lockIn.courses}
             busy={lockIn.busy}
-            initialVisibility={lockIn.lastChoice?.visibility ?? 'friends'}
+            initialVisibility={lockIn.ghost ? 'private' : (lockIn.lastChoice?.visibility ?? 'friends')}
             initialCourseId={lockIn.lastChoice?.courseId ?? null}
             onRevealCourse={(y) =>
               scrollRef.current?.scrollTo({ y: Math.max(0, formY.current + y - spacing.xl), animated: true })

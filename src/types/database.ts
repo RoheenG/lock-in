@@ -255,6 +255,45 @@ export type Database = {
           },
         ];
       };
+      privacy_settings: {
+        Row: {
+          classes_visible_to: Database['public']['Enums']['classes_visibility'];
+          friend_requests_from: Database['public']['Enums']['friend_request_policy'];
+          ghost_mode: boolean;
+          show_in_search: boolean;
+          stats_visible_to_friends: boolean;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          classes_visible_to?: Database['public']['Enums']['classes_visibility'];
+          friend_requests_from?: Database['public']['Enums']['friend_request_policy'];
+          ghost_mode?: boolean;
+          show_in_search?: boolean;
+          stats_visible_to_friends?: boolean;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          classes_visible_to?: Database['public']['Enums']['classes_visibility'];
+          friend_requests_from?: Database['public']['Enums']['friend_request_policy'];
+          ghost_mode?: boolean;
+          show_in_search?: boolean;
+          stats_visible_to_friends?: boolean;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'privacy_settings_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       profile_icons: {
         Row: {
           created_at: string;
@@ -668,6 +707,7 @@ export type Database = {
       };
     };
     Functions: {
+      accepts_friend_requests: { Args: { p_uid: string }; Returns: boolean };
       add_my_course: {
         Args: { p_code: string };
         Returns: {
@@ -685,8 +725,10 @@ export type Database = {
         };
       };
       are_friends: { Args: { a: string; b: string }; Returns: boolean };
+      can_see_classes: { Args: { owner: string; viewer: string }; Returns: boolean };
       can_see_photo: { Args: { owner: string; viewer: string }; Returns: boolean };
       can_see_session: { Args: { p_session_id: string; p_viewer: string }; Returns: boolean };
+      can_see_stats: { Args: { owner: string; viewer: string }; Returns: boolean };
       can_see_user: { Args: { target: string; viewer: string }; Returns: boolean };
       cancel_invite: { Args: { p_invite_id: string }; Returns: undefined };
       close_expired_lock_ins: { Args: Record<PropertyKey, never>; Returns: undefined };
@@ -828,6 +870,7 @@ export type Database = {
       is_active_user: { Args: { uid: string }; Returns: boolean };
       is_blocked_either_way: { Args: { a: string; b: string }; Returns: boolean };
       is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };
+      is_ghost: { Args: { p_uid: string }; Returns: boolean };
       photo_owner: { Args: { p_name: string }; Returns: string };
       remove_friend: { Args: { p_user_id: string }; Returns: undefined };
       request_to_join: {
@@ -937,6 +980,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      shows_in_search: { Args: { p_uid: string }; Returns: boolean };
       start_lock_in: {
         Args: {
           p_building_id: string;
@@ -979,6 +1023,8 @@ export type Database = {
       visible_photo_path: { Args: { p_owner: string }; Returns: string };
     };
     Enums: {
+      classes_visibility: 'everyone' | 'friends';
+      friend_request_policy: 'everyone' | 'nobody';
       friendship_status: 'pending' | 'accepted' | 'declined';
       invite_kind: 'invite' | 'join_request';
       invite_status: 'pending' | 'accepted' | 'declined' | 'cancelled' | 'expired';
@@ -1100,6 +1146,8 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      classes_visibility: ['everyone', 'friends'],
+      friend_request_policy: ['everyone', 'nobody'],
       friendship_status: ['pending', 'accepted', 'declined'],
       invite_kind: ['invite', 'join_request'],
       invite_status: ['pending', 'accepted', 'declined', 'cancelled', 'expired'],

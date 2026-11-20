@@ -55,6 +55,8 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
    (URL + anon/publishable key) go in the app. The service role key is never in the app or repo.
 8. **Row Level Security on every table.** New table → enable RLS + policies in the same migration.
 9. **Suspended users** (`profiles.is_suspended`, service role only) are hidden everywhere.
+   So are users in **ghost mode** (`privacy_settings.ghost_mode`, via `can_see_user()`). Every
+   privacy setting (`privacy_settings`) is enforced in SQL, never only in the app.
 10. **Account deletion** must keep working (store requirement): `delete-account` Edge Function
     removes Storage photos then the auth user; every table cascades from `profiles`.
 

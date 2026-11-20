@@ -77,7 +77,14 @@ select tests.as_user('ana');
 select results_eq($$ select current_streak_days, last_7_days_minutes[7] from public.get_my_stats() $$,
   $$ values (4, 10) $$, 'a running 10-min session counts today and extends the streak');
 select tests.as_user('fri');
-select lives_ok($$ select * from public.get_user_stats(tests.uid('ana')) $$, 'a schoolmate can read someone''s stats');
+-- S2: stats are friends-only (see 11_privacy_settings for the toggle)
+select throws_ok($$ select * from public.get_user_stats(tests.uid('ana')) $$, 'not_allowed',
+  'a schoolmate who is not a friend cannot read stats');
+select tests.as_service();
+insert into public.friendships (requester_id, addressee_id, status)
+  values (tests.uid('ana'), tests.uid('fri'), 'accepted') on conflict do nothing;
+select tests.as_user('fri');
+select lives_ok($$ select * from public.get_user_stats(tests.uid('ana')) $$, 'a friend can read someone''s stats');
 select tests.as_service();
 insert into public.blocks values (tests.uid('ana'), tests.uid('fri'));
 select tests.as_user('fri');

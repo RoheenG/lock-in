@@ -1,6 +1,7 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 
+import { fetchPrivacySettings } from '@/features/settings/privacyApi';
 import { useNow } from '@/lib/hooks/useNow';
 
 import {
@@ -26,6 +27,7 @@ export function useLockIn(userId: string) {
   const [courses, setCourses] = useState<MyCourse[]>([]);
   const [session, setSession] = useState<LockInSession | null>(null);
   const [lastChoice, setLastChoice] = useState<LastChoice | null>(null);
+  const [ghost, setGhost] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<LockInErrorCode | null>(null);
@@ -34,16 +36,18 @@ export function useLockIn(userId: string) {
 
   const load = useCallback(async () => {
     try {
-      const [b, c, s, last] = await Promise.all([
+      const [b, c, s, last, privacy] = await Promise.all([
         fetchBuildings(),
         fetchMyCourses(userId),
         fetchMyActiveSession(userId),
         fetchLastChoice(userId).catch(() => null),
+        fetchPrivacySettings(userId).catch(() => null),
       ]);
       setBuildings(b);
       setCourses(c);
       setSession(s);
       setLastChoice(last);
+      setGhost(privacy?.ghost_mode ?? false);
     } catch {
       setError('unknown');
     } finally {
@@ -91,6 +95,7 @@ export function useLockIn(userId: string) {
     courses,
     session,
     lastChoice,
+    ghost,
     loading,
     busy,
     error,
