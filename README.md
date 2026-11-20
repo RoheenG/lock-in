@@ -139,7 +139,8 @@ length 6 and no hook (restart with `npm run db:stop && npm run db:start` after e
 cp .env.example .env
 ```
 
-Fill in `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`. `.env` is gitignored —
+Fill in `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` (and optionally
+`EXPO_PUBLIC_SUPPORT_EMAIL`, where Settings → Report a bug sends email; it's public, not a secret). `.env` is gitignored —
 never commit it, and never put the service role key in it.
 
 ### 5. Run on your phone
