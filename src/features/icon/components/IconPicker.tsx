@@ -7,7 +7,7 @@ import { ICON_IDS, type IconId } from '../catalog';
 
 import { IconView } from './IconView';
 
-/** Grid of the preset public icons. Single choice. */
+/** Grid of the preset public icons (4 even columns). Single choice. */
 export function IconPicker({ value, onChange }: { value: IconId | null; onChange: (icon: IconId) => void }) {
   const { t } = useTranslation();
   return (
@@ -21,9 +21,11 @@ export function IconPicker({ value, onChange }: { value: IconId | null; onChange
             accessibilityLabel={t(`icon.names.${id}`)}
             accessibilityState={{ selected }}
             onPress={() => onChange(id)}
-            style={[styles.tile, selected && styles.selected]}
+            style={styles.cell}
           >
-            <IconView icon={id} size={iconSizes.tile} />
+            <View style={[styles.ring, selected && styles.selected]}>
+              <IconView icon={id} size={iconSizes.tile} />
+            </View>
           </Pressable>
         );
       })}
@@ -32,7 +34,9 @@ export function IconPicker({ value, onChange }: { value: IconId | null; onChange
 }
 
 const styles = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
-  tile: { padding: spacing.xs, borderRadius: radii.pill, borderWidth: 3, borderColor: colors.transparent },
+  // 4 equal columns across the full width, each icon centred in its column.
+  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.sm },
+  cell: { width: '25%', alignItems: 'center' },
+  ring: { padding: spacing.xs, borderRadius: radii.pill, borderWidth: 3, borderColor: colors.transparent },
   selected: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
 });

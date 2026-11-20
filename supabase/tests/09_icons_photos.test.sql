@@ -54,7 +54,7 @@ end $$;
 
 -- schema ------------------------------------------------------------------------------
 select hasnt_column('public', 'profiles', 'photo_path', 'profiles no longer holds the photo path (anyone could read it)');
-select is((select count(*)::int from public.profile_icons), 16, '16 preset icons');
+select is((select count(*)::int from public.profile_icons), 24, '24 preset icons');
 select ok((select icon is not null from public.profiles where id = tests.uid('ana')), 'onboarded users have an icon');
 select is((select default_visibility::text from public.profiles where id = tests.uid('ana')), 'friends',
   'default lock-in visibility is Friends');
@@ -167,7 +167,7 @@ select lives_ok($$ select public.complete_onboarding() $$, 'with an icon, onboar
 -- the icon catalogue is public, read-only ------------------------------------------------
 select tests.as_service();
 set local role anon;
-select is((select count(*)::int from public.profile_icons), 16, 'icons are readable before sign-in');
+select is((select count(*)::int from public.profile_icons), 24, 'icons are readable before sign-in');
 select throws_ok($$ insert into public.profile_icons (id, sort_order) values ('hack', 99) $$, '42501', null,
   'clients cannot add icons');
 

@@ -27,6 +27,19 @@ export const iconArt = {
   seed: '#FFF0B3',
   cloud: '#FFFFFF',
   moon: '#FFE680',
+  owl: '#B9A3E3',
+  owlLight: '#E6DBF7',
+  grey: '#B9B9CB',
+  greyLight: '#E4E4EE',
+  pig: '#FFC2D1',
+  pigDark: '#F59BB3',
+  tan: '#EBC49B',
+  blue: '#8EC5FF',
+  blueLight: '#D6EBFF',
+  greenLight: '#C8EDC9',
+  frosting: '#FFB8D9',
+  wrapper: '#9ED8EE',
+  wrapperDark: '#6FBFDD',
 } as const;
 
 /** Sizes for icon tiles and pictures. */

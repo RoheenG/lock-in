@@ -209,4 +209,108 @@ export const ICON_ART: Record<IconId, () => ReactElement> = {
       <Face y={64} gap={8} eye={3} />
     </G>
   ),
+  owl: () => (
+    <G>
+      <Path d="M24 34 L30 16 L40 30 Z" fill={c.owl} />
+      <Path d="M76 34 L70 16 L60 30 Z" fill={c.owl} />
+      <Ellipse cx={50} cy={56} rx={30} ry={30} fill={c.owl} />
+      <Ellipse cx={50} cy={66} rx={18} ry={16} fill={c.owlLight} />
+      <Circle cx={38} cy={46} r={11} fill={c.white} />
+      <Circle cx={62} cy={46} r={11} fill={c.white} />
+      <Circle cx={38} cy={47} r={5} fill={c.ink} />
+      <Circle cx={62} cy={47} r={5} fill={c.ink} />
+      <Path d="M45 56 L55 56 L50 64 Z" fill={c.beak} />
+      <Ellipse cx={26} cy={60} rx={5} ry={3} fill={c.blush} opacity={0.8} />
+      <Ellipse cx={74} cy={60} rx={5} ry={3} fill={c.blush} opacity={0.8} />
+    </G>
+  ),
+  koala: () => (
+    <G>
+      <Circle cx={24} cy={40} r={15} fill={c.grey} />
+      <Circle cx={76} cy={40} r={15} fill={c.grey} />
+      <Circle cx={24} cy={40} r={8} fill={c.greyLight} />
+      <Circle cx={76} cy={40} r={8} fill={c.greyLight} />
+      <Circle cx={50} cy={58} r={27} fill={c.grey} />
+      <Ellipse cx={50} cy={63} rx={7} ry={9} fill={c.ink} />
+      <Circle cx={38} cy={52} r={3.4} fill={c.ink} />
+      <Circle cx={62} cy={52} r={3.4} fill={c.ink} />
+      <Ellipse cx={32} cy={66} rx={5} ry={3} fill={c.blush} opacity={0.8} />
+      <Ellipse cx={68} cy={66} rx={5} ry={3} fill={c.blush} opacity={0.8} />
+    </G>
+  ),
+  pig: () => (
+    <G>
+      <Path d="M26 40 L28 20 L44 32 Z" fill={c.pigDark} />
+      <Path d="M74 40 L72 20 L56 32 Z" fill={c.pigDark} />
+      <Circle cx={50} cy={56} r={29} fill={c.pig} />
+      <Ellipse cx={50} cy={64} rx={12} ry={8} fill={c.pigDark} />
+      <Ellipse cx={46} cy={64} rx={2.2} ry={3} fill={c.ink} />
+      <Ellipse cx={54} cy={64} rx={2.2} ry={3} fill={c.ink} />
+      <Circle cx={38} cy={50} r={3.6} fill={c.ink} />
+      <Circle cx={62} cy={50} r={3.6} fill={c.ink} />
+      <Ellipse cx={28} cy={62} rx={5} ry={3} fill={c.blush} opacity={0.8} />
+      <Ellipse cx={72} cy={62} rx={5} ry={3} fill={c.blush} opacity={0.8} />
+    </G>
+  ),
+  hamster: () => (
+    <G>
+      <Circle cx={30} cy={32} r={8} fill={c.tan} />
+      <Circle cx={70} cy={32} r={8} fill={c.tan} />
+      <Circle cx={30} cy={32} r={4} fill={c.pinkInner} />
+      <Circle cx={70} cy={32} r={4} fill={c.pinkInner} />
+      <Ellipse cx={50} cy={58} rx={31} ry={27} fill={c.tan} />
+      <Ellipse cx={50} cy={68} rx={22} ry={15} fill={c.white} />
+      <Ellipse cx={50} cy={60} rx={3} ry={2.2} fill={c.blush} />
+      <Face y={54} gap={12} />
+    </G>
+  ),
+  whale: () => (
+    <G>
+      <Path
+        d="M50 30 Q46 22 40 22 M50 30 Q54 22 60 22"
+        stroke={c.blue}
+        strokeWidth={3}
+        strokeLinecap="round"
+        fill="none"
+      />
+      <Path d="M18 58 Q18 34 50 34 Q80 34 80 58 Q80 78 50 78 Q18 78 18 58 Z" fill={c.blue} />
+      <Path d="M78 60 Q88 50 92 56 Q88 62 92 68 Q86 70 78 64 Z" fill={c.blue} />
+      <Path d="M22 64 Q36 76 50 76 Q66 76 76 64 Q70 78 50 78 Q28 78 22 64 Z" fill={c.blueLight} />
+      <Face x={44} y={54} gap={9} eye={3.2} />
+    </G>
+  ),
+  dino: () => (
+    <G>
+      <Path d="M30 34 L36 20 L42 32 Z M44 28 L50 14 L56 28 Z M58 32 L64 20 L70 34 Z" fill={c.greenDark} />
+      <Ellipse cx={50} cy={58} rx={30} ry={28} fill={c.green} />
+      <Ellipse cx={50} cy={70} rx={16} ry={10} fill={c.greenLight} />
+      <Circle cx={45} cy={70} r={1.6} fill={c.greenDark} />
+      <Circle cx={55} cy={70} r={1.6} fill={c.greenDark} />
+      <Face y={52} gap={12} />
+    </G>
+  ),
+  cactus: () => (
+    <G>
+      <Rect x={38} y={18} width={24} height={52} rx={12} fill={c.green} />
+      <Path d="M38 50 L28 50 Q22 50 22 44 L22 34" stroke={c.green} strokeWidth={9} strokeLinecap="round" fill="none" />
+      <Path d="M62 44 L72 44 Q78 44 78 38 L78 30" stroke={c.green} strokeWidth={9} strokeLinecap="round" fill="none" />
+      <Circle cx={50} cy={17} r={4} fill={c.blush} />
+      <Path d="M32 66 L68 66 L64 86 L36 86 Z" fill={c.terracotta} />
+      <Face y={40} gap={6} eye={2.8} />
+    </G>
+  ),
+  cupcake: () => (
+    <G>
+      <Circle cx={50} cy={20} r={5} fill={c.red} />
+      <Path d="M20 54 Q18 38 34 36 Q40 24 54 28 Q70 26 74 40 Q84 44 80 54 Z" fill={c.frosting} />
+      <Path d="M24 54 L76 54 L68 84 L32 84 Z" fill={c.wrapper} />
+      <Path
+        d="M36 56 L39 82 M50 56 L50 82 M64 56 L61 82"
+        stroke={c.wrapperDark}
+        strokeWidth={2.4}
+        strokeLinecap="round"
+      />
+      <Face y={42} gap={9} eye={3} />
+    </G>
+  ),
 };

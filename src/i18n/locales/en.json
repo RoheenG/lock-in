@@ -182,7 +182,15 @@
       "moon": "Moon",
       "cloud": "Cloud",
       "strawberry": "Strawberry",
-      "mushroom": "Mushroom"
+      "mushroom": "Mushroom",
+      "owl": "Owl",
+      "koala": "Koala",
+      "pig": "Pig",
+      "hamster": "Hamster",
+      "whale": "Whale",
+      "dino": "Dino",
+      "cactus": "Cactus",
+      "cupcake": "Cupcake"
     }
   },
   "photo": {

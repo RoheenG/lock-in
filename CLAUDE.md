@@ -66,7 +66,7 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
   Apple's `mutedStandard` on iOS. Building pins only; never `showsUserLocation`. Web previews
   use `CampusMap.web.tsx` (a list) because the map has no web support. Android builds need
   `GOOGLE_MAPS_ANDROID_API_KEY` (read by `app.config.ts`, never committed).
-- **Icons:** 16 preset pastel icons — our own artwork drawn with `react-native-svg`
+- **Icons:** 24 preset pastel icons — our own artwork drawn with `react-native-svg`
   (`src/features/icon/art.tsx`, colours in `src/theme/iconArt.ts`). Stored as `profiles.icon`
   (FK to `profile_icons`). New icon = migration row + art. The old avatar builder (DiceBear) is
   gone; `profiles.avatar` is unused and gets dropped in a later migration.

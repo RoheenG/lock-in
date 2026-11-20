@@ -37,8 +37,9 @@ How to use this file (humans and Claude):
 | H2  | FE   | Resume onboarding for incomplete profiles     | F1         | RoheenG    | `fix/resume-onboarding`   | Done      |
 | H3  | FE   | Clear login: password / code, reset, tests    | #32        | RoheenG    | `feat/clear-login`        | Done      |
 | H4  | FE   | Welcome (Log in / Sign up) + build stamp      | H3         | RoheenG    | `feat/welcome-login`      | Done      |
-| H5  | Both | Public icon + friends-only photo, default vis | H4         | RoheenG    | `feat/H5-icons-photos`    | In review |
+| H5  | Both | Public icon + friends-only photo, default vis | H4         | RoheenG    | `feat/H5-icons-photos`    | Done      |
 | H6  | BE   | Drop the unused `profiles.avatar` column      | H5         | RoheenG    | —                         | Todo      |
+| H7  | Both | 8 more icons (24) + evenly spaced picker      | H5         | RoheenG    | `feat/H7-more-icons`      | In review |
 
 **Split (vertical slices = fewer conflicts):**
 
