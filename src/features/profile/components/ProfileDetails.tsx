@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   },
   sharedChip: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
   chipText: { color: colors.text },
-  sharedText: { color: colors.primary },
+  sharedText: { color: colors.primaryText },
   mutualRow: { flexDirection: 'row', alignItems: 'center' },
   overlap: { marginLeft: -spacing.sm },
   mutualNames: { flex: 1, marginLeft: spacing.sm },

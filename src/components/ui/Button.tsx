@@ -64,7 +64,7 @@ const containers = StyleSheet.create({
 
 const labels = StyleSheet.create({
   primary: { color: colors.textOnPrimary },
-  secondary: { color: colors.primary },
+  secondary: { color: colors.primaryText },
   danger: { color: colors.danger },
-  ghost: { color: colors.primary },
+  ghost: { color: colors.primaryText },
 });

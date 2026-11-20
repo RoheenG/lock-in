@@ -521,5 +521,17 @@
         "a": "Settings → Account → Delete my account. It permanently removes your profile, photo, friends and history."
       }
     }
+  },
+  "app": {
+    "title": "App",
+    "language": "Language",
+    "english": "English",
+    "french": "Français",
+    "appearance": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "appearanceHint": "Lock In restarts to apply a new look.",
+    "restartToApply": "Close and reopen Lock In to see the new look."
   }
 }

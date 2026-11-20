@@ -102,5 +102,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.md },
   small: { flex: 1 },
   large: { flex: 1.6 },
-  link: { color: colors.primary, textDecorationLine: 'underline' },
+  link: { color: colors.primaryText, textDecorationLine: 'underline' },
 });

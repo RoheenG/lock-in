@@ -33,7 +33,7 @@ export function VisibilityPicker({
       <ChipGroup label={t('lockIn.whoCanSee')} options={options} value={value} onChange={onChange} />
       {needsCourse ? (
         <View style={styles.nudge} accessibilityLiveRegion="polite">
-          <Ionicons name="arrow-up-circle" size={fontSizes.lg} color={colors.primary} />
+          <Ionicons name="arrow-up-circle" size={fontSizes.lg} color={colors.primaryText} />
           <AppText variant="label" style={styles.nudgeText}>
             {t('lockIn.pickCourseForClassmates')}
           </AppText>
@@ -57,5 +57,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
   },
-  nudgeText: { flex: 1, color: colors.primary },
+  nudgeText: { flex: 1, color: colors.primaryText },
 });

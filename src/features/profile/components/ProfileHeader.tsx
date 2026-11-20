@@ -39,7 +39,7 @@ export function ProfileHeader({ profile, photo }: { profile: UserProfile; photo:
           <Ionicons
             name="checkmark-circle"
             size={fontSizes.lg}
-            color={colors.primary}
+            color={colors.primaryText}
             accessibilityLabel={t('profile.verified')}
           />
         ) : null}

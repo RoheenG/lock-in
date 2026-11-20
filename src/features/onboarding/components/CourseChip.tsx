@@ -40,6 +40,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.primary,
   },
-  text: { color: colors.primary },
+  text: { color: colors.primaryText },
   remove: { paddingHorizontal: spacing.xs },
 });

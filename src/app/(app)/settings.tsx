@@ -1,6 +1,7 @@
 import { Screen } from '@/components/ui';
 import {
   AccountSection,
+  AppSection,
   LegalSection,
   NotificationsSection,
   PrivacySection,
@@ -14,6 +15,7 @@ export default function SettingsScreen() {
       <AccountSection />
       <PrivacySection />
       <NotificationsSection />
+      <AppSection />
       <SupportSection />
       <LegalSection />
     </Screen>
