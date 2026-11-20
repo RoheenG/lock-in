@@ -235,7 +235,8 @@
       "invalid_user": "We couldn't find this person.",
       "request_declined": "You can't send another request to this person right now.",
       "request_not_found": "That request is no longer there.",
-      "too_many_pending_requests": "You have a lot of requests waiting. Cancel some before sending more."
+      "too_many_pending_requests": "You have a lot of requests waiting. Cancel some before sending more.",
+      "not_accepting_requests": "This person isn't accepting friend requests."
     }
   },
   "invites": {
@@ -367,7 +368,8 @@
       "not_enrolled_in_course": "You're not in that course anymore. Pick another one.",
       "invalid_floor": "That floor doesn't exist in this building.",
       "building_not_in_school": "That building isn't on your campus.",
-      "unknown": "Something went wrong. Please try again."
+      "unknown": "Something went wrong. Please try again.",
+      "ghost_mode": "Ghost mode is on. Lock in as \"Just me\", or turn ghost mode off in Settings."
     },
     "finishProfile": "Finish setting up your profile →",
     "thisCourse": "this course",
@@ -435,5 +437,20 @@
     "newHere": "New here? Sign up",
     "haveAccount": "Already have an account? Log in",
     "build": "Build {{commit}} · {{date}}"
+  },
+  "privacy": {
+    "ghostMode": "Ghost mode",
+    "ghostModeHint": "Hides you everywhere (map, search, profiles, friends lists) and ends your current lock-in. While it's on, only a private \"Just me\" timer works.",
+    "friendRequestsFrom": "Who can send me friend requests",
+    "everyoneAtSchool": "Everyone at my school",
+    "nobody": "Nobody",
+    "showInSearch": "Show me in search",
+    "showInSearchHint": "When off, nobody can find you by name. People who already know you can still open your profile.",
+    "showClasses": "Show my classes",
+    "everyone": "Everyone",
+    "friendsOnly": "Friends only",
+    "showStats": "Show my stats to friends",
+    "showStatsHint": "Hours, streaks and charts on your profile. Only friends can ever see them.",
+    "ghostOnLockIn": "Ghost mode is on: only \"Just me\" works. Turn it off in Settings to share where you are."
   }
 }

@@ -20,6 +20,7 @@ export type LockInErrorCode =
   | 'not_enrolled_in_course'
   | 'invalid_floor'
   | 'building_not_in_school'
+  | 'ghost_mode'
   | 'unknown';
 
 const KNOWN_CODES: readonly LockInErrorCode[] = [
@@ -30,6 +31,7 @@ const KNOWN_CODES: readonly LockInErrorCode[] = [
   'not_enrolled_in_course',
   'invalid_floor',
   'building_not_in_school',
+  'ghost_mode',
 ];
 
 export class LockInError extends Error {

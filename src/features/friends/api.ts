@@ -28,7 +28,13 @@ export type MutualFriend = { userId: string; displayName: string; icon: string |
 export type MutualCourse = { courseId: string; displayCode: string };
 
 export type FriendsErrorCode =
-  'not_allowed' | 'invalid_user' | 'request_declined' | 'request_not_found' | 'too_many_pending_requests' | 'unknown';
+  | 'not_allowed'
+  | 'invalid_user'
+  | 'request_declined'
+  | 'request_not_found'
+  | 'too_many_pending_requests'
+  | 'not_accepting_requests'
+  | 'unknown';
 
 const KNOWN: readonly FriendsErrorCode[] = [
   'not_allowed',
@@ -36,6 +42,7 @@ const KNOWN: readonly FriendsErrorCode[] = [
   'request_declined',
   'request_not_found',
   'too_many_pending_requests',
+  'not_accepting_requests',
 ];
 
 export class FriendsError extends Error {

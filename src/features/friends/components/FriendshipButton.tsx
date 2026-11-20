@@ -20,6 +20,7 @@ const ERROR_KEY = {
   request_declined: 'friends.errors.request_declined',
   request_not_found: 'friends.errors.request_not_found',
   too_many_pending_requests: 'friends.errors.too_many_pending_requests',
+  not_accepting_requests: 'friends.errors.not_accepting_requests',
   unknown: 'common.tryAgain',
 } as const satisfies Record<FriendsErrorCode, string>;
 

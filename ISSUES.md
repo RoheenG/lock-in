@@ -301,6 +301,18 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 
 ## Notes between devs
 
+- **S2 Privacy & safety (RoheenG):** `privacy_settings` (one row per user, owner-only RLS; no
+  row = defaults). All enforced in SQL, tested in `11_privacy_settings`:
+  - **Ghost mode** → `can_see_user()` is false for everyone else (so map, search, profiles,
+    friends lists, requests, invites all hide me); turning it on ends my visible lock-in
+    (UPDATE); new non-private lock-ins raise `ghost_mode`. Private timers still work.
+  - **Friend requests from** everyone/nobody → new requests to me raise `not_accepting_requests`
+    (trigger on `friendships`); accepting a request I sent still works.
+  - **Show me in search** → `search_people` skips me. **Show my classes** everyone/friends →
+    `user_courses` RLS + `get_mutual_courses`. **Stats are now friends-only** (`can_see_stats`),
+    and the toggle turns them off for friends too.
+  - Younes-SEG: `friends` gained the `not_accepting_requests` error code (FriendshipButton).
+
 - **H8 (RoheenG phone test):** Lock In visibility options are now "Just me" / "Friends only" /
   "Friends + classmates" (enum values unchanged: private / friends / classmates). "Friends +
   classmates" is always tappable: without a course it shows "Pick a course above…" and scrolls
