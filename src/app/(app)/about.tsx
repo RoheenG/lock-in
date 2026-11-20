@@ -8,7 +8,7 @@ export default function AboutScreen() {
   return (
     <Screen centered={false}>
       <AppText variant="title">{t('common.appName')}</AppText>
-      <AppText>{t('settings.creditsAvatars')}</AppText>
+      <AppText>{t('settings.creditsIcons')}</AppText>
       <AppText>{t('settings.creditsFont')}</AppText>
       <BuildStamp />
     </Screen>

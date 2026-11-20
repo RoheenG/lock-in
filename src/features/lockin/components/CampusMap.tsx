@@ -39,7 +39,7 @@ export function CampusMap({
   const [size, setSize] = useState({ width: 0, height: 0 });
   const fitted = useRef(false);
   // Android snapshots custom markers; let them redraw briefly after their content changes so
-  // the avatar SVGs are captured, then stop tracking to keep panning smooth.
+  // the icon SVGs are captured, then stop tracking to keep panning smooth.
   const [tracking, setTracking] = useState(true);
 
   const fit = (items: BuildingActivity[], animated: boolean) => {

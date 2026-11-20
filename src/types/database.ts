@@ -255,6 +255,55 @@ export type Database = {
           },
         ];
       };
+      profile_icons: {
+        Row: {
+          created_at: string;
+          id: string;
+          pack: string;
+          sort_order: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id: string;
+          pack?: string;
+          sort_order: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          pack?: string;
+          sort_order?: number;
+        };
+        Relationships: [];
+      };
+      profile_photos: {
+        Row: {
+          path: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          path: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          path?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'profile_photos_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       profile_private: {
         Row: {
           accepted_terms_at: string;
@@ -290,11 +339,12 @@ export type Database = {
           age_blocked_at: string | null;
           avatar: NonNullable<Json>;
           created_at: string;
+          default_visibility: Database['public']['Enums']['session_visibility'];
           display_name: string | null;
+          icon: string | null;
           id: string;
           is_suspended: boolean;
           onboarded_at: string | null;
-          photo_path: string | null;
           program: string | null;
           school_id: string;
           updated_at: string;
@@ -306,11 +356,12 @@ export type Database = {
           age_blocked_at?: string | null;
           avatar?: NonNullable<Json>;
           created_at?: string;
+          default_visibility?: Database['public']['Enums']['session_visibility'];
           display_name?: string | null;
+          icon?: string | null;
           id: string;
           is_suspended?: boolean;
           onboarded_at?: string | null;
-          photo_path?: string | null;
           program?: string | null;
           school_id: string;
           updated_at?: string;
@@ -321,11 +372,12 @@ export type Database = {
           age_blocked_at?: string | null;
           avatar?: NonNullable<Json>;
           created_at?: string;
+          default_visibility?: Database['public']['Enums']['session_visibility'];
           display_name?: string | null;
+          icon?: string | null;
           id?: string;
           is_suspended?: boolean;
           onboarded_at?: string | null;
-          photo_path?: string | null;
           program?: string | null;
           school_id?: string;
           updated_at?: string;
@@ -333,6 +385,13 @@ export type Database = {
           year?: number | null;
         };
         Relationships: [
+          {
+            foreignKeyName: 'profiles_icon_fkey';
+            columns: ['icon'];
+            isOneToOne: false;
+            referencedRelation: 'profile_icons';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'profiles_school_id_fkey';
             columns: ['school_id'];
@@ -564,14 +623,15 @@ export type Database = {
     Views: {
       campus_activity: {
         Row: {
-          avatar: NonNullable<Json>;
           building_id: string;
           course_display_code: string | null;
           course_id: string | null;
           display_name: string | null;
           expires_at: string;
           floor: string;
+          icon: string | null;
           note_type: Database['public']['Enums']['session_note_type'] | null;
+          photo_path: string | null;
           session_id: string;
           started_at: string;
           user_id: string;
@@ -600,6 +660,13 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'profiles_icon_fkey';
+            columns: ['icon'];
+            isOneToOne: false;
+            referencedRelation: 'profile_icons';
+            referencedColumns: ['id'];
+          },
         ];
       };
     };
@@ -621,6 +688,7 @@ export type Database = {
         };
       };
       are_friends: { Args: { a: string; b: string }; Returns: boolean };
+      can_see_photo: { Args: { owner: string; viewer: string }; Returns: boolean };
       can_see_session: { Args: { p_session_id: string; p_viewer: string }; Returns: boolean };
       can_see_user: { Args: { target: string; viewer: string }; Returns: boolean };
       cancel_invite: { Args: { p_invite_id: string }; Returns: undefined };
@@ -654,18 +722,18 @@ export type Database = {
       get_blocked_users: {
         Args: Record<PropertyKey, never>;
         Returns: {
-          avatar: Json;
           blocked_at: string;
           display_name: string;
+          icon: string;
           user_id: string;
         }[];
       };
       get_friend_requests: {
         Args: Record<PropertyKey, never>;
         Returns: {
-          avatar: Json;
           direction: string;
           display_name: string;
+          icon: string;
           program: string;
           request_id: string;
           sent_at: string;
@@ -683,17 +751,19 @@ export type Database = {
       get_mutual_friends: {
         Args: { p_user_id: string };
         Returns: {
-          avatar: Json;
           display_name: string;
+          icon: string;
+          photo_path: string;
           user_id: string;
         }[];
       };
       get_my_friends: {
         Args: Record<PropertyKey, never>;
         Returns: {
-          avatar: Json;
           display_name: string;
           friends_since: string;
+          icon: string;
+          photo_path: string;
           program: string;
           user_id: string;
           year: number;
@@ -710,8 +780,9 @@ export type Database = {
           floor: string;
           invite_id: string;
           kind: Database['public']['Enums']['invite_kind'];
-          other_avatar: Json;
           other_display_name: string;
+          other_icon: string;
+          other_photo_path: string;
           other_user_id: string;
           session_id: string;
           status: Database['public']['Enums']['invite_status'];
@@ -733,9 +804,9 @@ export type Database = {
       get_user_profile: {
         Args: { p_user_id: string };
         Returns: {
-          avatar: Json;
           display_name: string;
           friendship: string;
+          icon: string;
           incoming_request_id: string;
           photo_path: string;
           program: string;
@@ -823,9 +894,10 @@ export type Database = {
       search_people: {
         Args: { p_query: string };
         Returns: {
-          avatar: Json;
           display_name: string;
           friendship: string;
+          icon: string;
+          photo_path: string;
           program: string;
           user_id: string;
           year: number;
@@ -907,6 +979,7 @@ export type Database = {
         };
         Returns: string;
       };
+      visible_photo_path: { Args: { p_owner: string }; Returns: string };
     };
     Enums: {
       friendship_status: 'pending' | 'accepted' | 'declined';

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AppText, Button } from '@/components/ui';
 import { useAuth } from '@/features/auth';
-import { AvatarView } from '@/features/avatar';
+import { IconView } from '@/features/icon';
 import { colors, mapSizes, radii, spacing } from '@/theme';
 
 import { fetchBlockedUsers, unblockUser, type BlockedUser } from '../api';
@@ -53,7 +53,7 @@ export function BlockedUsersList() {
     <View style={styles.list}>
       {users.map((u) => (
         <View key={u.userId} style={styles.row}>
-          <AvatarView avatar={u.avatar} size={mapSizes.sheetAvatar} />
+          <IconView icon={u.icon} size={mapSizes.sheetAvatar} />
           <View style={styles.text}>
             <AppText variant="subtitle">{u.displayName ?? t('safety.someone')}</AppText>
             <AppText variant="caption" tone="muted">

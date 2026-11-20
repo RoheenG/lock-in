@@ -7,7 +7,7 @@ import { colors, mapSizes, radii, shadows, spacing } from '@/theme';
 import type { BuildingActivity } from '../useCampusActivity';
 import { AvatarStack } from './AvatarStack';
 
-/** Pin bubble: avatar stack + "Morisset · 5 locked in", or a small dot when empty. */
+/** Pin bubble: icon stack + "Morisset · 5 locked in", or a small dot when empty. */
 export function BuildingPin({ activity }: { activity: BuildingActivity }) {
   const { t } = useTranslation();
   const count = activity.people.length;

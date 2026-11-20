@@ -16,7 +16,8 @@ export const REPORT_REASONS = [
 
 export const REPORT_DETAILS_MAX = 1000;
 
-export type BlockedUser = { userId: string; displayName: string | null; avatar: unknown; blockedAt: string };
+/** Blocked people show their public icon only, never a photo. */
+export type BlockedUser = { userId: string; displayName: string | null; icon: string | null; blockedAt: string };
 
 /** People I blocked (RLS hides their profiles otherwise). B5's get_blocked_users(). */
 export async function fetchBlockedUsers(): Promise<BlockedUser[]> {
@@ -25,7 +26,7 @@ export async function fetchBlockedUsers(): Promise<BlockedUser[]> {
   return data.map((r) => ({
     userId: r.user_id,
     displayName: r.display_name,
-    avatar: r.avatar,
+    icon: r.icon,
     blockedAt: r.blocked_at,
   }));
 }

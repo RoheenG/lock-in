@@ -21,8 +21,10 @@ export type Invite = {
   status: InviteStatus;
   otherUserId: string;
   otherDisplayName: string;
-  /** Avatar JSON (never a photo). */
-  otherAvatar: unknown;
+  /** Their public icon id. */
+  otherIcon: string | null;
+  /** Real photo path — set by the server only when we're friends. */
+  otherPhotoPath: string | null;
   sessionId: string | null;
   buildingId: string | null;
   buildingName: string | null;
@@ -88,7 +90,8 @@ export async function fetchMyInvites(): Promise<Invite[]> {
     status: r.status,
     otherUserId: r.other_user_id,
     otherDisplayName: r.other_display_name ?? '',
-    otherAvatar: r.other_avatar,
+    otherIcon: r.other_icon,
+    otherPhotoPath: r.other_photo_path,
     sessionId: r.session_id,
     buildingId: r.building_id,
     buildingName: r.building_name,

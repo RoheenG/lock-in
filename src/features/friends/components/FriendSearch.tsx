@@ -65,7 +65,8 @@ export function FriendSearch({ onChanged }: { onChanged: () => void }) {
           name={p.displayName}
           program={p.program}
           year={p.year}
-          avatar={p.avatar}
+          icon={p.icon}
+          photoPath={p.photoPath}
           right={<FriendshipButton userId={p.userId} name={p.displayName} state={p.friendship} onChanged={changed} />}
         />
       ))}

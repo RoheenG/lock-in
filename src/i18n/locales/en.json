@@ -106,7 +106,7 @@
         "hint": "Lock In is 18+ only."
       },
       "inappropriate_avatar_or_photo": {
-        "title": "Inappropriate photo or avatar",
+        "title": "Inappropriate photo",
         "hint": "Nudity, hate symbols or offensive content."
       },
       "fake_account": {
@@ -159,41 +159,45 @@
     "courseTooMany": "That's the max: 12 classes.",
     "finish": "Finish"
   },
-  "avatar": {
-    "stepTitle": "Make your avatar",
-    "stepSubtitle": "This is how you show up on the map. Your real photo never does.",
-    "editTitle": "Your avatar",
-    "save": "Save",
-    "previewLabel": "Your avatar",
-    "partsLabel": "Avatar parts",
-    "tabs": {
-      "look": "Colours",
-      "face": "Face",
-      "hair": "Hair",
-      "outfit": "Outfit",
-      "hat": "Hat",
-      "glasses": "Glasses"
-    },
-    "background": "Background",
-    "skin": "Skin tone",
-    "hairStyle": "Hairstyle",
-    "hairColor": "Hair colour",
-    "outfitStyle": "Style",
-    "outfitColor": "Colour",
-    "none": "None",
-    "optionLabel": "{{part}} {{n}} of {{total}}",
-    "hairUnderHat": "Your hat covers your hair. Pick \"None\" under Hat to show it."
+  "icon": {
+    "stepTitle": "Pick your icon",
+    "stepSubtitle": "This is how everyone sees you: on the map, in search and on your profile.",
+    "pickerLabel": "Icons",
+    "editTitle": "Your icon",
+    "editHint": "Everyone who can see you sees this icon.",
+    "saved": "Icon saved.",
+    "names": {
+      "cat": "Cat",
+      "bear": "Bear",
+      "bunny": "Bunny",
+      "frog": "Frog",
+      "panda": "Panda",
+      "chick": "Chick",
+      "penguin": "Penguin",
+      "fox": "Fox",
+      "book": "Book",
+      "coffee": "Coffee",
+      "plant": "Plant",
+      "star": "Star",
+      "moon": "Moon",
+      "cloud": "Cloud",
+      "strawberry": "Strawberry",
+      "mushroom": "Mushroom"
+    }
   },
   "photo": {
-    "title": "Add a profile photo?",
-    "subtitle": "Optional. It only shows on your profile, never on the map. Friends see your avatar there instead.",
+    "title": "Add a photo? (only friends see it)",
+    "subtitle": "Optional. Your friends see your photo; everyone else sees your icon.",
     "yourPhoto": "Your profile photo",
     "noPhoto": "No photo",
-    "choose": "Choose a photo",
-    "change": "Change photo",
     "remove": "Remove photo",
-    "skip": "Skip for now",
-    "failed": "Couldn't save your photo. Please try again."
+    "failed": "Couldn't save your photo. Please try again.",
+    "editTitle": "Profile photo",
+    "friendsOnly": "Only you and your friends can see your photo.",
+    "chooseFromLibrary": "Choose from library",
+    "changeFromLibrary": "Change from library",
+    "takePhoto": "Take a photo",
+    "cameraDenied": "Camera access is off. Allow it in your phone's Settings, or choose from your library."
   },
   "friends": {
     "searchLabel": "Find people",
@@ -304,7 +308,7 @@
     "account": "Account",
     "terms": "Terms",
     "about": "About & credits",
-    "creditsAvatars": "Avatars: Avataaars by Pablo Stanley (avataaars.com), via DiceBear.",
+    "creditsIcons": "Icons: original artwork made for Lock In.",
     "creditsFont": "Font: Nunito by The Nunito Project Authors, SIL Open Font License 1.1.",
     "deleteAccount": "Delete my account",
     "deleteConfirmTitle": "Delete your account?",
@@ -356,7 +360,9 @@
       "building_not_in_school": "That building isn't on your campus.",
       "unknown": "Something went wrong. Please try again."
     },
-    "finishProfile": "Finish setting up your profile →"
+    "finishProfile": "Finish setting up your profile →",
+    "defaultVisibility": "Default visibility when I lock in",
+    "defaultVisibilityHint": "The Lock In screen starts with this. Classmates needs a course, so it starts as Friends until you pick one."
   },
   "stats": {
     "title": "Stats",
@@ -403,10 +409,10 @@
     "editProfileTitle": "Edit profile",
     "editClassesTitle": "Your classes",
     "completeTitle": "Complete your profile",
-    "completeBody": "Add {{missing}} so classmates can find you.",
+    "completeBody": "Add {{missing}} to finish your profile.",
     "missingClasses": "your classes",
-    "missingAvatar": "an avatar",
-    "and": " and "
+    "and": " and ",
+    "missingPhoto": "a photo for your friends"
   },
   "welcome": {
     "logIn": "Log in",

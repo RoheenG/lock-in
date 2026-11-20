@@ -59,7 +59,7 @@ It prints an `API URL` and an anon/publishable key — use them in step 4.
 - To use the local backend from your phone, replace `127.0.0.1` in the URL with your computer's
   LAN IP (e.g. `http://192.168.1.20:54321`) and keep the phone on the same Wi-Fi.
 - Reset the DB to a clean state any time: `npm run db:reset`.
-- Fake classmates for testing (Ana, Bob, Cy, Dee, with classes, avatars and some friendships):
+- Fake classmates for testing (Ana, Bob, Cy, Dee, with classes, icons and some friendships):
   `npm run db:dev-accounts` (re-run after every reset). In a dev build pointed at the local DB,
   the sign-in screen shows a **Dev accounts** panel to sign in as them without a code. They
   have a dev password; real accounts never do, and the panel never appears in production.

@@ -17,7 +17,7 @@ const ADD_ERROR_KEY = {
   unknown: 'common.tryAgain',
 } as const satisfies Record<Exclude<AddCourseResult, 'ok'>, string>;
 
-/** Add course codes as chips (optional), then continue to the avatar step. */
+/** Add course codes as chips (optional), then continue to the icon step. */
 export function ClassesStep({ onBack, onContinue }: { onBack: () => void; onContinue: () => void }) {
   const { t } = useTranslation();
   const { courses, add, remove } = useMyCourses();

@@ -28,18 +28,18 @@ v1 has no admin app. Two developers review reports by hand in the Supabase dashb
 2. **Priority:** `underage` and `safety_concern` first, same day.
 3. Mark what you're looking at so you don't both review it:
    `update public.reports set status = 'reviewing' where id = '…';`
-4. Look at the reported profile (name, program, avatar, photo in Storage `profile-photos/{id}/`).
+4. Look at the reported profile (name, program, icon, photo in Storage `profile-photos/{id}/`).
    Don't open more personal data than needed. Never look at `profile_private` unless the report
    is `underage`.
 5. Decide and record:
 
-   | Situation                                | Action                                                          |
-   | ---------------------------------------- | --------------------------------------------------------------- |
-   | Not a violation                          | `status = 'dismissed'`                                          |
-   | Inappropriate photo                      | Delete the Storage file + set `photo_path = null`; `actioned`   |
-   | Spam / harassment / fake account (clear) | `is_suspended = true` on the profile; `actioned`                |
-   | Credible underage report                 | Suspend; ask for proof of age by email; delete if not confirmed |
-   | Immediate danger                         | Tell the reporter to contact campus security / 911; suspend     |
+   | Situation                                | Action                                                                       |
+   | ---------------------------------------- | ---------------------------------------------------------------------------- |
+   | Not a violation                          | `status = 'dismissed'`                                                       |
+   | Inappropriate photo                      | Delete the Storage file + delete the user's `profile_photos` row; `actioned` |
+   | Spam / harassment / fake account (clear) | `is_suspended = true` on the profile; `actioned`                             |
+   | Credible underage report                 | Suspend; ask for proof of age by email; delete if not confirmed              |
+   | Immediate danger                         | Tell the reporter to contact campus security / 911; suspend                  |
 
    ```sql
    update public.profiles set is_suspended = true where id = '…';

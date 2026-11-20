@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Button } from '@/components/ui';
-import { AvatarView } from '@/features/avatar';
+import { PersonPicture } from '@/features/photo';
 import { colors, mapSizes, radii, spacing } from '@/theme';
 
 import type { Invite } from '../api';
@@ -35,7 +35,7 @@ export function InviteRow({
 
   return (
     <View style={[styles.row, !pending && styles.done]}>
-      <AvatarView avatar={invite.otherAvatar} size={mapSizes.sheetAvatar} />
+      <PersonPicture icon={invite.otherIcon} photoPath={invite.otherPhotoPath} size={mapSizes.sheetAvatar} />
       <View style={styles.body}>
         <AppText variant="subtitle">{title}</AppText>
         {place ? (

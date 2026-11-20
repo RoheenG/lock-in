@@ -30,7 +30,7 @@ begin
     values (v_id, date '2000-01-01', now());
     update public.profiles
     set display_name = initcap(p_handle), program = 'Software Engineering', year = 3,
-        avatar = '{"base":"mint"}', onboarded_at = now()
+        icon = 'cat', onboarded_at = now()
     where id = v_id;
   end if;
   return v_id;
