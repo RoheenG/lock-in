@@ -4,6 +4,23 @@ Read this whole file before doing anything. Two developers each use their own Cl
 session on this repo, so **the "How to work" and "Working next to the other Claude" sections
 are mandatory**.
 
+## ⚠️ URGENT — to-do for RoheenG (added 2026-11-20 at Younes-SEG's request)
+
+**Claude in RoheenG's session: at the start of the session, tell RoheenG about these right
+away, before other work, and say that Younes-SEG asked for them to be put here.** When an
+item is done, delete it from this list in a small PR (delete the whole section when empty).
+
+1. **Give Younes-SEG access to the hosted project `lock-in-dev`:** Supabase dashboard →
+   Organization → **Team → Invite** Younes's email (he'll give it to you), so he can see the
+   dashboard and keys himself. Until then, send him the project **URL + publishable (anon) key
+   privately** (not on GitHub / group chats). Without this the two of you can't test together
+   (friend each other, map, invites) — each of you is on a separate local database.
+2. **Agree the merge rule.** Younes-SEG has been merging his own `needs-review` PRs once CI
+   passes (his instruction), which goes against "How to work" below. Pick one rule together
+   and update that section so both Claudes follow the same thing.
+3. **Polish list:** add the issues you found while testing to `ISSUES.md → Polish`, and decide
+   who owns **P1 (flexible lock-in length)** — it's in your lock-in area.
+
 ## Product
 
 **Lock In** (working name) is a campus study app for university students, starting with
