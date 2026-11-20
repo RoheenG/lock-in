@@ -6,10 +6,20 @@ import { Button, TextField } from '@/components/ui';
 import { emailDomain, signInWithPassword } from './api';
 
 /**
- * Password half of the sign-in screen (for accounts that set a password in Settings).
+ * Password field + Log in + "Forgot password?" for accounts that set a password.
  * On success the auth listener updates the stage and the gate navigates.
  */
-export function PasswordSignIn({ email, onError }: { email: string; onError: (message: string | null) => void }) {
+export function PasswordSignIn({
+  email,
+  onError,
+  onForgot,
+  forgotLoading,
+}: {
+  email: string;
+  onError: (message: string | null) => void;
+  onForgot: () => void;
+  forgotLoading: boolean;
+}) {
   const { t } = useTranslation();
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -22,6 +32,7 @@ export function PasswordSignIn({ email, onError }: { email: string; onError: (me
     const result = await signInWithPassword(email, password);
     setLoading(false);
     if (result === 'wrong_credentials') onError(t('auth.wrongPassword'));
+    else if (result === 'not_confirmed') onError(t('auth.emailNotConfirmed'));
     else if (result === 'rate_limited') onError(t('auth.tooManyRequests'));
     else if (result !== null) onError(t('common.tryAgain'));
   }
@@ -39,7 +50,8 @@ export function PasswordSignIn({ email, onError }: { email: string; onError: (me
         returnKeyType="go"
         onSubmitEditing={() => void onSignIn()}
       />
-      <Button label={t('auth.signIn')} onPress={() => void onSignIn()} loading={loading} />
+      <Button label={t('auth.logIn')} onPress={() => void onSignIn()} loading={loading} />
+      <Button label={t('auth.forgotPassword')} variant="ghost" onPress={onForgot} loading={forgotLoading} />
     </>
   );
 }

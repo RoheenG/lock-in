@@ -33,7 +33,7 @@ export default function RootLayout() {
  * The server enforces the same rules — this is only navigation.
  */
 function RootNavigator() {
-  const { stage, status } = useAuth();
+  const { stage, status, flow } = useAuth();
   const { t } = useTranslation();
   const [fontsLoaded] = useFonts({ Nunito_400Regular, Nunito_600SemiBold, Nunito_700Bold, Nunito_800ExtraBold });
   const ready = fontsLoaded && stage !== 'loading';
@@ -43,7 +43,7 @@ function RootNavigator() {
   }, [ready]);
 
   if (!ready) return null; // splash stays up (ready implies stage !== 'loading')
-  const home = homeFor(stage, status);
+  const home = homeFor(stage, status, flow);
 
   return (
     <Stack
@@ -59,6 +59,7 @@ function RootNavigator() {
       <Stack.Protected guard={stage === 'signedOut'} redirectTo={home}>
         <Stack.Screen name="sign-in" />
         <Stack.Screen name="verify-code" />
+        <Stack.Screen name="password-sign-in" />
       </Stack.Protected>
       <Stack.Protected guard={stage === 'ageBlocked'} redirectTo={home}>
         <Stack.Screen name="age-blocked" />
@@ -67,6 +68,7 @@ function RootNavigator() {
         <Stack.Screen name="date-of-birth" />
       </Stack.Protected>
       <Stack.Protected guard={stage === 'needsProfile'} redirectTo={home}>
+        <Stack.Screen name="create-password" />
         <Stack.Screen name="about-you" />
         <Stack.Screen name="your-classes" />
         <Stack.Screen name="your-photo" />

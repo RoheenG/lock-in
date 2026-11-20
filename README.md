@@ -124,6 +124,14 @@ transaction blocks` and broke sign-in.
 Locally none of this is needed: `supabase/config.toml` already uses the templates, OTP
 length 6 and no hook (restart with `npm run db:stop && npm run db:start` after editing them).
 
+> **⚠️ Required on EVERY hosted Supabase project (lock-in-dev, production, any new one):**
+> **Authentication → Sign In / Providers → Email → Confirm email = ON**, and **Authentication →
+> Passwords: minimum length 8, letters + digits**. Users can set a password after signing up,
+> so without "Confirm email" anyone could sign up with _another student's_ @uottawa.ca address
+> plus a password and be signed in without ever receiving the code. The auth test suite
+> (`npm run test:auth`) checks this locally; it can't see the hosted dashboard, so set it by hand.
+> (Set on lock-in-dev by RoheenG, 2026-11-20.)
+
 ### 4. Environment variables
 
 ```bash

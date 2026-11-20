@@ -15,7 +15,7 @@ import { colors, spacing } from '@/theme';
  */
 export default function DateOfBirthScreen() {
   const { t } = useTranslation();
-  const { refresh } = useAuth();
+  const { refresh, setFlow } = useAuth();
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
@@ -39,8 +39,10 @@ export default function DateOfBirthScreen() {
   async function send(iso: string) {
     setLoading(true);
     try {
-      await submitDateOfBirth(iso, accepted);
-      await refresh(); // gate moves to age-blocked or the app
+      const result = await submitDateOfBirth(iso, accepted);
+      // 18+ passed: offer "Create a password (optional)" before the rest of onboarding.
+      if (result === 'ok') setFlow({ offerPassword: true });
+      await refresh(); // gate moves to age-blocked or onboarding
     } catch {
       setError(t('common.tryAgain'));
     } finally {
