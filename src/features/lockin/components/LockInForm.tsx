@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { AppText, ChipGroup, type ChipOption } from '@/components/ui';
+import { AppText, ChipGroup } from '@/components/ui';
 import { config } from '@/lib/config';
 import { spacing } from '@/theme';
 
@@ -14,7 +14,10 @@ import type {
   SessionVisibility,
   StartLockInInput,
 } from '../api';
+import { useVisibilityChoice } from '../useVisibilityChoice';
+import { Highlightable } from './Highlightable';
 import { LockInButton } from './LockInButton';
+import { VisibilityPicker } from './VisibilityPicker';
 
 const NONE = 'none';
 
@@ -26,7 +29,9 @@ export function LockInForm({
   onStart,
   initialBuildingId,
   initialFloor,
-  defaultVisibility,
+  initialCourseId,
+  initialVisibility,
+  onRevealCourse,
 }: {
   buildings: Building[];
   courses: MyCourse[];
@@ -35,28 +40,40 @@ export function LockInForm({
   /** Pre-fill (e.g. from an accepted invite: "come lock in with me at Morisset, floor 2"). */
   initialBuildingId?: string | null;
   initialFloor?: string | null;
-  /** From Settings. "Classmates" needs a course, so until one is picked it starts as Friends. */
-  defaultVisibility: SessionVisibility;
+  /** My last lock-in's course (pre-selected), if it's still one of my courses. */
+  initialCourseId?: string | null;
+  /** My last lock-in's visibility (Friends only if I never locked in). */
+  initialVisibility: SessionVisibility;
+  /** Scroll so the Course row (at `y` inside this form) is visible. */
+  onRevealCourse?: (y: number) => void;
 }) {
   const { t } = useTranslation();
   const [buildingId, setBuildingId] = useState<string | null>(initialBuildingId ?? null);
   const [floor, setFloor] = useState<string | null>(initialFloor ?? null);
-  const [courseId, setCourseId] = useState<string>(NONE);
-  const [note, setNote] = useState<SessionNoteType | typeof NONE>(NONE);
-  const [visibility, setVisibility] = useState<SessionVisibility>(
-    defaultVisibility === 'classmates' ? 'friends' : defaultVisibility,
+  const [courseId, setCourseId] = useState<string>(
+    initialCourseId && courses.some((c) => c.id === initialCourseId) ? initialCourseId : NONE,
   );
-  const [visibilityTouched, setVisibilityTouched] = useState(false);
+  const [note, setNote] = useState<SessionNoteType | typeof NONE>(NONE);
+  const vis = useVisibilityChoice(initialVisibility, courseId !== NONE);
+  const [courseY, setCourseY] = useState(0);
+  const [coursePulse, setCoursePulse] = useState(0);
   const [minutes, setMinutes] = useState<SessionLengthMinutes>(120);
   const [hint, setHint] = useState<string | null>(null);
 
   const building = buildings.find((b) => b.id === buildingId);
   const hasCourse = courseId !== NONE;
 
+  const course = courses.find((c) => c.id === courseId);
+
+  const revealCourse = () => {
+    onRevealCourse?.(courseY);
+    setCoursePulse((n) => n + 1);
+  };
+
   const chooseCourse = (id: string) => {
     setCourseId(id);
-    if (id === NONE && visibility === 'classmates') setVisibility('friends');
-    else if (id !== NONE && defaultVisibility === 'classmates' && !visibilityTouched) setVisibility('classmates');
+    vis.courseChanged(id !== NONE);
+    if (id === NONE && vis.visibility === 'classmates') revealCourse();
   };
 
   const submit = () => {
@@ -66,22 +83,11 @@ export function LockInForm({
       buildingId,
       floor,
       minutes,
-      visibility,
+      visibility: vis.visibility,
       courseId: hasCourse ? courseId : null,
       noteType: note === NONE ? null : note,
     });
   };
-
-  const visibilityOptions: ChipOption<SessionVisibility>[] = [
-    { value: 'private', label: t('lockIn.visibility.private') },
-    { value: 'friends', label: t('lockIn.visibility.friends') },
-    { value: 'classmates', label: t('lockIn.visibility.classmates'), disabled: !hasCourse },
-  ];
-  const visibilityHint = {
-    private: t('lockIn.visibilityHint.private'),
-    friends: t('lockIn.visibilityHint.friends'),
-    classmates: t('lockIn.visibilityHint.classmates'),
-  }[visibility];
 
   return (
     <View style={styles.form}>
@@ -102,15 +108,17 @@ export function LockInForm({
           onChange={setFloor}
         />
       ) : null}
-      <ChipGroup
-        label={t('lockIn.course')}
-        options={[
-          { value: NONE, label: t('lockIn.noCourse') },
-          ...courses.map((c) => ({ value: c.id, label: c.displayCode })),
-        ]}
-        value={courseId}
-        onChange={chooseCourse}
-      />
+      <Highlightable pulse={coursePulse} onLayout={(e) => setCourseY(e.nativeEvent.layout.y)}>
+        <ChipGroup
+          label={t('lockIn.course')}
+          options={[
+            { value: NONE, label: t('lockIn.noCourse') },
+            ...courses.map((c) => ({ value: c.id, label: c.displayCode })),
+          ]}
+          value={courseId}
+          onChange={chooseCourse}
+        />
+      </Highlightable>
       <ChipGroup
         label={t('lockIn.note')}
         options={[
@@ -121,18 +129,14 @@ export function LockInForm({
         value={note}
         onChange={setNote}
       />
-      <ChipGroup
-        label={t('lockIn.whoCanSee')}
-        options={visibilityOptions}
-        value={visibility}
+      <VisibilityPicker
+        value={vis.visibility}
+        courseCode={course?.displayCode ?? null}
+        needsCourse={vis.needsCourse}
         onChange={(v) => {
-          setVisibilityTouched(true);
-          setVisibility(v);
+          if (!vis.choose(v, hasCourse)) revealCourse();
         }}
       />
-      <AppText variant="caption" tone="muted">
-        {visibilityHint}
-      </AppText>
       <ChipGroup
         label={t('lockIn.length')}
         options={config.sessionLengthOptionsMinutes.map((m) => ({

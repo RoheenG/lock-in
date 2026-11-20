@@ -94,16 +94,20 @@ export async function fetchMyActiveSession(userId: string): Promise<LockInSessio
   return data;
 }
 
-/** "Default visibility when I lock in" (Settings). The Lock In screen pre-selects it. */
-export async function fetchDefaultVisibility(userId: string): Promise<SessionVisibility> {
-  const { data, error } = await supabase.from('profiles').select('default_visibility').eq('id', userId).single();
-  if (error) throw error;
-  return data.default_visibility;
-}
+/** What I chose last time (from my most recent lock-in), or null if I never locked in. */
+export type LastChoice = { visibility: SessionVisibility; courseId: string | null };
 
-export async function saveDefaultVisibility(userId: string, visibility: SessionVisibility): Promise<void> {
-  const { error } = await supabase.from('profiles').update({ default_visibility: visibility }).eq('id', userId);
+/** My most recent lock-in's visibility + course. The Lock In screen pre-selects them. */
+export async function fetchLastChoice(userId: string): Promise<LastChoice | null> {
+  const { data, error } = await supabase
+    .from('lock_in_sessions')
+    .select('visibility, course_id')
+    .eq('user_id', userId)
+    .order('started_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
   if (error) throw error;
+  return data ? { visibility: data.visibility, courseId: data.course_id } : null;
 }
 
 export type MyCourse = { id: string; displayCode: string };

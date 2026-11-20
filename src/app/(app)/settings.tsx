@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { AppText, ListGroup, ListRow, Screen } from '@/components/ui';
 import { signOut } from '@/features/auth';
 import { DeleteAccountButton } from '@/features/auth/DeleteAccountButton';
-import { DefaultVisibilitySetting } from '@/features/lockin/components/DefaultVisibilitySetting';
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
@@ -13,7 +12,6 @@ export default function SettingsScreen() {
       <AppText variant="label" tone="muted">
         {t('safety.privacy')}
       </AppText>
-      <DefaultVisibilitySetting />
       <ListGroup>
         <ListRow
           icon="hand-left-outline"

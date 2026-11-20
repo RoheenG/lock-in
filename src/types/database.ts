@@ -339,7 +339,6 @@ export type Database = {
           age_blocked_at: string | null;
           avatar: NonNullable<Json>;
           created_at: string;
-          default_visibility: Database['public']['Enums']['session_visibility'];
           display_name: string | null;
           icon: string | null;
           id: string;
@@ -356,7 +355,6 @@ export type Database = {
           age_blocked_at?: string | null;
           avatar?: NonNullable<Json>;
           created_at?: string;
-          default_visibility?: Database['public']['Enums']['session_visibility'];
           display_name?: string | null;
           icon?: string | null;
           id: string;
@@ -372,7 +370,6 @@ export type Database = {
           age_blocked_at?: string | null;
           avatar?: NonNullable<Json>;
           created_at?: string;
-          default_visibility?: Database['public']['Enums']['session_visibility'];
           display_name?: string | null;
           icon?: string | null;
           id?: string;

@@ -1,5 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
-import { ActivityIndicator } from 'react-native';
+import { useRef } from 'react';
+import { ActivityIndicator, View, type ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Screen } from '@/components/ui';
@@ -8,7 +9,7 @@ import { ActiveSession } from '@/features/lockin/components/ActiveSession';
 import { FinishProfileButton } from '@/features/lockin/components/FinishProfileButton';
 import { LockInForm } from '@/features/lockin/components/LockInForm';
 import { useLockIn } from '@/features/lockin/useLockIn';
-import { colors } from '@/theme';
+import { colors, spacing } from '@/theme';
 
 export default function LockInTab() {
   const { session: auth } = useAuth();
@@ -22,9 +23,11 @@ function LockInScreen({ userId }: { userId: string }) {
   // F9: accepting an invite opens this tab with the inviter's building/floor.
   const { buildingId, floor } = useLocalSearchParams<{ buildingId?: string; floor?: string }>();
   const { session } = lockIn;
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const formY = useRef(0);
 
   return (
-    <Screen centered={false}>
+    <Screen centered={false} scrollRef={scrollRef}>
       <AppText variant="title">{session ? t('lockIn.activeTitle') : t('lockIn.title')}</AppText>
       {lockIn.autoEnded ? <AppText tone="success">{t('lockIn.autoEnded')}</AppText> : null}
       {lockIn.error === 'not_allowed' ? (
@@ -44,16 +47,22 @@ function LockInScreen({ userId }: { userId: string }) {
           onEnd={() => void lockIn.end()}
         />
       ) : (
-        <LockInForm
-          key={`${buildingId ?? ''}:${floor ?? ''}:${lockIn.defaultVisibility}`}
-          initialBuildingId={buildingId ?? null}
-          initialFloor={floor ?? null}
-          buildings={lockIn.buildings}
-          courses={lockIn.courses}
-          busy={lockIn.busy}
-          defaultVisibility={lockIn.defaultVisibility}
-          onStart={(input) => void lockIn.start(input)}
-        />
+        <View onLayout={(e) => (formY.current = e.nativeEvent.layout.y)}>
+          <LockInForm
+            key={`${buildingId ?? ''}:${floor ?? ''}:${lockIn.lastChoice?.visibility ?? ''}:${lockIn.lastChoice?.courseId ?? ''}`}
+            initialBuildingId={buildingId ?? null}
+            initialFloor={floor ?? null}
+            buildings={lockIn.buildings}
+            courses={lockIn.courses}
+            busy={lockIn.busy}
+            initialVisibility={lockIn.lastChoice?.visibility ?? 'friends'}
+            initialCourseId={lockIn.lastChoice?.courseId ?? null}
+            onRevealCourse={(y) =>
+              scrollRef.current?.scrollTo({ y: Math.max(0, formY.current + y - spacing.xl), animated: true })
+            }
+            onStart={(input) => void lockIn.start(input)}
+          />
+        </View>
       )}
     </Screen>
   );

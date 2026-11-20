@@ -89,6 +89,8 @@ export const shadows = {
 export const motion = {
   pressScale: 0.94,
   bounce: { friction: 4, tension: 160 },
+  /** Fade-in time of a row highlight (e.g. "pick a course" on Lock In); fades out over 2×. */
+  highlightMs: 350,
 } as const;
 
 /** Fixed component sizes. */
