@@ -42,7 +42,7 @@ export function ActiveSession({
         {t('lockIn.endsAt', { time: formatClockTime(session.expires_at), left: formatDuration(remaining) })}
       </AppText>
       <AppText variant="caption" tone="muted">
-        {t(`lockIn.visibilityHint.${session.visibility}`)}
+        {t(`lockIn.visibilityHint.${session.visibility}`, { course: course?.displayCode ?? t('lockIn.thisCourse') })}
       </AppText>
       <Button label={t('lockIn.end')} variant="secondary" loading={busy} onPress={onEnd} />
     </View>

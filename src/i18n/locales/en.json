@@ -341,13 +341,13 @@
     "whoCanSee": "Who can see me",
     "visibility": {
       "private": "Just me",
-      "friends": "Friends",
-      "classmates": "Classmates"
+      "friends": "Friends only",
+      "classmates": "Friends + classmates"
     },
     "visibilityHint": {
-      "private": "Private: just a timer for you. Nobody else sees this session.",
-      "friends": "Your friends can see your building and floor.",
-      "classmates": "Your friends, plus people enrolled in this course, can see your building and floor."
+      "private": "Only you see this session. It's just a timer.",
+      "friends": "Only your friends can see your building and floor.",
+      "classmates": "Your friends, plus people in {{course}}, can see your building and floor."
     },
     "length": "How long",
     "hours_one": "{{count}} h",
@@ -369,8 +369,8 @@
       "unknown": "Something went wrong. Please try again."
     },
     "finishProfile": "Finish setting up your profile →",
-    "defaultVisibility": "Default visibility when I lock in",
-    "defaultVisibilityHint": "The Lock In screen starts with this. Classmates needs a course, so it starts as Friends until you pick one."
+    "thisCourse": "this course",
+    "pickCourseForClassmates": "Pick a course above to share with classmates"
   },
   "stats": {
     "title": "Stats",

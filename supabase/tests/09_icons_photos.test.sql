@@ -56,8 +56,6 @@ end $$;
 select hasnt_column('public', 'profiles', 'photo_path', 'profiles no longer holds the photo path (anyone could read it)');
 select is((select count(*)::int from public.profile_icons), 24, '24 preset icons');
 select ok((select icon is not null from public.profiles where id = tests.uid('ana')), 'onboarded users have an icon');
-select is((select default_visibility::text from public.profiles where id = tests.uid('ana')), 'friends',
-  'default lock-in visibility is Friends');
 
 -- who CAN see the photo: owner + accepted friends --------------------------------------
 select is(pg_temp.photo_rows('ana'), 1, 'owner reads own photo row');
@@ -142,10 +140,9 @@ select throws_ok($$ update public.profile_photos set path = tests.uid('cy') || '
 delete from public.profile_photos where user_id = auth.uid();
 select is((select count(*)::int from public.profile_photos where user_id = auth.uid()), 0, 'owner can remove the photo');
 
--- icon + default visibility: own row only, valid values only -----------------------------
-update public.profiles set icon = 'frog', default_visibility = 'classmates' where id = auth.uid();
-select is((select icon || '/' || default_visibility from public.profiles where id = auth.uid()), 'frog/classmates',
-  'owner can change icon and default visibility');
+-- icon: own row only, valid values only ---------------------------------------------------
+update public.profiles set icon = 'frog' where id = auth.uid();
+select is((select icon from public.profiles where id = auth.uid()), 'frog', 'owner can change their icon');
 select throws_ok($$ update public.profiles set icon = 'not_an_icon' where id = auth.uid() $$, '23503', null,
   'only preset icons are allowed');
 select throws_ok($$ update public.profiles set avatar = '{}' where id = auth.uid() $$, '42501', null,

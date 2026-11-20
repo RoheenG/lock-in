@@ -12,34 +12,35 @@ How to use this file (humans and Claude):
 
 ## Board
 
-| ID  | Type | Task                                          | Needs      | Owner      | Branch                    | Status    |
-| --- | ---- | --------------------------------------------- | ---------- | ---------- | ------------------------- | --------- |
-| S0  | Both | Scaffold, docs, schema, sign-in + 18+         | —          | Claude     | `main` (initial push)     | Done      |
-| B1  | BE   | Lock-in RPCs + expiry job                     | —          | RoheenG    | `feat/B1-lock-in-rpcs`    | Done      |
-| B2  | BE   | Friends RPCs, people search, mutuals          | —          | RoheenG    | `feat/B2-friends-rpcs`    | Done      |
-| B3  | BE   | Invites + join-request RPCs                   | B1, B2     | RoheenG    | `feat/B3-invites-rpcs`    | Done      |
-| B4  | BE   | Stats + streak RPCs                           | B1         | RoheenG    | `feat/B4-stats`           | Done      |
-| B5  | BE   | Safety RPCs (blocked list, report)            | —          | Younes-SEG | `feat/B5-safety-rpcs`     | Done      |
-| B6  | BE   | RLS test suite (pgTAP) + CI job               | —          | RoheenG    | `feat/B6-rls-tests`       | Done      |
-| B7  | BE   | Verify uOttawa building coords + floors       | —          | RoheenG    | `feat/B7-F8-map-fixes`    | Done      |
-| F1  | FE   | Onboarding: details + classes                 | —          | Younes-SEG | `feat/F1-onboarding`      | Done      |
-| F2  | FE   | Onboarding: optional profile photo            | F1         | Younes-SEG | `feat/F2-profile-photo`   | Done      |
-| F3  | FE   | Avatar builder (replaced by H5 icons)         | F1         | Younes-SEG | `feat/F3-avatar-builder`  | Done      |
-| F4  | FE   | Tab shell + Settings screen                   | —          | RoheenG    | `feat/F4-tabs-settings`   | Done      |
-| F5  | FE   | Lock In screen (picker, timer, end)           | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`  | Done      |
-| F6  | FE   | Block + report UI                             | B5, F4     | Younes-SEG | `feat/F6-block-report`    | Done      |
-| F7  | FE   | Friends screen + user profile screen          | B2, F6     | Younes-SEG | `feat/F7-friends-profile` | Done      |
-| F8  | FE   | Map + building sheet (live)                   | B1, F3, F6 | RoheenG    | `feat/F8-map`             | Done      |
-| F9  | FE   | Invites screen + in-app alerts                | B3, F7     | Younes-SEG | `feat/F9-invites`         | In review |
-| F10 | FE   | Stats screen + profile stats                  | B4         | RoheenG    | `feat/F10-stats-screen`   | Done      |
-| R1  | BE   | Google Maps API key for Android builds        | F8         | RoheenG    | `feat/R1-google-maps-key` | Done      |
-| H1  | BE   | Sign-up email trigger (hook broke on hosted)  | —          | RoheenG    | `fix/domain-trigger`      | Done      |
-| H2  | FE   | Resume onboarding for incomplete profiles     | F1         | RoheenG    | `fix/resume-onboarding`   | Done      |
-| H3  | FE   | Clear login: password / code, reset, tests    | #32        | RoheenG    | `feat/clear-login`        | Done      |
-| H4  | FE   | Welcome (Log in / Sign up) + build stamp      | H3         | RoheenG    | `feat/welcome-login`      | Done      |
-| H5  | Both | Public icon + friends-only photo, default vis | H4         | RoheenG    | `feat/H5-icons-photos`    | Done      |
-| H6  | BE   | Drop the unused `profiles.avatar` column      | H5         | RoheenG    | —                         | Todo      |
-| H7  | Both | 8 more icons (24) + evenly spaced picker      | H5         | RoheenG    | `feat/H7-more-icons`      | In review |
+| ID  | Type | Task                                          | Needs      | Owner      | Branch                         | Status    |
+| --- | ---- | --------------------------------------------- | ---------- | ---------- | ------------------------------ | --------- |
+| S0  | Both | Scaffold, docs, schema, sign-in + 18+         | —          | Claude     | `main` (initial push)          | Done      |
+| B1  | BE   | Lock-in RPCs + expiry job                     | —          | RoheenG    | `feat/B1-lock-in-rpcs`         | Done      |
+| B2  | BE   | Friends RPCs, people search, mutuals          | —          | RoheenG    | `feat/B2-friends-rpcs`         | Done      |
+| B3  | BE   | Invites + join-request RPCs                   | B1, B2     | RoheenG    | `feat/B3-invites-rpcs`         | Done      |
+| B4  | BE   | Stats + streak RPCs                           | B1         | RoheenG    | `feat/B4-stats`                | Done      |
+| B5  | BE   | Safety RPCs (blocked list, report)            | —          | Younes-SEG | `feat/B5-safety-rpcs`          | Done      |
+| B6  | BE   | RLS test suite (pgTAP) + CI job               | —          | RoheenG    | `feat/B6-rls-tests`            | Done      |
+| B7  | BE   | Verify uOttawa building coords + floors       | —          | RoheenG    | `feat/B7-F8-map-fixes`         | Done      |
+| F1  | FE   | Onboarding: details + classes                 | —          | Younes-SEG | `feat/F1-onboarding`           | Done      |
+| F2  | FE   | Onboarding: optional profile photo            | F1         | Younes-SEG | `feat/F2-profile-photo`        | Done      |
+| F3  | FE   | Avatar builder (replaced by H5 icons)         | F1         | Younes-SEG | `feat/F3-avatar-builder`       | Done      |
+| F4  | FE   | Tab shell + Settings screen                   | —          | RoheenG    | `feat/F4-tabs-settings`        | Done      |
+| F5  | FE   | Lock In screen (picker, timer, end)           | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`       | Done      |
+| F6  | FE   | Block + report UI                             | B5, F4     | Younes-SEG | `feat/F6-block-report`         | Done      |
+| F7  | FE   | Friends screen + user profile screen          | B2, F6     | Younes-SEG | `feat/F7-friends-profile`      | Done      |
+| F8  | FE   | Map + building sheet (live)                   | B1, F3, F6 | RoheenG    | `feat/F8-map`                  | Done      |
+| F9  | FE   | Invites screen + in-app alerts                | B3, F7     | Younes-SEG | `feat/F9-invites`              | In review |
+| F10 | FE   | Stats screen + profile stats                  | B4         | RoheenG    | `feat/F10-stats-screen`        | Done      |
+| R1  | BE   | Google Maps API key for Android builds        | F8         | RoheenG    | `feat/R1-google-maps-key`      | Done      |
+| H1  | BE   | Sign-up email trigger (hook broke on hosted)  | —          | RoheenG    | `fix/domain-trigger`           | Done      |
+| H2  | FE   | Resume onboarding for incomplete profiles     | F1         | RoheenG    | `fix/resume-onboarding`        | Done      |
+| H3  | FE   | Clear login: password / code, reset, tests    | #32        | RoheenG    | `feat/clear-login`             | Done      |
+| H4  | FE   | Welcome (Log in / Sign up) + build stamp      | H3         | RoheenG    | `feat/welcome-login`           | Done      |
+| H5  | Both | Public icon + friends-only photo, default vis | H4         | RoheenG    | `feat/H5-icons-photos`         | Done      |
+| H6  | BE   | Drop the unused `profiles.avatar` column      | H5         | RoheenG    | —                              | Todo      |
+| H7  | Both | 8 more icons (24) + evenly spaced picker      | H5         | RoheenG    | `feat/H7-more-icons`           | Done      |
+| H8  | Both | Lock In visibility UX + remember last choice  | H5         | RoheenG    | `feat/H8-lockin-visibility-ux` | In review |
 
 **Split (vertical slices = fewer conflicts):**
 
@@ -294,6 +295,13 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   into the profile screen.
 
 ## Notes between devs
+
+- **H8 (RoheenG phone test):** Lock In visibility options are now "Just me" / "Friends only" /
+  "Friends + classmates" (enum values unchanged: private / friends / classmates). "Friends +
+  classmates" is always tappable: without a course it shows "Pick a course above…" and scrolls
+  to + highlights the Course row. The screen pre-selects my LAST visibility + course (read from
+  my most recent `lock_in_sessions` row — server-side, survives reinstalls). The H5 Settings
+  "Default visibility" and `profiles.default_visibility` are removed.
 
 - **H5 (RoheenG design change, 2026-11-20) — replaces the avatar builder (F3) and changes F2's
   photo rule.** Younes-SEG, heads-up, this touched your F2/F3/F7 files at RoheenG's request:
