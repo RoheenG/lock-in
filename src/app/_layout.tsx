@@ -73,8 +73,8 @@ function RootNavigator() {
         <Stack.Screen name="create-password" />
         <Stack.Screen name="about-you" />
         <Stack.Screen name="your-classes" />
+        <Stack.Screen name="your-icon" />
         <Stack.Screen name="your-photo" />
-        <Stack.Screen name="your-avatar" />
       </Stack.Protected>
       <Stack.Protected guard={stage === 'ready'} redirectTo={home}>
         <Stack.Screen name="(app)" />

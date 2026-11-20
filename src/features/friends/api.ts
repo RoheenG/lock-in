@@ -15,14 +15,16 @@ export type PersonSummary = {
   displayName: string;
   program: string | null;
   year: number | null;
-  /** Avatar JSON (never a photo). */
-  avatar: unknown;
+  /** Public icon id. */
+  icon: string | null;
+  /** Real photo path — only set by the server for my friends (null for everyone else). */
+  photoPath: string | null;
 };
 
 export type SearchResult = PersonSummary & { friendship: FriendshipState };
 export type Friend = PersonSummary & { friendsSince: string };
 export type FriendRequest = PersonSummary & { requestId: string; direction: 'incoming' | 'outgoing'; sentAt: string };
-export type MutualFriend = { userId: string; displayName: string; avatar: unknown };
+export type MutualFriend = { userId: string; displayName: string; icon: string | null; photoPath: string | null };
 export type MutualCourse = { courseId: string; displayCode: string };
 
 export type FriendsErrorCode =
@@ -52,14 +54,16 @@ type PersonRow = {
   display_name: string | null;
   program: string | null;
   year: number | null;
-  avatar: unknown;
+  icon: string | null;
+  photo_path?: string | null;
 };
 const toPerson = (r: PersonRow): PersonSummary => ({
   userId: r.user_id,
   displayName: r.display_name ?? '',
   program: r.program,
   year: r.year,
-  avatar: r.avatar,
+  icon: r.icon,
+  photoPath: r.photo_path ?? null,
 });
 
 /** Search people at my school by name (≥ 2 characters; fewer returns []). Max 20. */
@@ -112,7 +116,12 @@ export async function fetchMutuals(userId: string): Promise<{ friends: MutualFri
   if (friends.error) throw toError(friends.error);
   if (courses.error) throw toError(courses.error);
   return {
-    friends: friends.data.map((r) => ({ userId: r.user_id, displayName: r.display_name ?? '', avatar: r.avatar })),
+    friends: friends.data.map((r) => ({
+      userId: r.user_id,
+      displayName: r.display_name ?? '',
+      icon: r.icon,
+      photoPath: r.photo_path,
+    })),
     courses: courses.data.map((r) => ({ courseId: r.course_id, displayCode: r.display_code })),
   };
 }

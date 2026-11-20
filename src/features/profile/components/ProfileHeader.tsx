@@ -3,14 +3,14 @@ import { Image, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/ui';
-import { AvatarView } from '@/features/avatar';
-import { avatarSizes, colors, fontSizes, radii, spacing } from '@/theme';
+import { IconView } from '@/features/icon';
+import { colors, fontSizes, iconSizes, radii, spacing } from '@/theme';
 
 import type { UserProfile } from '../api';
 
 /**
- * Real photo (the ONLY screen that shows it — hard rule 6), with their avatar as a badge;
- * avatar alone if there's no photo. Name, verified mark, program · year.
+ * Real photo (only when the server returned one: me + my friends — hard rule 6) with their
+ * public icon as a badge; the icon alone otherwise. Name, verified mark, program · year.
  */
 export function ProfileHeader({ profile, photo }: { profile: UserProfile; photo: string | null }) {
   const { t } = useTranslation();
@@ -26,12 +26,12 @@ export function ProfileHeader({ profile, photo }: { profile: UserProfile; photo:
             style={styles.photo}
             accessibilityLabel={t('profile.photoOf', { name: profile.displayName })}
           />
-          <View style={styles.avatarBadge}>
-            <AvatarView avatar={profile.avatar} size={avatarSizes.swatch} />
+          <View style={styles.iconBadge}>
+            <IconView icon={profile.icon} size={iconSizes.badge} />
           </View>
         </View>
       ) : (
-        <AvatarView avatar={profile.avatar} size={avatarSizes.preview} label={profile.displayName} />
+        <IconView icon={profile.icon} size={iconSizes.preview} label={profile.displayName} />
       )}
       <View style={styles.nameRow}>
         <AppText variant="title">{profile.displayName}</AppText>
@@ -56,7 +56,7 @@ export function ProfileHeader({ profile, photo }: { profile: UserProfile; photo:
 
 const styles = StyleSheet.create({
   wrapper: { alignItems: 'center', gap: spacing.xs },
-  photo: { width: avatarSizes.preview, height: avatarSizes.preview, borderRadius: radii.pill },
-  avatarBadge: { position: 'absolute', right: 0, bottom: 0 },
+  photo: { width: iconSizes.preview, height: iconSizes.preview, borderRadius: radii.pill },
+  iconBadge: { position: 'absolute', right: 0, bottom: 0 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.sm },
 });

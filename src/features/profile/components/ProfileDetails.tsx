@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/ui';
-import { AvatarView } from '@/features/avatar';
+import { PersonPicture } from '@/features/photo';
 import type { MutualCourse, MutualFriend } from '@/features/friends';
 import { colors, mapSizes, radii, spacing } from '@/theme';
 
@@ -59,7 +59,7 @@ export function ProfileDetails({
           <View style={styles.mutualRow}>
             {mutualFriends.slice(0, MAX_MUTUAL_SHOWN).map((f, i) => (
               <View key={f.userId} style={i > 0 ? styles.overlap : null}>
-                <AvatarView avatar={f.avatar} size={mapSizes.pinAvatar} />
+                <PersonPicture icon={f.icon} photoPath={f.photoPath} size={mapSizes.pinAvatar} />
               </View>
             ))}
             <AppText variant="caption" tone="muted" style={styles.mutualNames}>

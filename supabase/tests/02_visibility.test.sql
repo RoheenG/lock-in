@@ -1,6 +1,6 @@
 -- Hard rules 3, 5, 6, 9: who can see whom. Sessions: private = owner only;
 -- friends = friends; classmates = friends + people enrolled in THAT course.
--- Never across a block, never suspended users. Map rows carry avatars, never photos.
+-- Never across a block, never suspended users. Map rows carry the public icon; the photo path only for friends (09_icons_photos).
 begin;
 select no_plan();
 
@@ -88,8 +88,9 @@ insert into public.lock_in_sessions (user_id, building_id, floor, visibility, pl
   from public.buildings where short_name = 'CRX';
 select ok(not pg_temp.sees('fri', 'ana'), 'an expired (never ended) session is not on the map');
 
--- no photos, no GPS ------------------------------------------------------------------
-select hasnt_column('public', 'campus_activity', 'photo_path', 'map rows never include the profile photo');
+-- icon, no GPS ------------------------------------------------------------------
+select hasnt_column('public', 'campus_activity', 'avatar', 'map rows no longer carry the old avatar JSON');
+select has_column('public', 'campus_activity', 'icon', 'map rows carry the public icon');
 select is((select count(*)::int from information_schema.columns
            where table_schema = 'public' and column_name ~* '^(lat|lng|latitude|longitude|location|gps)$'
              and table_name <> 'buildings'), 0,

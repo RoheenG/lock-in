@@ -14,18 +14,18 @@ begin
   for r in
     select * from (values
       ('d0000000-0000-4000-8000-00000000000a'::uuid, 'ana.dev@uottawa.ca', 'Ana', 'Software Engineering', 2,
-        '{"v":1,"base":"pink","skin":"tone2","face":"smile","hair":"bob","hairColor":"black","outfit":"hoodie","outfitColor":"berry","hat":null,"accessory":"round"}'::jsonb,
+        'bunny',
         array['SEG3102', 'CSI2110']),
       ('d0000000-0000-4000-8000-00000000000b'::uuid, 'bob.dev@uottawa.ca', 'Bob', 'Computer Science', 3,
-        '{"v":1,"base":"sky","skin":"tone4","face":"grin","hair":"short","hairColor":"darkBrown","outfit":"tee","outfitColor":"navy","hat":"cap","accessory":null}'::jsonb,
+        'bear',
         array['CSI2110', 'MAT1341']),
       ('d0000000-0000-4000-8000-00000000000c'::uuid, 'cy.dev@uottawa.ca', 'Cy', 'Biomedical Science', 1,
-        '{"v":1,"base":"mint","skin":"tone3","face":"chill","hair":"curly","hairColor":"auburn","outfit":"sweater","outfitColor":"mint","hat":null,"accessory":null}'::jsonb,
+        'frog',
         array['BIO1130']),
       ('d0000000-0000-4000-8000-00000000000d'::uuid, 'dee.dev@uottawa.ca', 'Dee', 'Software Engineering', 2,
-        '{"v":1,"base":"butter","skin":"tone5","face":"wink","hair":"locs","hairColor":"black","outfit":"overalls","outfitColor":"sky","hat":"beanie","accessory":"sunglasses"}'::jsonb,
+        'fox',
         array['SEG3102'])
-    ) as t(id, email, name, program, year, avatar, courses)
+    ) as t(id, email, name, program, year, icon, courses)
   loop
     -- Token columns must be '' (not NULL) or the auth server can't read the row.
     insert into auth.users (
@@ -48,7 +48,7 @@ begin
     values (r.id, date '2003-05-01', now()) on conflict do nothing;
 
     update public.profiles
-    set display_name = r.name, program = r.program, year = r.year, avatar = r.avatar,
+    set display_name = r.name, program = r.program, year = r.year, icon = r.icon,
         onboarded_at = coalesce(onboarded_at, now())
     where id = r.id;
 

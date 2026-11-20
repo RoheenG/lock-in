@@ -3,12 +3,12 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Button } from '@/components/ui';
-import { AvatarView } from '@/features/avatar';
+import { PersonPicture } from '@/features/photo';
 import { colors, radii, shadows, sizes, spacing } from '@/theme';
 
 import type { MyProfile } from '../useMyProfile';
 
-/** Me tab header: avatar, name, program · year, classes, Edit. (Avatar only — no photo here.) */
+/** Me tab header: my photo (or icon), name, program · year, classes, Edit. */
 export function ProfileCard({ profile }: { profile: MyProfile }) {
   const { t } = useTranslation();
   const details = [profile.program, profile.year ? t('me.yearLabel', { year: profile.year }) : null]
@@ -17,7 +17,12 @@ export function ProfileCard({ profile }: { profile: MyProfile }) {
   return (
     <View style={styles.card}>
       <View style={styles.top}>
-        <AvatarView avatar={profile.avatar} size={sizes.profileAvatar} label={profile.displayName} />
+        <PersonPicture
+          icon={profile.icon}
+          photoPath={profile.photoPath}
+          size={sizes.profileAvatar}
+          label={profile.displayName}
+        />
         <View style={styles.text}>
           <AppText variant="title">{profile.displayName || t('me.noName')}</AppText>
           {details ? <AppText tone="muted">{details}</AppText> : null}

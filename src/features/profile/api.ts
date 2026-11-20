@@ -8,9 +8,9 @@ export type UserProfile = {
   displayName: string;
   program: string | null;
   year: number | null;
-  /** Avatar JSON. */
-  avatar: unknown;
-  /** Storage path of the real photo — show it ONLY on the profile screen (signed URL). */
+  /** Public icon id (what everyone sees). */
+  icon: string | null;
+  /** Real photo path — the server only returns it to me and my friends (else null). */
   photoPath: string | null;
   verified: boolean;
   friendship: ProfileFriendship;
@@ -34,7 +34,7 @@ export async function fetchUserProfile(userId: string): Promise<UserProfile | nu
     displayName: r.display_name ?? '',
     program: r.program ?? null,
     year: r.year ?? null,
-    avatar: r.avatar,
+    icon: r.icon,
     photoPath: r.photo_path ?? null,
     verified: r.verified,
     friendship: FRIENDSHIP.find((f) => f === r.friendship) ?? 'none',

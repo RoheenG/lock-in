@@ -9,7 +9,7 @@ export default function YourClassesScreen() {
     <Screen>
       <ClassesStep
         onBack={() => (router.canGoBack() ? router.back() : router.replace('/about-you'))}
-        onContinue={() => router.push('/your-photo')}
+        onContinue={() => router.push('/your-icon')}
       />
     </Screen>
   );

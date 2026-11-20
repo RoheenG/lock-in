@@ -29,8 +29,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Lock In uses your photo library so you can pick a profile photo. It's only shown on your profile.",
-          "cameraPermission": false,
+          "photosPermission": "Lock In uses your photo library so you can pick a profile photo. Only your friends see it.",
+          "cameraPermission": "Lock In uses the camera so you can take a profile photo. Only your friends see it.",
           "microphonePermission": false
         }
       ],

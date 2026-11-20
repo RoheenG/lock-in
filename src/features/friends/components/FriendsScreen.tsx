@@ -45,7 +45,8 @@ export function FriendsScreen() {
               name={r.displayName}
               program={r.program}
               year={r.year}
-              avatar={r.avatar}
+              icon={r.icon}
+              photoPath={r.photoPath}
               right={
                 <FriendshipButton
                   userId={r.userId}
@@ -72,7 +73,8 @@ export function FriendsScreen() {
               name={r.displayName}
               program={r.program}
               year={r.year}
-              avatar={r.avatar}
+              icon={r.icon}
+              photoPath={r.photoPath}
               right={
                 <FriendshipButton userId={r.userId} name={r.displayName} state="request_sent" onChanged={changed} />
               }
@@ -95,7 +97,8 @@ export function FriendsScreen() {
             name={f.displayName}
             program={f.program}
             year={f.year}
-            avatar={f.avatar}
+            icon={f.icon}
+            photoPath={f.photoPath}
           />
         ))}
       </View>

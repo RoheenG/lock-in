@@ -6,6 +6,7 @@ import { useNow } from '@/lib/hooks/useNow';
 import {
   endLockIn,
   fetchBuildings,
+  fetchDefaultVisibility,
   fetchMyActiveSession,
   fetchMyCourses,
   isSessionActive,
@@ -15,6 +16,7 @@ import {
   type LockInErrorCode,
   type LockInSession,
   type MyCourse,
+  type SessionVisibility,
   type StartLockInInput,
 } from './api';
 
@@ -23,6 +25,7 @@ export function useLockIn(userId: string) {
   const [buildings, setBuildings] = useState<Building[]>([]);
   const [courses, setCourses] = useState<MyCourse[]>([]);
   const [session, setSession] = useState<LockInSession | null>(null);
+  const [defaultVisibility, setDefaultVisibility] = useState<SessionVisibility>('friends');
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<LockInErrorCode | null>(null);
@@ -31,10 +34,16 @@ export function useLockIn(userId: string) {
 
   const load = useCallback(async () => {
     try {
-      const [b, c, s] = await Promise.all([fetchBuildings(), fetchMyCourses(userId), fetchMyActiveSession(userId)]);
+      const [b, c, s, v] = await Promise.all([
+        fetchBuildings(),
+        fetchMyCourses(userId),
+        fetchMyActiveSession(userId),
+        fetchDefaultVisibility(userId).catch((): SessionVisibility => 'friends'),
+      ]);
       setBuildings(b);
       setCourses(c);
       setSession(s);
+      setDefaultVisibility(v);
     } catch {
       setError('unknown');
     } finally {
@@ -77,5 +86,5 @@ export function useLockIn(userId: string) {
       setSession(null);
     });
 
-  return { buildings, courses, session, loading, busy, error, autoEnded, now, start, end };
+  return { buildings, courses, session, defaultVisibility, loading, busy, error, autoEnded, now, start, end };
 }

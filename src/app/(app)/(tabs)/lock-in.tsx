@@ -45,12 +45,13 @@ function LockInScreen({ userId }: { userId: string }) {
         />
       ) : (
         <LockInForm
-          key={`${buildingId ?? ''}:${floor ?? ''}`}
+          key={`${buildingId ?? ''}:${floor ?? ''}:${lockIn.defaultVisibility}`}
           initialBuildingId={buildingId ?? null}
           initialFloor={floor ?? null}
           buildings={lockIn.buildings}
           courses={lockIn.courses}
           busy={lockIn.busy}
+          defaultVisibility={lockIn.defaultVisibility}
           onStart={(input) => void lockIn.start(input)}
         />
       )}

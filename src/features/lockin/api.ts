@@ -94,6 +94,18 @@ export async function fetchMyActiveSession(userId: string): Promise<LockInSessio
   return data;
 }
 
+/** "Default visibility when I lock in" (Settings). The Lock In screen pre-selects it. */
+export async function fetchDefaultVisibility(userId: string): Promise<SessionVisibility> {
+  const { data, error } = await supabase.from('profiles').select('default_visibility').eq('id', userId).single();
+  if (error) throw error;
+  return data.default_visibility;
+}
+
+export async function saveDefaultVisibility(userId: string, visibility: SessionVisibility): Promise<void> {
+  const { error } = await supabase.from('profiles').update({ default_visibility: visibility }).eq('id', userId);
+  if (error) throw error;
+}
+
 export type MyCourse = { id: string; displayCode: string };
 
 /** My courses (for the optional course picker and "Classmates" visibility). */
@@ -117,8 +129,8 @@ export async function fetchBuildings(): Promise<Building[]> {
 }
 
 /**
- * Every active session I'm allowed to see (RLS decides), with name + avatar.
- * Never includes photos. Group by `building_id` for the map.
+ * Every active session I'm allowed to see (RLS decides), with name + public icon.
+ * `photo_path` is set only for my friends (server-side). Group by `building_id` for the map.
  */
 export async function fetchCampusActivity(): Promise<CampusActivityRow[]> {
   const { data, error } = await supabase.from('campus_activity').select('*');

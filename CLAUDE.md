@@ -8,7 +8,7 @@ are mandatory**.
 
 **Lock In** (working name) is a campus study app for university students, starting with
 uOttawa. You tap **Lock In** to show you're studying in a campus building + floor; friends and
-classmates see it on a cute pastel map (avatars, not photos) and can join you.
+classmates see it on a cute pastel map (public icons; real photos only for friends) and can join you.
 
 Status of every task: [ISSUES.md](ISSUES.md). Out of scope for v1: [ROADMAP.md](ROADMAP.md).
 Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSES.md](LICENSES.md).
@@ -43,8 +43,14 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
    **UPDATE, never DELETE** (Realtime). Clients also hide sessions past `expires_at` on a local timer.
 5. **Block + report exist before any social feature ships.** Blocked users can never see or
    contact you (enforced in RLS via `can_see_user()` / `is_blocked_either_way()`).
-6. **Map shows avatars, never real photos.** The real profile photo appears only on the
-   profile screen.
+6. **Public icon for everyone, real photo for friends only.** Every user picks a required
+   PUBLIC ICON (preset list in `profile_icons`; art in `src/features/icon`) and may add an
+   optional PROFILE PHOTO. The photo (its path in `profile_photos` AND the Storage file) is only
+   ever returned to the **owner and their accepted friends** (`can_see_photo()` /
+   `visible_photo_path()`, tested in `09_icons_photos`). Everyone else — classmates on the map,
+   search results, friend requests, non-friend profiles, blocked users — gets the icon. Clients
+   never decide this: render `PersonPicture` with exactly the `photo_path` the server returned.
+   Map pins always draw icons (photos appear in the building sheet for friends).
 7. **Secrets in `.env` (gitignored)**, `.env.example` committed. Only `EXPO_PUBLIC_*` values
    (URL + anon/publishable key) go in the app. The service role key is never in the app or repo.
 8. **Row Level Security on every table.** New table → enable RLS + policies in the same migration.
@@ -60,9 +66,12 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
   Apple's `mutedStandard` on iOS. Building pins only; never `showsUserLocation`. Web previews
   use `CampusMap.web.tsx` (a list) because the map has no web support. Android builds need
   `GOOGLE_MAPS_ANDROID_API_KEY` (read by `app.config.ts`, never committed).
-- **Avatars:** DiceBear **Avataaars** (`@dicebear/core@9` + `@dicebear/avataaars@9.4.x`, rendered
-  with `react-native-svg`). Avatar = JSON on `profiles.avatar`: base colour, face, hair, outfit,
-  hat, accessory. Note: `@dicebear/core@10` does **not** work with avataaars 9.x — keep both on 9.
+- **Icons:** 16 preset pastel icons — our own artwork drawn with `react-native-svg`
+  (`src/features/icon/art.tsx`, colours in `src/theme/iconArt.ts`). Stored as `profiles.icon`
+  (FK to `profile_icons`). New icon = migration row + art. The old avatar builder (DiceBear) is
+  gone; `profiles.avatar` is unused and gets dropped in a later migration.
+- **Photos:** `expo-image-picker` (library or camera, square crop) → JPEG → private bucket
+  `profile-photos/{user_id}/…`, path in `profile_photos`, shown via cached signed URLs.
 - **i18n:** `i18next` + `react-i18next` + `expo-localization`. English now, French later.
 - **Font:** Nunito (rounded). Theme tokens in `src/theme/tokens.ts`.
 
@@ -84,21 +93,21 @@ src/
     index.tsx          "/" — redirects each AuthStage to its home (`homeFor` in features/auth/stages.ts;
                        incomplete profiles resume onboarding at the first missing step)
     sign-in.tsx  verify-code.tsx  date-of-birth.tsx  age-blocked.tsx  terms.tsx
-    about-you  your-classes  your-photo  your-avatar   Onboarding (stage needsProfile)
-    (app)/             Signed-in app (Stack): settings, about, edit-profile, edit-classes, edit-avatar, report, blocked-users…
+    about-you  your-classes  your-icon  your-photo     Onboarding (stage needsProfile)
+    (app)/             Signed-in app (Stack): settings, about, edit-profile (icon + photo + details), edit-classes, report, blocked-users…
       (tabs)/          Tab bar: map.tsx, lock-in.tsx, friends.tsx, me.tsx
   components/ui/       Shared, small, theme-only components (AppText, Button, TextField…)
   features/<name>/     One folder per feature: api.ts (Supabase calls), hooks, components
     auth/              AuthProvider, sign-in/OTP, DOB, delete account
-    photo/             real profile photo (private bucket, signed URLs, profile screen only)
+    icon/              public icon catalogue + art, IconView, IconPicker, useIconChoice
+    photo/             friends-only photo (private bucket, signed URLs), PhotoEditor, PersonPicture
     safety/            block / unblock / report (PersonMenuButton, ReportForm, BlockedUsersList)
-    onboarding/        name, program, year, classes, avatar step → complete_onboarding()
-    avatar/            avatar JSON (config.ts), Avataaars mapping (render.ts), AvatarView, builder
+    onboarding/        name, program, year, classes, icon step → (photo step) complete_onboarding()
     lockin/            start/end lock-in, buildings, campus activity (map) + Realtime
     me/                Me tab: own profile card + "Complete your profile" banner
     stats/             lock-in stats + streaks (get_my_stats / get_user_stats)
     friends/           Friends tab: search, requests, list, FriendshipButton, PersonRow (B2 RPCs)
-    profile/           someone's profile: get_user_profile, photo (only here), mutuals, stats
+    profile/           someone's profile: get_user_profile, photo (friends only), mutuals, stats
     invites/           invites + join requests + Realtime (B3 RPCs)
   lib/                 supabase.ts (typed client), config.ts, dates.ts, hooks/ (useNow…)
   theme/               tokens.ts — ALL colours, spacing, radii, fonts, motion

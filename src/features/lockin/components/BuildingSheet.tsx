@@ -5,13 +5,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, Button } from '@/components/ui';
 import { AskToJoinButton } from '@/features/invites';
 import { PersonMenuButton } from '@/features/safety';
-import { AvatarView } from '@/features/avatar';
+import { PersonPicture } from '@/features/photo';
 import { formatMinutes } from '@/features/stats/format';
 import { colors, mapSizes, radii, spacing } from '@/theme';
 
 import type { BuildingActivity } from '../useCampusActivity';
 
-/** Bottom sheet: who's locked in at a building (avatar, name, floor, course, time so far). */
+/** Bottom sheet: who's locked in at a building (photo for friends / icon, name, floor, course, time so far). */
 export function BuildingSheet({
   activity,
   myUserId,
@@ -49,7 +49,7 @@ export function BuildingSheet({
                 .join(' · ');
               return (
                 <View key={p.session_id} style={styles.row}>
-                  <AvatarView avatar={p.avatar} size={mapSizes.sheetAvatar} />
+                  <PersonPicture icon={p.icon} photoPath={p.photo_path} size={mapSizes.sheetAvatar} />
                   <View style={styles.rowText}>
                     <AppText variant="subtitle">{p.user_id === myUserId ? t('map.you') : p.display_name}</AppText>
                     <AppText variant="caption" tone="muted">

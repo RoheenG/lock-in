@@ -26,6 +26,7 @@ export function LockInForm({
   onStart,
   initialBuildingId,
   initialFloor,
+  defaultVisibility,
 }: {
   buildings: Building[];
   courses: MyCourse[];
@@ -34,13 +35,18 @@ export function LockInForm({
   /** Pre-fill (e.g. from an accepted invite: "come lock in with me at Morisset, floor 2"). */
   initialBuildingId?: string | null;
   initialFloor?: string | null;
+  /** From Settings. "Classmates" needs a course, so until one is picked it starts as Friends. */
+  defaultVisibility: SessionVisibility;
 }) {
   const { t } = useTranslation();
   const [buildingId, setBuildingId] = useState<string | null>(initialBuildingId ?? null);
   const [floor, setFloor] = useState<string | null>(initialFloor ?? null);
   const [courseId, setCourseId] = useState<string>(NONE);
   const [note, setNote] = useState<SessionNoteType | typeof NONE>(NONE);
-  const [visibility, setVisibility] = useState<SessionVisibility>('friends');
+  const [visibility, setVisibility] = useState<SessionVisibility>(
+    defaultVisibility === 'classmates' ? 'friends' : defaultVisibility,
+  );
+  const [visibilityTouched, setVisibilityTouched] = useState(false);
   const [minutes, setMinutes] = useState<SessionLengthMinutes>(120);
   const [hint, setHint] = useState<string | null>(null);
 
@@ -50,6 +56,7 @@ export function LockInForm({
   const chooseCourse = (id: string) => {
     setCourseId(id);
     if (id === NONE && visibility === 'classmates') setVisibility('friends');
+    else if (id !== NONE && defaultVisibility === 'classmates' && !visibilityTouched) setVisibility('classmates');
   };
 
   const submit = () => {
@@ -118,7 +125,10 @@ export function LockInForm({
         label={t('lockIn.whoCanSee')}
         options={visibilityOptions}
         value={visibility}
-        onChange={setVisibility}
+        onChange={(v) => {
+          setVisibilityTouched(true);
+          setVisibility(v);
+        }}
       />
       <AppText variant="caption" tone="muted">
         {visibilityHint}

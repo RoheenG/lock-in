@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui';
-import { AvatarView } from '@/features/avatar';
+import { PersonPicture } from '@/features/photo';
 import { colors, mapSizes, radii, shadows, spacing } from '@/theme';
 
 import type { Invite } from '../api';
@@ -54,7 +54,7 @@ export function InviteBanner() {
         }}
         style={styles.banner}
       >
-        <AvatarView avatar={shown.otherAvatar} size={mapSizes.pinAvatar} />
+        <PersonPicture icon={shown.otherIcon} photoPath={shown.otherPhotoPath} size={mapSizes.pinAvatar} />
         <AppText variant="subtitle" style={styles.text} numberOfLines={2}>
           {t(`invites.title.incoming.${shown.kind}`, { name })}
         </AppText>

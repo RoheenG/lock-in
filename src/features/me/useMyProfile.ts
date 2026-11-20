@@ -2,16 +2,18 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 
 import { fetchMyCourses, type Course } from '@/features/onboarding';
+import { fetchMyPhotoPath } from '@/features/photo';
 import { supabase } from '@/lib/supabase';
 
 export type MyProfile = {
   displayName: string;
   program: string | null;
   year: number | null;
-  avatar: unknown;
+  /** Public icon id (what everyone sees). */
+  icon: string | null;
+  /** My own photo path, or null (only my friends and I see the photo). */
+  photoPath: string | null;
   courses: Course[];
-  /** False while profiles.avatar is still the empty default `{}`. */
-  avatarSet: boolean;
 };
 
 /** My own profile for the Me tab; re-read whenever the tab gains focus (after edits). */
@@ -23,20 +25,20 @@ export function useMyProfile(userId: string) {
     useCallback(() => {
       let cancelled = false;
       Promise.all([
-        supabase.from('profiles').select('display_name, program, year, avatar').eq('id', userId).single(),
+        supabase.from('profiles').select('display_name, program, year, icon').eq('id', userId).single(),
         fetchMyCourses(userId),
+        fetchMyPhotoPath(userId),
       ])
-        .then(([row, courses]) => {
+        .then(([row, courses, photoPath]) => {
           if (cancelled) return;
           if (row.error) throw row.error;
-          const avatar = row.data.avatar;
           setProfile({
             displayName: row.data.display_name ?? '',
             program: row.data.program,
             year: row.data.year,
-            avatar,
+            icon: row.data.icon,
+            photoPath,
             courses,
-            avatarSet: typeof avatar === 'object' && avatar !== null && Object.keys(avatar).length > 0,
           });
           setFailed(false);
         })

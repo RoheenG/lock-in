@@ -4,23 +4,26 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/ui';
-import { AvatarView } from '@/features/avatar';
+import { PersonPicture } from '@/features/photo';
 import { colors, mapSizes, radii, spacing } from '@/theme';
 
-/** A person in a list: avatar (never a photo), name, program · year. Tap opens their profile. */
+/** A person in a list: photo (friends only, decided by the server) or icon, name, program · year. Tap opens their profile. */
 export function PersonRow({
   userId,
   name,
   program,
   year,
-  avatar,
+  icon,
+  photoPath,
   right,
 }: {
   userId: string;
   name: string;
   program?: string | null;
   year?: number | null;
-  avatar: unknown;
+  icon: string | null;
+  /** Pass exactly what the server returned (null unless we're friends). */
+  photoPath?: string | null;
   /** Action area on the right (button, status). */
   right?: ReactNode;
 }) {
@@ -34,7 +37,7 @@ export function PersonRow({
         onPress={() => router.push({ pathname: '/profile/[id]', params: { id: userId } })}
         style={({ pressed }) => [styles.person, pressed && styles.pressed]}
       >
-        <AvatarView avatar={avatar} size={mapSizes.sheetAvatar} />
+        <PersonPicture icon={icon} photoPath={photoPath} size={mapSizes.sheetAvatar} />
         <View style={styles.text}>
           <AppText variant="subtitle" numberOfLines={1}>
             {name}
