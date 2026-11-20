@@ -179,6 +179,7 @@ npm run db:new <name>  # new migration file
 npm run db:test        # pgTAP tests in supabase/tests (needs local Supabase / `npx supabase db start`)
 npm run test:auth      # sign-up / log-in / password tests in tests/auth (needs full `npx supabase start`)
 npm run db:types       # regenerate src/types/database.ts from the local DB
+npm run legal:export   # regenerate legal/terms.md + legal/privacy.md from en.json (legalDocs)
 npm run db:dev-accounts # fake classmates for local testing (supabase/dev-accounts.sql; NOT in seed.sql — CI tests need an empty DB)
 ```
 

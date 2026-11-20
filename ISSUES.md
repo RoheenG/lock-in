@@ -414,3 +414,15 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   "until I stop" with `expires_at = started_at + 4 h`) + update `start_lock_in`, the timer UI
   ("ends automatically at…" when there's no planned end), pgTAP tests in `03_lockin_stats`.
 - Lock-in area is RoheenG's (B1/F5): agree who does it before starting.
+
+## Before launch (legal)
+
+- **L1 — Legal review:** have someone qualified (e.g. uOttawa's student legal clinic) review
+  `legal/terms.md` + `legal/privacy.md` (generated from `en.json → legalDocs` by
+  `npm run legal:export`). Written in plain language by Claude for Younes-SEG; not legal advice.
+- **L2 — Real support email:** set `EXPO_PUBLIC_SUPPORT_EMAIL` (the app shows it in Terms,
+  Privacy and Report a bug; the fallback is `support@example.com`), then re-run `legal:export`.
+- **L3 — Public web copy:** App Store / Play need a Privacy Policy URL. Host `legal/*.md`
+  (e.g. GitHub Pages or the future landing page).
+- **L4 — Check before each release:** if the app starts collecting something new (push
+  tokens, analytics, a new provider), update `legalDocs` + the "Last updated" date first.
