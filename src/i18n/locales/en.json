@@ -452,5 +452,13 @@
     "showStats": "Show my stats to friends",
     "showStatsHint": "Hours, streaks and charts on your profile. Only friends can ever see them.",
     "ghostOnLockIn": "Ghost mode is on: only \"Just me\" works. Turn it off in Settings to share where you are."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "friendRequests": "Friend requests",
+    "invites": "Invites",
+    "joinRequests": "Join requests",
+    "comingSoon": "Coming soon",
+    "hint": "Push notifications are coming. For now you'll see these inside the app as soon as they happen."
   }
 }
