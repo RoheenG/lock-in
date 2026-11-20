@@ -1,8 +1,8 @@
 import { colors } from '@/theme';
 
 /**
- * The preset public icons. Same ids + order as the `profile_icons` table (migration
- * 20261120155506); the server only accepts these. Adding one = a migration row + art here.
+ * The preset public icons. Same ids + order as the `profile_icons` table (migrations
+ * 20261120155506 + 20261120163307); the server only accepts these. Adding one = a migration row + art here.
  */
 export const ICON_IDS = [
   'cat',
@@ -21,6 +21,14 @@ export const ICON_IDS = [
   'cloud',
   'strawberry',
   'mushroom',
+  'owl',
+  'koala',
+  'pig',
+  'hamster',
+  'whale',
+  'dino',
+  'cactus',
+  'cupcake',
 ] as const;
 
 export type IconId = (typeof ICON_IDS)[number];
