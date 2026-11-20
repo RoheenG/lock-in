@@ -184,6 +184,39 @@ How it works (`.github/workflows/deploy-db.yml`):
 If the secret is missing, `deploy-db` fails with "Repository secret SUPABASE_DB_URL is not set"
 (the merge itself is unaffected — fix the secret, then **Run workflow**).
 
+## Test builds (EAS): installable app for testers
+
+Real builds of the app (no Expo Go, no computer needed), made by Expo's cloud build service.
+Config: `eas.json` (profiles `preview` = internal test builds, `production` = store builds),
+app ID `com.lockinstudy.app` (iOS + Android, still changeable until the first store upload),
+EAS project `@younes-segs-team/lock-in` (invite teammates in the Expo dashboard → team → Members).
+
+**One-time: set the build's environment variables** (Expo dashboard → project → Environment
+variables, or the CLI). They point the build at the **hosted** project, never a local one:
+
+```bash
+npx eas-cli env:set --name EXPO_PUBLIC_SUPABASE_URL --value https://<ref>.supabase.co --environment preview --visibility plaintext
+npx eas-cli env:set --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <publishable key> --environment preview --visibility plaintext
+npx eas-cli env:set --name EXPO_PUBLIC_SUPPORT_EMAIL --value <support email> --environment preview --visibility plaintext
+npx eas-cli env:set --name GOOGLE_MAPS_ANDROID_API_KEY --value <key> --environment preview --visibility sensitive
+```
+
+(Repeat with `--environment production` for store builds.)
+
+**Build:**
+
+```bash
+npx eas-cli build --profile preview --platform android   # APK: share the link, testers install it
+npx eas-cli build --profile preview --platform ios       # needs the paid Apple Developer account
+```
+
+- **Android:** free. When the build finishes, Expo gives an install link/QR. Testers open it on
+  their phone and install the APK (allow "install unknown apps" once).
+- **iPhone:** needs the Apple Developer Program ($99/yr). Register each tester's iPhone first
+  with `npx eas-cli device:create`, then build; or use TestFlight via a `production` build +
+  `npx eas-cli submit -p ios`.
+- Version numbers are managed by EAS (`appVersionSource: remote`, `autoIncrement` on production).
+
 ## Android builds: Google Maps key
 
 Only needed for **real Android builds** (EAS / Play Store). Expo Go and iOS (Apple Maps) need no
