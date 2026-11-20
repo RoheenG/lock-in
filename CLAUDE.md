@@ -94,7 +94,7 @@ src/
                        incomplete profiles resume onboarding at the first missing step)
     sign-in.tsx  verify-code.tsx  date-of-birth.tsx  age-blocked.tsx  terms.tsx
     about-you  your-classes  your-icon  your-photo     Onboarding (stage needsProfile)
-    (app)/             Signed-in app (Stack): settings, about, edit-profile (icon + photo + details), edit-classes, report, blocked-users…
+    (app)/             Signed-in app (Stack): settings (sections from features/settings), about, edit-profile (icon + photo + details), edit-classes, report, blocked-users…
       (tabs)/          Tab bar: map.tsx, lock-in.tsx, friends.tsx, me.tsx
   components/ui/       Shared, small, theme-only components (AppText, Button, TextField…)
   features/<name>/     One folder per feature: api.ts (Supabase calls), hooks, components
@@ -105,6 +105,7 @@ src/
     onboarding/        name, program, year, classes, icon step → (photo step) complete_onboarding()
     lockin/            start/end lock-in, buildings, campus activity (map) + Realtime
     me/                Me tab: own profile card + "Complete your profile" banner
+    settings/          Settings screen sections (SettingsSection, AccountSection, …)
     stats/             lock-in stats + streaks (get_my_stats / get_user_stats)
     friends/           Friends tab: search, requests, list, FriendshipButton, PersonRow (B2 RPCs)
     profile/           someone's profile: get_user_profile, photo (friends only), mutuals, stats
