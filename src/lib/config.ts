@@ -16,4 +16,6 @@ export const config = {
 export const env = {
   supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL ?? '',
   supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '',
+  /** Where "Report a bug" sends email. Set EXPO_PUBLIC_SUPPORT_EMAIL; the fallback is a placeholder. */
+  supportEmail: process.env.EXPO_PUBLIC_SUPPORT_EMAIL || 'support@example.com',
 };

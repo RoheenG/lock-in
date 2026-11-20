@@ -317,7 +317,6 @@
     "account": "Account",
     "email": "Email",
     "terms": "Terms",
-    "about": "About & credits",
     "creditsIcons": "Icons: original artwork made for Lock In.",
     "creditsFont": "Font: Nunito by The Nunito Project Authors, SIL Open Font License 1.1.",
     "deleteAccount": "Delete my account",
@@ -460,5 +459,67 @@
     "joinRequests": "Join requests",
     "comingSoon": "Coming soon",
     "hint": "Push notifications are coming. For now you'll see these inside the app as soon as they happen."
+  },
+  "support": {
+    "title": "Support",
+    "help": "Help & FAQ",
+    "reportBug": "Report a bug",
+    "rate": "Rate the app",
+    "bugSubject": "Lock In bug report",
+    "bugIntro": "What happened? What did you expect? (Screenshots help!)",
+    "noMailApp": "No mail app found. Email us at {{email}}."
+  },
+  "legal": {
+    "privacyPolicy": "Privacy Policy",
+    "licenses": "Licenses & credits",
+    "version": "Version",
+    "versionValue": "{{version}} ({{commit}})",
+    "privacyDraftNote": "Our full privacy policy is coming before launch. In short:",
+    "privacySummary": {
+      "collect": "• We store your university email, name, program, year, classes, icon, optional photo and your lock-in sessions.",
+      "location": "• We never use GPS. You pick a building and floor yourself.",
+      "photo": "• Your photo is only shown to you and your friends.",
+      "who": "• You control who sees you (Lock In visibility, Ghost mode, Privacy & safety settings).",
+      "delete": "• Delete your account any time in Settings → Account; your data and photos are removed."
+    },
+    "creditsMaps": "Maps: Apple Maps (iOS) and Google Maps (Android), under their providers' terms.",
+    "creditsOpenSource": "Built with open-source software (Expo, React Native, Supabase and more) under their own licenses (mostly MIT)."
+  },
+  "help": {
+    "more": "Still stuck? Settings → Support → Report a bug.",
+    "faq": {
+      "what": {
+        "q": "What is Lock In?",
+        "a": "Tap Lock In to show you're studying in a campus building and floor. Friends (and, if you choose, classmates in a course) can see it and join you."
+      },
+      "whoSees": {
+        "q": "Who can see where I'm studying?",
+        "a": "You pick each time: Just me, Friends only, or Friends + classmates (people in the course you chose). We never use GPS."
+      },
+      "photo": {
+        "q": "Who sees my photo?",
+        "a": "Only you and your friends. Everyone else sees your icon."
+      },
+      "ghost": {
+        "q": "What does Ghost mode do?",
+        "a": "It hides you everywhere and ends your current lock-in. While it's on, only a private Just me timer works. Turn it off in Settings → Privacy & safety."
+      },
+      "autoEnd": {
+        "q": "Why did my session end by itself?",
+        "a": "Sessions end automatically after the time you picked (at most 4 hours), so nobody shows up as studying when they've left."
+      },
+      "classmates": {
+        "q": "Why can't I pick Friends + classmates?",
+        "a": "It needs a course: pick one under Course first. Add your classes in Me → Edit profile."
+      },
+      "block": {
+        "q": "How do I block or report someone?",
+        "a": "Open their profile and tap the ••• menu. Blocked people can't see or contact you. Unblock in Settings → Privacy & safety → Blocked users."
+      },
+      "delete": {
+        "q": "How do I delete my account?",
+        "a": "Settings → Account → Delete my account. It permanently removes your profile, photo, friends and history."
+      }
+    }
   }
 }
