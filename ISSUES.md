@@ -41,6 +41,11 @@ How to use this file (humans and Claude):
 | H6  | BE   | Drop the unused `profiles.avatar` column      | H5         | RoheenG    | —                              | Todo      |
 | H7  | Both | 8 more icons (24) + evenly spaced picker      | H5         | RoheenG    | `feat/H7-more-icons`           | Done      |
 | H8  | Both | Lock In visibility UX + remember last choice  | H5         | RoheenG    | `feat/H8-lockin-visibility-ux` | In review |
+| S1  | FE   | Settings: Account section                     | —          | RoheenG    | `feat/S1-settings-account`     | In review |
+| S2  | Both | Settings: Privacy & safety (server-enforced)  | S1         | RoheenG    | —                              | Todo      |
+| S3  | FE   | Settings: Notifications (placeholders)        | S1         | RoheenG    | —                              | Todo      |
+| S4  | FE   | Settings: App — language (fr) + appearance    | S1         | RoheenG    | —                              | Todo      |
+| S5  | FE   | Settings: Support + Legal                     | S1         | RoheenG    | —                              | Todo      |
 
 **Split (vertical slices = fewer conflicts):**
 

@@ -22,7 +22,8 @@ export function ListRow({ label, icon, onPress, tone = 'default', detail }: List
   const color = tone === 'danger' ? colors.danger : colors.text;
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={onPress ? 'button' : 'text'}
+      disabled={!onPress}
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
@@ -30,7 +31,11 @@ export function ListRow({ label, icon, onPress, tone = 'default', detail }: List
       <AppText variant="subtitle" tone={tone === 'danger' ? 'danger' : 'default'} style={styles.label}>
         {label}
       </AppText>
-      {detail ? <AppText tone="muted">{detail}</AppText> : null}
+      {detail ? (
+        <AppText tone="muted" numberOfLines={1} style={styles.detail}>
+          {detail}
+        </AppText>
+      ) : null}
       {onPress ? <Ionicons name="chevron-forward" size={fontSizes.md} color={colors.textMuted} /> : null}
     </Pressable>
   );
@@ -52,4 +57,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 56 },
   pressed: { opacity: 0.6 },
   label: { flex: 1 },
+  detail: { flexShrink: 1, maxWidth: '60%' },
 });
