@@ -54,6 +54,7 @@
     "db:test": "supabase test db",
     "test:auth": "node --test tests/auth/auth.test.mjs",
     "db:types": "supabase gen types typescript --schema public > src/types/database.ts && prettier --write src/types/database.ts",
+    "legal:export": "node scripts/export-legal.mjs && prettier --write legal",
     "db:dev-accounts": "docker exec -i supabase_db_lock-in psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q < supabase/dev-accounts.sql",
     "db:new": "supabase migration new",
     "check:deps": "node scripts/check-deps.mjs"

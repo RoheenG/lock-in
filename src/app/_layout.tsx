@@ -81,6 +81,10 @@ function RootNavigator() {
       </Stack.Protected>
       <Stack.Screen name="index" />
       <Stack.Screen name="terms" options={{ presentation: 'modal', headerShown: true, title: t('terms.title') }} />
+      <Stack.Screen
+        name="privacy"
+        options={{ presentation: 'modal', headerShown: true, title: t('legal.privacyPolicy') }}
+      />
     </Stack>
   );
 }

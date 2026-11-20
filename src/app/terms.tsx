@@ -1,13 +1,11 @@
-import { useTranslation } from 'react-i18next';
+import { Screen } from '@/components/ui';
+import { LegalDocument } from '@/features/legal/LegalDocument';
 
-import { AppText, Screen } from '@/components/ui';
-
-// TODO(legal): replace the draft text in src/i18n/locales/en.json → terms.body before launch.
+/** Terms of Use (modal; reachable before sign-up). Text: en.json → legalDocs.terms. */
 export default function TermsScreen() {
-  const { t } = useTranslation();
   return (
-    <Screen>
-      <AppText>{t('terms.body')}</AppText>
+    <Screen centered={false}>
+      <LegalDocument doc="terms" showTitle={false} />
     </Screen>
   );
 }
