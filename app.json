@@ -29,6 +29,14 @@
       "expo-font",
       "expo-localization",
       [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://sentry.io/",
+          "organization": "younes-seg",
+          "project": "lock-in"
+        }
+      ],
+      [
         "expo-image-picker",
         {
           "photosPermission": "Lock In uses your photo library so you can pick a profile photo. Only your friends see it.",

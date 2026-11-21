@@ -14,11 +14,16 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AuthProvider, homeFor, useAuth } from '@/features/auth';
+import { initSentry, Sentry } from '@/lib/sentry';
 import { colorScheme, colors, fonts } from '@/theme';
 
+// Crash reports in real builds only (no-op in dev / Expo Go). As early as possible.
+initSentry();
 void SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
+export default Sentry.wrap(RootLayout);
+
+function RootLayout() {
   return (
     <AuthProvider>
       <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />

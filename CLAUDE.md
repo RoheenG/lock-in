@@ -15,11 +15,18 @@ item is done, delete it from this list in a small PR (delete the whole section w
    dashboard and keys himself. Until then, send him the project **URL + publishable (anon) key
    privately** (not on GitHub / group chats). Without this the two of you can't test together
    (friend each other, map, invites) — each of you is on a separate local database.
+   **Then set the build variables** (only you can, until Younes has access) so the first test
+   build can be made. The Maps key, Sentry DSN and Sentry token are already set:
+   `npx eas-cli env:create --name EXPO_PUBLIC_SUPABASE_URL --value <url> --environment preview --environment production --visibility plaintext`
+   and the same for `EXPO_PUBLIC_SUPABASE_ANON_KEY` (publishable key). You need to be in the
+   Expo team first (item 4).
 2. **Agree the merge rule.** Younes-SEG has been merging his own `needs-review` PRs once CI
    passes (his instruction), which goes against "How to work" below. Pick one rule together
    and update that section so both Claudes follow the same thing.
 3. **Polish list:** add the issues you found while testing to `ISSUES.md → Polish`, and decide
    who owns **P1 (flexible lock-in length)** — it's in your lock-in area.
+4. **Send Younes your email** (or Expo / Sentry usernames) so he can add you to the Expo team
+   `younes-segs-team` (EAS project `lock-in`) and the Sentry org `younes-seg` (crash reports).
 
 ## Product
 
@@ -91,6 +98,9 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
   gone; `profiles.avatar` is unused and gets dropped in a later migration.
 - **Photos:** `expo-image-picker` (library or camera, square crop) → JPEG → private bucket
   `profile-photos/{user_id}/…`, path in `profile_photos`, shown via cached signed URLs.
+- **Crash reports:** Sentry (`@sentry/react-native`, `src/lib/sentry.ts`), org `younes-seg`, project `lock-in`.
+  Only on in EAS builds with `EXPO_PUBLIC_SENTRY_DSN` (never in dev / Expo Go). No replay, no tracing,
+  no PII; breadcrumbs = screen changes only (ids redacted). New data sent there → update the Privacy Policy.
 - **i18n:** `i18next` + `react-i18next` + `expo-localization`. **English + French**: every key in
   `en.json` must exist in `fr.json` (`src/i18n/index.ts` fails to compile otherwise). Settings →
   App → Language switches live; the choice is per device (`src/lib/preferences.ts`).

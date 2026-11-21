@@ -527,7 +527,7 @@
     "restartToApply": "Close and reopen Lock In to see the new look."
   },
   "legalDocs": {
-    "updated": "Last updated: November 20, 2026",
+    "updated": "Last updated: November 21, 2026",
     "contactLine": "Questions? Email us at {{email}}.",
     "terms": {
       "title": "Terms of Use",
@@ -590,7 +590,7 @@
       "intro": "This explains what Lock In collects, why, who can see it, and how to delete it. We wrote it in plain language on purpose.",
       "collect": {
         "title": "1. What we collect",
-        "body": "• Account: your university email, and your password if you choose to set one (stored only in scrambled, \"hashed\" form).\n• Age check: your date of birth, kept private and used only to confirm you're 18+. If you're under 18 we don't keep your date of birth; we keep a scrambled version of your email so the account can't be recreated.\n• Profile: your name, program, year of study, classes, chosen icon and, if you add one, a profile photo.\n• Lock-ins: the building and floor you pick, and optionally the course and study vibe, who can see it, and when it started and ended.\n• Social: your friends, friend requests, invites and join requests, and the people you block.\n• Safety: reports you send, and reports made about you.\n• Settings: your privacy choices (like Ghost mode and who can find you).\n• Technical: sign-in tokens saved on your phone, and basic server logs (like IP address and time) kept for security."
+        "body": "• Account: your university email, and your password if you choose to set one (stored only in scrambled, \"hashed\" form).\n• Age check: your date of birth, kept private and used only to confirm you're 18+. If you're under 18 we don't keep your date of birth; we keep a scrambled version of your email so the account can't be recreated.\n• Profile: your name, program, year of study, classes, chosen icon and, if you add one, a profile photo.\n• Lock-ins: the building and floor you pick, and optionally the course and study vibe, who can see it, and when it started and ended.\n• Social: your friends, friend requests, invites and join requests, and the people you block.\n• Safety: reports you send, and reports made about you.\n• Settings: your privacy choices (like Ghost mode and who can find you).\n• Technical: sign-in tokens saved on your phone, basic server logs (like IP address and time) kept for security, and crash reports when the app breaks (what went wrong, which screen, device model, operating system and app version)."
       },
       "notCollect": {
         "title": "2. What we don't collect",
@@ -606,7 +606,7 @@
       },
       "providers": {
         "title": "5. Services we use",
-        "body": "We use a few trusted providers to run the app, and they only process data for us:\n• Supabase: stores the app's data and photos and handles sign-in.\n• Resend: sends your sign-in code emails.\n• Apple Maps (iPhone) and Google Maps (Android): draw the campus map. We don't send them your location.\nYour data may be stored or processed outside Canada (for example in the United States) by these providers."
+        "body": "We use a few trusted providers to run the app, and they only process data for us:\n• Supabase: stores the app's data and photos and handles sign-in.\n• Resend: sends your sign-in code emails.\n• Sentry: receives crash and error reports so we can fix bugs. We don't send it your name, email, photo, location or what you type, and we don't record your screen.\n• Apple Maps (iPhone) and Google Maps (Android): draw the campus map. We don't send them your location.\nYour data may be stored or processed outside Canada (for example in the United States) by these providers."
       },
       "retention": {
         "title": "6. How long we keep it",

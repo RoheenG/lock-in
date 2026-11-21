@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: November 20, 2026_
+_Last updated: November 21, 2026_
 
 > Generated from `src/i18n/locales/en.json` by `npm run legal:export`. Edit the JSON, not this file.
 
@@ -22,7 +22,7 @@ This explains what Lock In collects, why, who can see it, and how to delete it. 
 
 - Settings: your privacy choices (like Ghost mode and who can find you).
 
-- Technical: sign-in tokens saved on your phone, and basic server logs (like IP address and time) kept for security.
+- Technical: sign-in tokens saved on your phone, basic server logs (like IP address and time) kept for security, and crash reports when the app breaks (what went wrong, which screen, device model, operating system and app version).
 
 ## 2. What we don't collect
 
@@ -59,6 +59,8 @@ We use a few trusted providers to run the app, and they only process data for us
 - Supabase: stores the app's data and photos and handles sign-in.
 
 - Resend: sends your sign-in code emails.
+
+- Sentry: receives crash and error reports so we can fix bugs. We don't send it your name, email, photo, location or what you type, and we don't record your screen.
 
 - Apple Maps (iPhone) and Google Maps (Android): draw the campus map. We don't send them your location.
   Your data may be stored or processed outside Canada (for example in the United States) by these providers.
