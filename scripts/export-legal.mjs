@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const docs = JSON.parse(readFileSync(join(root, 'src/i18n/locales/en.json'), 'utf8')).legalDocs;
-const email = process.env.EXPO_PUBLIC_SUPPORT_EMAIL || '[support email — set before launch]';
+const email = process.env.EXPO_PUBLIC_SUPPORT_EMAIL || 'studdleapp+support@gmail.com';
 
 // Section order: the keys after title/intro, in the order they appear in en.json.
 function toMarkdown(doc) {

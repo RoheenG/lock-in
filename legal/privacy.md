@@ -85,4 +85,4 @@ Lock In is only for people 18 and older. If we learn that an account belongs to 
 
 If we change this policy in an important way, we'll tell you in the app before it applies.
 
-Questions? Email us at [support email — set before launch].
+Questions? Email us at studdleapp+support@gmail.com.
