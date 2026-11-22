@@ -16,5 +16,10 @@ select ok((select abs(m.latitude - u.latitude) < 0.0010 and abs(m.longitude - u.
   'Morisset is within ~100 m of UCU');
 select is((select count(*)::int from public.buildings where cardinality(floors) = 0), 0, 'every building has floors');
 
+-- S6 / H6
+select is((select count(*)::int from public.buildings where name_fr is null), 0, 'every uOttawa building has a French name');
+select is((select name_fr from public.buildings where short_name = 'MRT'), 'Bibliothèque Morisset', 'French name for Morisset');
+select hasnt_column('public', 'profiles', 'avatar', 'the old avatar JSON column is gone (H6)');
+
 select * from finish();
 rollback;

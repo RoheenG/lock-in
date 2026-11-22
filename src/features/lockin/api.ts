@@ -1,5 +1,6 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 
+import i18n from '@/i18n';
 import { supabase } from '@/lib/supabase';
 import type { Database } from '@/types/database';
 
@@ -129,11 +130,15 @@ export async function fetchMyCourses(userId: string): Promise<MyCourse[]> {
     .sort((a, b) => a.displayCode.localeCompare(b.displayCode));
 }
 
-/** Campus buildings for my school (pins + building/floor pickers). */
+/**
+ * Campus buildings for my school (pins + building/floor pickers). `name` comes back in the
+ * app's language: the French name (`name_fr`) when the app is in French and one exists.
+ */
 export async function fetchBuildings(): Promise<Building[]> {
   const { data, error } = await supabase.from('buildings').select('*').order('sort_order');
   if (error) throw error;
-  return data;
+  const french = i18n.language === 'fr';
+  return data.map((b) => ({ ...b, name: (french && b.name_fr) || b.name }));
 }
 
 /**

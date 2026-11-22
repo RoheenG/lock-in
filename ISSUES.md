@@ -30,7 +30,7 @@ How to use this file (humans and Claude):
 | F6  | FE   | Block + report UI                             | B5, F4     | Younes-SEG | `feat/F6-block-report`           | Done      |
 | F7  | FE   | Friends screen + user profile screen          | B2, F6     | Younes-SEG | `feat/F7-friends-profile`        | Done      |
 | F8  | FE   | Map + building sheet (live)                   | B1, F3, F6 | RoheenG    | `feat/F8-map`                    | Done      |
-| F9  | FE   | Invites screen + in-app alerts                | B3, F7     | Younes-SEG | `feat/F9-invites`                | In review |
+| F9  | FE   | Invites screen + in-app alerts                | B3, F7     | Younes-SEG | `feat/F9-invites`                | Done      |
 | F10 | FE   | Stats screen + profile stats                  | B4         | RoheenG    | `feat/F10-stats-screen`          | Done      |
 | R1  | BE   | Google Maps API key for Android builds        | F8         | RoheenG    | `feat/R1-google-maps-key`        | Done      |
 | H1  | BE   | Sign-up email trigger (hook broke on hosted)  | —          | RoheenG    | `fix/domain-trigger`             | Done      |
@@ -38,15 +38,15 @@ How to use this file (humans and Claude):
 | H3  | FE   | Clear login: password / code, reset, tests    | #32        | RoheenG    | `feat/clear-login`               | Done      |
 | H4  | FE   | Welcome (Log in / Sign up) + build stamp      | H3         | RoheenG    | `feat/welcome-login`             | Done      |
 | H5  | Both | Public icon + friends-only photo, default vis | H4         | RoheenG    | `feat/H5-icons-photos`           | Done      |
-| H6  | BE   | Drop the unused `profiles.avatar` column      | H5         | RoheenG    | —                                | Todo      |
+| H6  | BE   | Drop the unused `profiles.avatar` column      | H5         | RoheenG    | `feat/H6-S6-cleanup`             | In review |
 | H7  | Both | 8 more icons (24) + evenly spaced picker      | H5         | RoheenG    | `feat/H7-more-icons`             | Done      |
-| H8  | Both | Lock In visibility UX + remember last choice  | H5         | RoheenG    | `feat/H8-lockin-visibility-ux`   | In review |
+| H8  | Both | Lock In visibility UX + remember last choice  | H5         | RoheenG    | `feat/H8-lockin-visibility-ux`   | Done      |
 | S1  | FE   | Settings: Account section                     | —          | RoheenG    | `feat/S1-settings-account`       | Done      |
 | S2  | Both | Settings: Privacy & safety (server-enforced)  | S1         | RoheenG    | `feat/S2-settings-privacy`       | Done      |
 | S3  | FE   | Settings: Notifications (placeholders)        | S1         | RoheenG    | `feat/S3-settings-notifications` | Done      |
-| S4  | FE   | Settings: App — language (fr) + appearance    | S1         | RoheenG    | `feat/S4-settings-app`           | In review |
-| S5  | FE   | Settings: Support + Legal                     | S1         | RoheenG    | `feat/S5-settings-support-legal` | In review |
-| S6  | BE   | French building names (buildings.name_fr)     | S4         | RoheenG    | —                                | Todo      |
+| S4  | FE   | Settings: App — language (fr) + appearance    | S1         | RoheenG    | `feat/S4-settings-app`           | Done      |
+| S5  | FE   | Settings: Support + Legal                     | S1         | RoheenG    | `feat/S5-settings-support-legal` | Done      |
+| S6  | BE   | French building names (buildings.name_fr)     | S4         | RoheenG    | `feat/H6-S6-cleanup`             | In review |
 | L1  | —    | Real Privacy Policy + support email (launch)  | S5         | RoheenG    | —                                | Todo      |
 
 **Split (vertical slices = fewer conflicts):**
@@ -302,6 +302,11 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   into the profile screen.
 
 ## Notes between devs
+
+- **H6 + S6 (RoheenG):** `profiles.avatar` is dropped. `buildings.name_fr` holds French names;
+  `fetchBuildings()` returns `name` in the app's language. When you add a building, add its
+  `name_fr` in the same migration. Invites still show the English building name (from
+  `get_my_invites`): small follow-up if it matters.
 
 - **S4 (RoheenG): French + dark mode.** Younes-SEG, when you add a string to `en.json`, add the
   same key to `fr.json` too (it won't compile otherwise). For colours, use `colors.primaryText`

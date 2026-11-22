@@ -76,6 +76,7 @@ export type Database = {
           latitude: number;
           longitude: number;
           name: string;
+          name_fr: string | null;
           needs_verification: boolean;
           school_id: string;
           short_name: string;
@@ -88,6 +89,7 @@ export type Database = {
           latitude: number;
           longitude: number;
           name: string;
+          name_fr?: string | null;
           needs_verification?: boolean;
           school_id: string;
           short_name: string;
@@ -99,6 +101,7 @@ export type Database = {
           latitude?: number;
           longitude?: number;
           name?: string;
+          name_fr?: string | null;
           needs_verification?: boolean;
           school_id?: string;
           short_name?: string;
@@ -376,7 +379,6 @@ export type Database = {
       profiles: {
         Row: {
           age_blocked_at: string | null;
-          avatar: NonNullable<Json>;
           created_at: string;
           display_name: string | null;
           icon: string | null;
@@ -392,7 +394,6 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           age_blocked_at?: string | null;
-          avatar?: NonNullable<Json>;
           created_at?: string;
           display_name?: string | null;
           icon?: string | null;
@@ -407,7 +408,6 @@ export type Database = {
         };
         Update: {
           age_blocked_at?: string | null;
-          avatar?: NonNullable<Json>;
           created_at?: string;
           display_name?: string | null;
           icon?: string | null;
