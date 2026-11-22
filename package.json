@@ -34,8 +34,11 @@
   },
   "devDependencies": {
     "@expo/metro-runtime": "~58.0.17",
+    "@types/jest": "30.0.0",
     "@types/node": "^22.20.5",
     "@types/react": "~19.3.0",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.15",
     "prettier": "^3.10.1",
     "react-native-web": "^0.21.4",
     "supabase": "^3.2.0",
@@ -59,11 +62,28 @@
     "legal:export": "node scripts/export-legal.mjs && prettier --write legal",
     "db:dev-accounts": "docker exec -i supabase_db_lock-in psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q < supabase/dev-accounts.sql",
     "db:new": "supabase migration new",
-    "check:deps": "node scripts/check-deps.mjs"
+    "check:deps": "node scripts/check-deps.mjs",
+    "test": "jest"
   },
   "private": true,
   "allowScripts": {
     "@sentry/cli@2.58.6": true,
-    "@sentry/cli@3.8.0": true
+    "@sentry/cli@3.8.0": true,
+    "@parcel/watcher": false
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "roots": [
+      "<rootDir>/__tests__"
+    ],
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1"
+    },
+    "transformIgnorePatterns": [
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|standard-navigation|@sentry/.*|native-base|react-native-svg|@supabase/.*)"
+    ],
+    "setupFiles": [
+      "<rootDir>/jest.setup.ts"
+    ]
   }
 }

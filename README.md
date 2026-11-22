@@ -301,17 +301,18 @@ Commit the migration and the regenerated `src/types/database.ts` together.
 
 ## Scripts
 
-| Command                   | What it does                                                       |
-| ------------------------- | ------------------------------------------------------------------ |
-| `npm start`               | Expo dev server                                                    |
-| `npm run web`             | Quick browser preview (no maps / Alerts)                           |
-| `npm run check`           | Typecheck + dependency check + formatting                          |
-| `npm run check:deps`      | Imported packages are declared + installed                         |
-| `npm run format`          | Format everything with Prettier                                    |
-| `npm run db:start/stop`   | Start/stop local Supabase                                          |
-| `npm run db:reset`        | Re-apply migrations + seed locally                                 |
-| `npm run db:new <name>`   | Create a migration file                                            |
-| `npm run db:test`         | Run the database (RLS/RPC) tests                                   |
-| `npm run db:types`        | Regenerate TypeScript types from the local DB                      |
-| `npm run db:dev-accounts` | Add fake classmates (Ana, Bob, Cy, Dee) to the local DB            |
-| `npm run legal:export`    | Regenerate `legal/terms.md` + `legal/privacy.md` from the app text |
+| Command                   | What it does                                                            |
+| ------------------------- | ----------------------------------------------------------------------- |
+| `npm start`               | Expo dev server                                                         |
+| `npm run web`             | Quick browser preview (no maps / Alerts)                                |
+| `npm run check`           | Typecheck + dependency check + formatting                               |
+| `npm run check:deps`      | Imported packages are declared + installed                              |
+| `npm run format`          | Format everything with Prettier                                         |
+| `npm run db:start/stop`   | Start/stop local Supabase                                               |
+| `npm run db:reset`        | Re-apply migrations + seed locally                                      |
+| `npm run db:new <name>`   | Create a migration file                                                 |
+| `npm run db:test`         | Run the database (RLS/RPC) tests                                        |
+| `npm run db:types`        | Regenerate TypeScript types from the local DB                           |
+| `npm run db:dev-accounts` | Add fake classmates (Ana, Bob, Cy, Dee) to the local DB                 |
+| `npm test`                | App unit tests (jest-expo): hard rules, helpers, English/French in sync |
+| `npm run legal:export`    | Regenerate `legal/terms.md` + `legal/privacy.md` from the app text      |

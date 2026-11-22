@@ -182,6 +182,8 @@ supabase/
 - **New package?** Install it (`npx expo install …`) so it lands in `package.json` +
   `package-lock.json` — never rely on something that only happens to be in `node_modules`.
   `npm run check:deps` (in CI) fails otherwise.
+- **Tests:** new pure logic (rules, parsing, formatting) gets a test in `__tests__/*-test.ts`; new
+  user-facing text needs an English AND French string (`npm test` fails otherwise).
 - Accessibility: buttons have `accessibilityRole`, inputs have labels.
 
 ## Commands
@@ -198,6 +200,7 @@ npm run db:new <name>  # new migration file
 npm run db:test        # pgTAP tests in supabase/tests (needs local Supabase / `npx supabase db start`)
 npm run test:auth      # sign-up / log-in / password tests in tests/auth (needs full `npx supabase start`)
 npm run db:types       # regenerate src/types/database.ts from the local DB
+npm test               # app unit tests (jest-expo, __tests__/*-test.ts): hard rules, helpers, EN/FR parity
 npm run legal:export   # regenerate legal/terms.md + legal/privacy.md from en.json (legalDocs)
 npm run db:dev-accounts # fake classmates for local testing (supabase/dev-accounts.sql; NOT in seed.sql — CI tests need an empty DB)
 ```
