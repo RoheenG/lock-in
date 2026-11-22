@@ -1,4 +1,4 @@
-# Lock In
+# Studdle
 
 A campus study app for university students (starting with uOttawa). Tap **Lock In** to show
 you're studying in a building + floor; friends and classmates can see it and join you.
@@ -106,14 +106,14 @@ transaction blocks` and broke sign-in.
    | Password | your **Resend API key** (keep it only in the dashboard) |
    | Sender   | an address on a domain verified in Resend               |
 
-5. **Email templates (6-digit code, no links).** Lock In signs people in with a code typed in
+5. **Email templates (6-digit code, no links).** Studdle signs people in with a code typed in
    the app, so **both** templates must show `{{ .Token }}` — new accounts get "Confirm sign up",
    returning users get "Magic Link". In **Authentication → Emails → Templates**:
 
    | Dashboard template  | Subject                       | Paste the whole file                     |
    | ------------------- | ----------------------------- | ---------------------------------------- |
-   | **Confirm sign up** | `Your Lock In code: welcome!` | `supabase/templates/confirm_signup.html` |
-   | **Magic Link**      | `Your Lock In sign-in code`   | `supabase/templates/magic_link.html`     |
+   | **Confirm sign up** | `Your Studdle code: welcome!` | `supabase/templates/confirm_signup.html` |
+   | **Magic Link**      | `Your Studdle sign-in code`   | `supabase/templates/magic_link.html`     |
 
    For each: open it → set the subject → switch the body to the source view → delete
    everything → paste the file → **Save**.

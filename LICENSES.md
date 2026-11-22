@@ -7,7 +7,7 @@ licenses (mostly MIT); list them here only if they ship design assets.
 ## Public icons (24 preset icons)
 
 - Files: `src/features/icon/art.tsx` (+ colours in `src/theme/iconArt.ts`).
-- **Original artwork made for Lock In** (drawn in code with `react-native-svg` shapes, 2026-11-20; 8 more added in H7).
+- **Original artwork made for Studdle** (drawn in code with `react-native-svg` shapes, 2026-11-20; 8 more added in H7).
   No third-party art, fonts or icon sets were used or traced. The project owns it, so
   **commercial use is allowed**, no attribution needed (credited as "original artwork" in About).
 - Future icon packs: record each pack's source + exact license line here before adding it.

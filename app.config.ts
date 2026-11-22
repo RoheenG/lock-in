@@ -51,7 +51,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 
   return {
     ...config,
-    name: config.name ?? 'Lock In',
+    name: config.name ?? 'Studdle',
     slug: config.slug ?? 'lock-in',
     extra: { ...config.extra, build: buildStamp() },
     android: {
