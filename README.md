@@ -206,7 +206,9 @@ npx eas-cli env:set --name GOOGLE_MAPS_ANDROID_API_KEY --value <key> --environme
 **Status (2026-11-21):** already set for `preview` + `production`: `GOOGLE_MAPS_ANDROID_API_KEY`
 (Google Cloud project `lock-in-515423`, key restricted to Maps SDK for Android),
 `EXPO_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN` (secret; uploads source maps so crash reports show real
-file/line). **Still missing:** `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_SUPPORT_EMAIL`.
+file/line). npm 12+ blocks package install scripts unless approved: `package.json → allowScripts` approves
+`@sentry/cli` (its postinstall downloads the source-map uploader). After upgrading Sentry, run
+`npm install-scripts ls` and `npm install-scripts approve @sentry/cli`. **Still missing:** `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_SUPPORT_EMAIL`.
 
 **Build:**
 

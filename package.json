@@ -61,5 +61,9 @@
     "db:new": "supabase migration new",
     "check:deps": "node scripts/check-deps.mjs"
   },
-  "private": true
+  "private": true,
+  "allowScripts": {
+    "@sentry/cli@2.58.6": true,
+    "@sentry/cli@3.8.0": true
+  }
 }
