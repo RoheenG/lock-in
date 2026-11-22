@@ -41,12 +41,12 @@ export function initSentry(): void {
   });
 }
 
-/** User / session ids (UUIDs) in routes like /profile/<id> → /profile/[id]. */
-function redactIds(text: string): string {
+/** User / session ids (UUIDs) in routes like /profile/<id> → /profile/[id]. Exported for tests. */
+export function redactIds(text: string): string {
   return text.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '[id]');
 }
 
-function redactEmails(text: string): string {
+export function redactEmails(text: string): string {
   return text.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]');
 }
 

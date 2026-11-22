@@ -18,3 +18,5 @@ jobs:
       - name: Every imported package is declared in package.json
         run: npm run check:deps
       - run: npm run check
+      - name: App unit tests (jest, __tests__/)
+        run: npm test -- --ci
