@@ -9,6 +9,9 @@ export const config = {
   minAge: 18,
   /** Session lengths the user can pick. The server caps every session at 4 h. */
   sessionLengthOptionsMinutes: [60, 120, 180, 240] as const,
+  /** Custom length: 15 min to 4 h in 15-minute steps (the server checks the same rule). */
+  customLengthStepMinutes: 15,
+  customLengthMinMinutes: 15,
   maxSessionMinutes: 240,
   otpLength: 6,
 } as const;

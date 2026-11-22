@@ -361,7 +361,7 @@
     "autoEnded": "Ta dernière session s'est terminée automatiquement. Beau travail!",
     "errors": {
       "not_allowed": "Termine ton profil avant de commencer une session.",
-      "invalid_session_length": "Choisis 1, 2, 3 ou 4 heures.",
+      "invalid_session_length": "Choisis une durée entre 15 minutes et 4 heures.",
       "invalid_visibility": "Choisis qui peut te voir.",
       "classmates_needs_course": "Choisis un cours pour partager avec tes camarades.",
       "not_enrolled_in_course": "Tu n'es plus dans ce cours. Choisis-en un autre.",
@@ -372,7 +372,14 @@
     },
     "finishProfile": "Termine ton profil →",
     "thisCourse": "ce cours",
-    "pickCourseForClassmates": "Choisis un cours ci-dessus pour partager avec tes camarades"
+    "pickCourseForClassmates": "Choisis un cours ci-dessus pour partager avec tes camarades",
+    "untilStop": "Jusqu'à ce que j'arrête",
+    "custom": "Personnalisé",
+    "lessTime": "15 minutes de moins",
+    "moreTime": "15 minutes de plus",
+    "untilStopHint": "Se termine quand tu touches Terminer, ou automatiquement après 4 h.",
+    "fixedLengthHint": "Se termine automatiquement. Tu peux quand même l'arrêter plus tôt.",
+    "untilStopEndsAt": "Se termine quand tu touches Terminer · automatiquement à {{time}} au plus tard"
   },
   "stats": {
     "title": "Statistiques",

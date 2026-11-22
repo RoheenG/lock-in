@@ -16,7 +16,9 @@ select tests.as_user('newbie');
 select throws_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', 60, 'friends') $$, 'not_allowed',
   'a not-onboarded user cannot lock in');
 select tests.as_user('ana');
-select throws_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', 90, 'friends') $$, 'invalid_session_length', '90 min is not an option');
+select throws_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', 50, 'friends') $$, 'invalid_session_length', 'lengths go in 15-minute steps (50 min refused)');
+select throws_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', 0, 'friends') $$, 'invalid_session_length', 'zero minutes is refused');
+select throws_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', -15, 'friends') $$, 'invalid_session_length', 'negative is refused');
 select throws_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', 300, 'friends') $$, 'invalid_session_length', 'longer than 4 h is refused');
 select throws_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', 60, 'classmates') $$, 'classmates_needs_course', 'classmates needs a course');
 select throws_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', 60, 'friends', (select id from public.courses where code = 'CSI2110')) $$,
@@ -26,6 +28,16 @@ select throws_ok($$ select public.start_lock_in(pg_temp.mrt(), '99', 60, 'friend
 select lives_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', 120, 'friends') $$, 'a valid session starts');
 select is((select round(extract(epoch from expires_at - started_at) / 60)::int from public.lock_in_sessions
            where user_id = auth.uid() and ended_at is null), 120, 'expires exactly after the chosen length');
+-- P1: custom lengths and "until I stop"
+select lives_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', 15, 'friends') $$, 'custom: 15 min works');
+select lives_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', 90, 'friends') $$, 'custom: 90 min works');
+select is((select round(extract(epoch from expires_at - started_at) / 60)::int from public.lock_in_sessions
+           where user_id = auth.uid() and ended_at is null), 90, 'custom length sets the expiry');
+select lives_ok($$ select public.start_lock_in(pg_temp.mrt(), '2', null, 'friends') $$, '"until I stop" (no length) works');
+select is((select planned_minutes from public.lock_in_sessions where user_id = auth.uid() and ended_at is null), null,
+  '"until I stop" stores no planned length');
+select is((select round(extract(epoch from expires_at - started_at) / 60)::int from public.lock_in_sessions
+           where user_id = auth.uid() and ended_at is null), 240, '"until I stop" still auto-expires at the 4 h cap (hard rule 4)');
 select lives_ok($$ select public.start_lock_in(pg_temp.mrt(), '3', 240, 'private') $$, 'starting again works');
 select is((select count(*)::int from public.lock_in_sessions where user_id = auth.uid() and ended_at is null), 1,
   'starting again closes the previous session (only one open)');

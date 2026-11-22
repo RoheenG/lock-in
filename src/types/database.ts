@@ -199,7 +199,7 @@ export type Database = {
           floor: string;
           id: string;
           note_type: Database['public']['Enums']['session_note_type'] | null;
-          planned_minutes: number;
+          planned_minutes: number | null;
           started_at: string;
           user_id: string;
           visibility: Database['public']['Enums']['session_visibility'];
@@ -213,7 +213,7 @@ export type Database = {
           floor: string;
           id?: string;
           note_type?: Database['public']['Enums']['session_note_type'] | null;
-          planned_minutes: number;
+          planned_minutes?: number | null;
           started_at?: string;
           user_id: string;
           visibility?: Database['public']['Enums']['session_visibility'];
@@ -226,7 +226,7 @@ export type Database = {
           floor?: string;
           id?: string;
           note_type?: Database['public']['Enums']['session_note_type'] | null;
-          planned_minutes?: number;
+          planned_minutes?: number | null;
           started_at?: string;
           user_id?: string;
           visibility?: Database['public']['Enums']['session_visibility'];
@@ -745,7 +745,7 @@ export type Database = {
           floor: string;
           id: string;
           note_type: Database['public']['Enums']['session_note_type'] | null;
-          planned_minutes: number;
+          planned_minutes: number | null;
           started_at: string;
           user_id: string;
           visibility: Database['public']['Enums']['session_visibility'];
@@ -998,7 +998,7 @@ export type Database = {
           floor: string;
           id: string;
           note_type: Database['public']['Enums']['session_note_type'] | null;
-          planned_minutes: number;
+          planned_minutes: number | null;
           started_at: string;
           user_id: string;
           visibility: Database['public']['Enums']['session_visibility'];

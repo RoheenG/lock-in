@@ -9,7 +9,8 @@ export type Building = Public['Tables']['buildings']['Row'];
 export type CampusActivityRow = Public['Views']['campus_activity']['Row'];
 export type SessionVisibility = Public['Enums']['session_visibility'];
 export type SessionNoteType = Public['Enums']['session_note_type'];
-export type SessionLengthMinutes = 60 | 120 | 180 | 240;
+/** Planned length in minutes (15–240, 15-minute steps), or null = "until I stop" (4 h cap). */
+export type SessionLength = number | null;
 
 /** Error codes raised by the lock-in RPCs (map them to i18n keys in the UI). */
 export type LockInErrorCode =
@@ -56,7 +57,7 @@ export function isSessionActive(
 export type StartLockInInput = {
   buildingId: string;
   floor: string;
-  minutes: SessionLengthMinutes;
+  minutes: SessionLength;
   visibility: SessionVisibility;
   courseId?: string | null;
   noteType?: SessionNoteType | null;
@@ -67,7 +68,8 @@ export async function startLockIn(input: StartLockInInput): Promise<LockInSessio
   const { data, error } = await supabase.rpc('start_lock_in', {
     p_building_id: input.buildingId,
     p_floor: input.floor,
-    p_planned_minutes: input.minutes,
+    // SQL accepts NULL (= until I stop); generated RPC arg types can't say "nullable".
+    p_planned_minutes: input.minutes as number,
     p_visibility: input.visibility,
     p_course_id: input.courseId ?? undefined,
     p_note_type: input.noteType ?? undefined,
@@ -97,19 +99,19 @@ export async function fetchMyActiveSession(userId: string): Promise<LockInSessio
 }
 
 /** What I chose last time (from my most recent lock-in), or null if I never locked in. */
-export type LastChoice = { visibility: SessionVisibility; courseId: string | null };
+export type LastChoice = { visibility: SessionVisibility; courseId: string | null; minutes: SessionLength };
 
 /** My most recent lock-in's visibility + course. The Lock In screen pre-selects them. */
 export async function fetchLastChoice(userId: string): Promise<LastChoice | null> {
   const { data, error } = await supabase
     .from('lock_in_sessions')
-    .select('visibility, course_id')
+    .select('visibility, course_id, planned_minutes')
     .eq('user_id', userId)
     .order('started_at', { ascending: false })
     .limit(1)
     .maybeSingle();
   if (error) throw error;
-  return data ? { visibility: data.visibility, courseId: data.course_id } : null;
+  return data ? { visibility: data.visibility, courseId: data.course_id, minutes: data.planned_minutes } : null;
 }
 
 export type MyCourse = { id: string; displayCode: string };

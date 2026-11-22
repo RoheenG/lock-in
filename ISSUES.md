@@ -402,9 +402,9 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 
 ## Polish (found while testing, do after F9)
 
-| ID  | Area    | What                                                  | Reported by | Owner | Status |
-| --- | ------- | ----------------------------------------------------- | ----------- | ----- | ------ |
-| P1  | Lock In | Flexible session length: "until I stop" + custom time | Younes-SEG  | TBD   | Todo   |
+| ID  | Area    | What                                                  | Reported by | Owner   | Status    |
+| --- | ------- | ----------------------------------------------------- | ----------- | ------- | --------- |
+| P1  | Lock In | Flexible session length: "until I stop" + custom time | Younes-SEG  | RoheenG | In review |
 
 ### P1 — Flexible lock-in length
 
@@ -420,6 +420,9 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   "until I stop" with `expires_at = started_at + 4 h`) + update `start_lock_in`, the timer UI
   ("ends automatically at…" when there's no planned end), pgTAP tests in `03_lockin_stats`.
 - Lock-in area is RoheenG's (B1/F5): agree who does it before starting.
+- **Built (RoheenG, `feat/P1-flexible-length`):** "Until I stop" (default; `planned_minutes`
+  NULL, ends at End or the 4 h cap), 1–4 h, or Custom (−/+ in 15-min steps, 15 min–4 h). The
+  form remembers the last length. Migration `flexible_lock_in_length`; tests in `03_lockin_stats`.
 
 ## Before launch (legal)
 
