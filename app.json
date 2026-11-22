@@ -8,10 +8,10 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.lockinstudy.app"
+      "bundleIdentifier": "com.studdleapp.app"
     },
     "android": {
-      "package": "com.lockinstudy.app",
+      "package": "com.studdleapp.app",
       "adaptiveIcon": {
         "backgroundColor": "#FFF7F2",
         "foregroundImage": "./assets/android-icon-foreground.png",

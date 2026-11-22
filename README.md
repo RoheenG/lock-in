@@ -188,7 +188,7 @@ If the secret is missing, `deploy-db` fails with "Repository secret SUPABASE_DB_
 
 Real builds of the app (no Expo Go, no computer needed), made by Expo's cloud build service.
 Config: `eas.json` (profiles `preview` = internal test builds, `production` = store builds),
-app ID `com.lockinstudy.app` (iOS + Android, still changeable until the first store upload),
+app ID `com.studdleapp.app` (iOS + Android, still changeable until the first store upload),
 EAS project `@younes-segs-team/lock-in` (invite teammates in the Expo dashboard → team → Members).
 
 **One-time: set the build's environment variables** (Expo dashboard → project → Environment

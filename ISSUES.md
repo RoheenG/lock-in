@@ -441,4 +441,4 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 - **L4 — Check before each release:** if the app starts collecting something new (push
   tokens, analytics, a new provider), update `legalDocs` + the "Last updated" date first.
 
-- **L5 — Restrict the Maps key** after the first Android build: Google Cloud → project `lock-in-515423` → Credentials → "Lock In Android Maps" → Application restrictions → **Android apps** → package `com.lockinstudy.app` + the SHA-1 from `npx eas-cli credentials -p android`.
+- **L5 — Restrict the Maps key** after the first Android build: Google Cloud → project `lock-in-515423` → Credentials → "Lock In Android Maps" → Application restrictions → **Android apps** → package `com.studdleapp.app` + the SHA-1 from `npx eas-cli credentials -p android`.
