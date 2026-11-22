@@ -434,8 +434,8 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 - **L1 — Legal review:** have someone qualified (e.g. uOttawa's student legal clinic) review
   `legal/terms.md` + `legal/privacy.md` (generated from `en.json → legalDocs` by
   `npm run legal:export`). Written in plain language by Claude for Younes-SEG; not legal advice.
-- **L2 — Real support email:** set `EXPO_PUBLIC_SUPPORT_EMAIL` (the app shows it in Terms,
-  Privacy and Report a bug; the fallback is `support@example.com`), then re-run `legal:export`.
+- ~~**L2 — Real support email**~~ — done: `studdleapp+support@gmail.com` (Gmail alias of studdleapp@gmail.com;
+  filter `to:studdleapp+support@gmail.com` into a Support label). Set in EAS + `config.ts` fallback.
 - **L3 — Public web copy:** App Store / Play need a Privacy Policy URL. Host `legal/*.md`
   (e.g. GitHub Pages or the future landing page).
 - **L4 — Check before each release:** if the app starts collecting something new (push

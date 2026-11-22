@@ -73,4 +73,4 @@ These terms are governed by the laws of Ontario and the federal laws of Canada t
 
 We may update these terms. If the changes are important, we'll tell you in the app before they apply. Using Lock In after that means you accept the new terms.
 
-Questions? Email us at [support email — set before launch].
+Questions? Email us at studdleapp+support@gmail.com.
