@@ -145,8 +145,7 @@ update public.profiles set icon = 'frog' where id = auth.uid();
 select is((select icon from public.profiles where id = auth.uid()), 'frog', 'owner can change their icon');
 select throws_ok($$ update public.profiles set icon = 'not_an_icon' where id = auth.uid() $$, '23503', null,
   'only preset icons are allowed');
-select throws_ok($$ update public.profiles set avatar = '{}' where id = auth.uid() $$, '42501', null,
-  'the old avatar JSON can no longer be written');
+select hasnt_column('public', 'profiles', 'avatar', 'the old avatar JSON is gone (dropped in H6)');
 select tests.as_user('cy');
 update public.profiles set icon = 'cat' where id = tests.uid('ana');
 select tests.as_service();

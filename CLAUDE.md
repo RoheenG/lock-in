@@ -23,8 +23,8 @@ item is done, delete it from this list in a small PR (delete the whole section w
 2. **Agree the merge rule.** Younes-SEG has been merging his own `needs-review` PRs once CI
    passes (his instruction), which goes against "How to work" below. Pick one rule together
    and update that section so both Claudes follow the same thing.
-3. **Polish list:** add the issues you found while testing to `ISSUES.md → Polish`, and decide
-   who owns **P1 (flexible lock-in length)** — it's in your lock-in area.
+3. **Polish list:** add the issues you found while testing to `ISSUES.md → Polish`. (P1 flexible
+   lock-in length: taken and built by RoheenG, 2026-11-22.)
 4. **Send Younes your email** (or Expo / Sentry usernames) so he can add you to the Expo team
    `younes-segs-team` (EAS project `lock-in`) and the Sentry org `younes-seg` (crash reports).
 
@@ -96,8 +96,8 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
   `GOOGLE_MAPS_ANDROID_API_KEY` (read by `app.config.ts`, never committed).
 - **Icons:** 24 preset pastel icons — our own artwork drawn with `react-native-svg`
   (`src/features/icon/art.tsx`, colours in `src/theme/iconArt.ts`). Stored as `profiles.icon`
-  (FK to `profile_icons`). New icon = migration row + art. The old avatar builder (DiceBear) is
-  gone; `profiles.avatar` is unused and gets dropped in a later migration.
+  (FK to `profile_icons`). New icon = migration row + art. The old avatar builder (DiceBear) and
+  `profiles.avatar` are gone. Buildings have `name` + `name_fr` (French name, shown in French).
 - **Photos:** `expo-image-picker` (library or camera, square crop) → JPEG → private bucket
   `profile-photos/{user_id}/…`, path in `profile_photos`, shown via cached signed URLs.
 - **Crash reports:** Sentry (`@sentry/react-native`, `src/lib/sentry.ts`), org `younes-seg`, project `lock-in`.
