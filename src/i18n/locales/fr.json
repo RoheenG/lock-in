@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Lock In",
+    "appName": "Studdle",
     "continue": "Continuer",
     "back": "Retour",
     "cancel": "Annuler",
@@ -55,7 +55,7 @@
   },
   "age": {
     "title": "C'est quand, ta fête?",
-    "subtitle": "Lock In est réservé aux étudiants de 18 ans et plus. Ta date de naissance reste privée.",
+    "subtitle": "Studdle est réservé aux étudiants de 18 ans et plus. Ta date de naissance reste privée.",
     "day": "Jour",
     "month": "Mois",
     "year": "Année",
@@ -66,8 +66,8 @@
     "mustAcceptTerms": "Accepte les Conditions pour continuer.",
     "confirmTitle": "C'est bien ça?",
     "confirmBody": "Tu ne pourras pas changer ta date de naissance plus tard.",
-    "blockedTitle": "Désolé, Lock In est réservé aux 18 ans et plus",
-    "blockedBody": "Tu dois avoir 18 ans ou plus pour utiliser Lock In, alors ce compte a été bloqué. Tu peux le supprimer ici.",
+    "blockedTitle": "Désolé, Studdle est réservé aux 18 ans et plus",
+    "blockedBody": "Tu dois avoir 18 ans ou plus pour utiliser Studdle, alors ce compte a été bloqué. Tu peux le supprimer ici.",
     "deleteAccount": "Supprimer ce compte"
   },
   "safety": {
@@ -80,7 +80,7 @@
     "reportName": "Signaler {{name}}",
     "blockName": "Bloquer {{name}}",
     "blockConfirmTitle": "Bloquer {{name}}?",
-    "blockConfirmBody": "Vous ne vous verrez plus nulle part dans Lock In : ni sur la carte, ni dans la recherche, ni dans les invitations. Vous ne serez plus amis. Cette personne n'est pas avertie.",
+    "blockConfirmBody": "Vous ne vous verrez plus nulle part dans Studdle : ni sur la carte, ni dans la recherche, ni dans les invitations. Vous ne serez plus amis. Cette personne n'est pas avertie.",
     "blockedTitle": "{{name}} est bloqué·e",
     "blockedBody": "Tu peux débloquer cette personne en tout temps dans Paramètres → Utilisateurs bloqués.",
     "unblockConfirmTitle": "Débloquer {{name}}?",
@@ -104,7 +104,7 @@
       },
       "underage": {
         "title": "Cette personne a peut-être moins de 18 ans",
-        "hint": "Lock In est réservé aux 18 ans et plus."
+        "hint": "Studdle est réservé aux 18 ans et plus."
       },
       "inappropriate_avatar_or_photo": {
         "title": "Photo inappropriée",
@@ -317,7 +317,7 @@
     "account": "Compte",
     "email": "Courriel",
     "terms": "Conditions",
-    "creditsIcons": "Icônes : illustrations originales créées pour Lock In.",
+    "creditsIcons": "Icônes : illustrations originales créées pour Studdle.",
     "creditsFont": "Police : Nunito par The Nunito Project Authors, SIL Open Font License 1.1.",
     "deleteAccount": "Supprimer mon compte",
     "deleteConfirmTitle": "Supprimer ton compte?",
@@ -438,7 +438,7 @@
     "signUpTitle": "Crée ton compte",
     "signUpSubtitle": "Utilise ton courriel universitaire. Nous t'enverrons un code à 6 chiffres.",
     "withPassword": "Se connecter avec un mot de passe",
-    "noAccount": "Il n'y a pas encore de compte Lock In pour ce courriel.",
+    "noAccount": "Il n'y a pas encore de compte Studdle pour ce courriel.",
     "signUpInstead": "S'inscrire avec ce courriel",
     "newHere": "Nouveau ici? Inscris-toi",
     "haveAccount": "Tu as déjà un compte? Connecte-toi",
@@ -472,7 +472,7 @@
     "help": "Aide et FAQ",
     "reportBug": "Signaler un bogue",
     "rate": "Évaluer l'app",
-    "bugSubject": "Lock In : signalement de bogue",
+    "bugSubject": "Studdle : signalement de bogue",
     "bugIntro": "Que s'est-il passé? À quoi t'attendais-tu? (Les captures d'écran aident!)",
     "noMailApp": "Aucune app de courriel trouvée. Écris-nous à {{email}}."
   },
@@ -488,7 +488,7 @@
     "more": "Encore coincé·e? Paramètres → Aide → Signaler un bogue.",
     "faq": {
       "what": {
-        "q": "C'est quoi, Lock In?",
+        "q": "C'est quoi, Studdle?",
         "a": "Touche Lock In pour montrer que tu étudies dans un pavillon et à un étage du campus. Tes amis (et, si tu veux, tes camarades d'un cours) peuvent le voir et te rejoindre."
       },
       "whoSees": {
@@ -530,22 +530,22 @@
     "light": "Clair",
     "dark": "Sombre",
     "system": "Système",
-    "appearanceHint": "Lock In redémarre pour appliquer la nouvelle apparence.",
-    "restartToApply": "Ferme et rouvre Lock In pour voir la nouvelle apparence."
+    "appearanceHint": "Studdle redémarre pour appliquer la nouvelle apparence.",
+    "restartToApply": "Ferme et rouvre Studdle pour voir la nouvelle apparence."
   },
   "legalDocs": {
     "updated": "Dernière mise à jour : 20 novembre 2026",
     "contactLine": "Des questions? Écris-nous à {{email}}.",
     "terms": {
       "title": "Conditions d'utilisation",
-      "intro": "Ces conditions sont les règles pour utiliser Lock In. En créant un compte, tu les acceptes. Prends le temps de les lire, elles sont courtes.",
+      "intro": "Ces conditions sont les règles pour utiliser Studdle. En créant un compte, tu les acceptes. Prends le temps de les lire, elles sont courtes.",
       "about": {
-        "title": "1. Ce qu'est Lock In",
-        "body": "Lock In permet aux étudiants universitaires de montrer dans quel pavillon et à quel étage du campus ils étudient, pour que leurs amis et camarades puissent les rejoindre. L'app est gérée par deux fondateurs étudiants. Lock In n'est ni affilié à l'Université d'Ottawa ni à aucun autre établissement, et n'est approuvé par aucun d'eux."
+        "title": "1. Ce qu'est Studdle",
+        "body": "Studdle permet aux étudiants universitaires de montrer dans quel pavillon et à quel étage du campus ils étudient, pour que leurs amis et camarades puissent les rejoindre. L'app est gérée par deux fondateurs étudiants. Studdle n'est ni affilié à l'Université d'Ottawa ni à aucun autre établissement, et n'est approuvé par aucun d'eux."
       },
       "eligibility": {
         "title": "2. Qui peut l'utiliser",
-        "body": "Tu dois avoir 18 ans ou plus et t'inscrire avec ta propre adresse courriel universitaire d'un établissement que nous prenons en charge. Un compte par personne. Tu ne peux pas utiliser le courriel de quelqu'un d'autre, partager ton compte ni créer un compte pour une autre personne. Si tu as moins de 18 ans, tu ne peux pas utiliser Lock In et ton compte sera bloqué."
+        "body": "Tu dois avoir 18 ans ou plus et t'inscrire avec ta propre adresse courriel universitaire d'un établissement que nous prenons en charge. Un compte par personne. Tu ne peux pas utiliser le courriel de quelqu'un d'autre, partager ton compte ni créer un compte pour une autre personne. Si tu as moins de 18 ans, tu ne peux pas utiliser Studdle et ton compte sera bloqué."
       },
       "account": {
         "title": "3. Ton compte",
@@ -553,15 +553,15 @@
       },
       "rules": {
         "title": "4. Règles de la communauté",
-        "body": "Sois gentil·le. Il est INTERDIT de :\n• harceler, intimider, menacer, traquer ou effrayer qui que ce soit;\n• utiliser Lock In pour suivre, pister ou rejoindre quelqu'un qui ne veut pas de toi;\n• partager la position, la photo ou les renseignements d'une autre personne sans sa permission;\n• publier du contenu haineux, sexuel, violent ou illégal (y compris dans ta photo ou ton nom);\n• te faire passer pour quelqu'un d'autre, ou créer de faux comptes ou des comptes en double;\n• envoyer du pourriel, faire de la publicité, arnaquer ou recueillir les renseignements d'autres utilisateurs;\n• briser, surcharger ou essayer de contourner la sécurité ou les paramètres de confidentialité de l'app.\nSi quelqu'un te met mal à l'aise, bloque-le et signale-le. On ne lui dit jamais qui l'a signalé."
+        "body": "Sois gentil·le. Il est INTERDIT de :\n• harceler, intimider, menacer, traquer ou effrayer qui que ce soit;\n• utiliser Studdle pour suivre, pister ou rejoindre quelqu'un qui ne veut pas de toi;\n• partager la position, la photo ou les renseignements d'une autre personne sans sa permission;\n• publier du contenu haineux, sexuel, violent ou illégal (y compris dans ta photo ou ton nom);\n• te faire passer pour quelqu'un d'autre, ou créer de faux comptes ou des comptes en double;\n• envoyer du pourriel, faire de la publicité, arnaquer ou recueillir les renseignements d'autres utilisateurs;\n• briser, surcharger ou essayer de contourner la sécurité ou les paramètres de confidentialité de l'app.\nSi quelqu'un te met mal à l'aise, bloque-le et signale-le. On ne lui dit jamais qui l'a signalé."
       },
       "meeting": {
         "title": "5. Rencontrer des gens en sécurité",
-        "body": "Lock In t'aide à trouver des gens avec qui étudier, mais c'est toi qui décides qui rencontrer. Nous vérifions seulement que les gens ont un courriel universitaire; nous ne faisons pas de vérification des antécédents. Rencontre les gens dans des espaces publics du campus, écoute ton instinct et pars si tu ne te sens pas en sécurité. Si tu es en danger, appelle le 911 ou la sécurité du campus. Tu es responsable de tes propres interactions avec les autres utilisateurs."
+        "body": "Studdle t'aide à trouver des gens avec qui étudier, mais c'est toi qui décides qui rencontrer. Nous vérifions seulement que les gens ont un courriel universitaire; nous ne faisons pas de vérification des antécédents. Rencontre les gens dans des espaces publics du campus, écoute ton instinct et pars si tu ne te sens pas en sécurité. Si tu es en danger, appelle le 911 ou la sécurité du campus. Tu es responsable de tes propres interactions avec les autres utilisateurs."
       },
       "content": {
         "title": "6. Ton contenu",
-        "body": "Ce que tu ajoutes (ton profil, ta photo et tes cours) t'appartient. Tu nous donnes la permission de le conserver et de le montrer aux personnes permises par tes paramètres, uniquement pour faire fonctionner Lock In. Nous ne le vendons pas. Quand tu supprimes quelque chose ou ton compte, nous arrêtons de l'afficher."
+        "body": "Ce que tu ajoutes (ton profil, ta photo et tes cours) t'appartient. Tu nous donnes la permission de le conserver et de le montrer aux personnes permises par tes paramètres, uniquement pour faire fonctionner Studdle. Nous ne le vendons pas. Quand tu supprimes quelque chose ou ton compte, nous arrêtons de l'afficher."
       },
       "moderation": {
         "title": "7. Signalements et sanctions",
@@ -573,11 +573,11 @@
       },
       "service": {
         "title": "9. Le service",
-        "body": "Lock In est un nouveau projet étudiant fourni « tel quel ». Les fonctions peuvent changer, contenir des bogues ou cesser de fonctionner, et nous pouvons mettre fin au service. Les sessions se terminent automatiquement et la carte n'est pas toujours à jour, alors ne t'y fie pas pour quoi que ce soit d'important."
+        "body": "Studdle est un nouveau projet étudiant fourni « tel quel ». Les fonctions peuvent changer, contenir des bogues ou cesser de fonctionner, et nous pouvons mettre fin au service. Les sessions se terminent automatiquement et la carte n'est pas toujours à jour, alors ne t'y fie pas pour quoi que ce soit d'important."
       },
       "liability": {
         "title": "10. Limites de notre responsabilité",
-        "body": "Dans la mesure permise par la loi, nous ne sommes pas responsables de ce que font les autres utilisateurs, des rencontres entre utilisateurs, ni des pertes indirectes liées à l'utilisation de Lock In. Rien dans ces conditions ne t'enlève les droits que te donne la loi sur la protection du consommateur."
+        "body": "Dans la mesure permise par la loi, nous ne sommes pas responsables de ce que font les autres utilisateurs, des rencontres entre utilisateurs, ni des pertes indirectes liées à l'utilisation de Studdle. Rien dans ces conditions ne t'enlève les droits que te donne la loi sur la protection du consommateur."
       },
       "ending": {
         "title": "11. Partir",
@@ -589,12 +589,12 @@
       },
       "changes": {
         "title": "13. Modifications",
-        "body": "Nous pouvons mettre ces conditions à jour. Si les changements sont importants, nous te le dirons dans l'app avant qu'ils s'appliquent. Continuer à utiliser Lock In ensuite signifie que tu acceptes les nouvelles conditions."
+        "body": "Nous pouvons mettre ces conditions à jour. Si les changements sont importants, nous te le dirons dans l'app avant qu'ils s'appliquent. Continuer à utiliser Studdle ensuite signifie que tu acceptes les nouvelles conditions."
       }
     },
     "privacy": {
       "title": "Politique de confidentialité",
-      "intro": "Ce document explique ce que Lock In recueille, pourquoi, qui peut le voir et comment le supprimer. Nous l'avons volontairement écrit en langage simple.",
+      "intro": "Ce document explique ce que Studdle recueille, pourquoi, qui peut le voir et comment le supprimer. Nous l'avons volontairement écrit en langage simple.",
       "collect": {
         "title": "1. Ce que nous recueillons",
         "body": "• Compte : ton courriel universitaire et, si tu en crées un, ton mot de passe (conservé seulement sous forme brouillée, « hachée »).\n• Vérification de l'âge : ta date de naissance, gardée privée et utilisée seulement pour confirmer que tu as 18 ans ou plus. Si tu as moins de 18 ans, nous ne gardons pas ta date de naissance; nous gardons une version brouillée de ton courriel pour que le compte ne puisse pas être recréé.\n• Profil : ton nom, ton programme, ton année d'études, tes cours, l'icône choisie et, si tu en ajoutes une, ta photo de profil.\n• Sessions d'étude : le pavillon et l'étage que tu choisis et, au besoin, le cours et l'ambiance, qui peut voir la session, et quand elle a commencé et s'est terminée.\n• Social : tes amis, tes demandes d'ami, tes invitations et demandes pour rejoindre, et les personnes que tu bloques.\n• Sécurité : les signalements que tu envoies et ceux qui te concernent.\n• Paramètres : tes choix de confidentialité (comme le mode fantôme et qui peut te trouver).\n• Technique : les jetons de connexion enregistrés sur ton téléphone et des journaux de serveur de base (comme l'adresse IP et l'heure), conservés pour la sécurité."
@@ -605,7 +605,7 @@
       },
       "use": {
         "title": "3. Comment nous les utilisons",
-        "body": "Seulement pour faire fonctionner Lock In : te connecter, vérifier que tu es un·e étudiant·e de 18 ans ou plus, te montrer aux personnes permises par tes paramètres, te mettre en contact avec tes amis et camarades, afficher tes statistiques d'étude, garder la communauté sécuritaire (gestion des signalements et des blocages) et corriger les bogues."
+        "body": "Seulement pour faire fonctionner Studdle : te connecter, vérifier que tu es un·e étudiant·e de 18 ans ou plus, te montrer aux personnes permises par tes paramètres, te mettre en contact avec tes amis et camarades, afficher tes statistiques d'étude, garder la communauté sécuritaire (gestion des signalements et des blocages) et corriger les bogues."
       },
       "visibility": {
         "title": "4. Qui peut voir quoi",
@@ -629,7 +629,7 @@
       },
       "age": {
         "title": "9. 18 ans et plus seulement",
-        "body": "Lock In est réservé aux personnes de 18 ans et plus. Si nous apprenons qu'un compte appartient à une personne de moins de 18 ans, nous le bloquons."
+        "body": "Studdle est réservé aux personnes de 18 ans et plus. Si nous apprenons qu'un compte appartient à une personne de moins de 18 ans, nous le bloquons."
       },
       "changes": {
         "title": "10. Modifications",

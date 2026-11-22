@@ -1,4 +1,4 @@
-# CLAUDE.md — Lock In
+# CLAUDE.md — Studdle
 
 Read this whole file before doing anything. Two developers each use their own Claude Code
 session on this repo, so **the "How to work" and "Working next to the other Claude" sections
@@ -27,10 +27,16 @@ item is done, delete it from this list in a small PR (delete the whole section w
    lock-in length: taken and built by RoheenG, 2026-11-22.)
 4. **Send Younes your email** (or Expo / Sentry usernames) so he can add you to the Expo team
    `younes-segs-team` (EAS project `lock-in`) and the Sentry org `younes-seg` (crash reports).
+5. **Re-paste the sign-in email templates** on `lock-in-dev` (Authentication → Emails): the app is
+   now called **Studdle**, so `supabase/templates/*.html` and the subjects in `supabase/config.toml`
+   changed ("Your Studdle code: welcome!" / "Your Studdle sign-in code").
 
 ## Product
 
-**Lock In** (working name) is a campus study app for university students, starting with
+**Naming (decided 2026-11-22):** the app is **Studdle**; **Lock In** stays the name of the action
+(the Lock In button/tab, "lock in", "invite to lock in"). Code/project ids (`lock-in`, `lockin/`) stay.
+
+**Studdle** (formerly "Lock In") is a campus study app for university students, starting with
 uOttawa. You tap **Lock In** to show you're studying in a campus building + floor; friends and
 classmates see it on a cute pastel map (public icons; real photos only for friends) and can join you.
 

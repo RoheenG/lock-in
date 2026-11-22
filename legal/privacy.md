@@ -4,7 +4,7 @@ _Last updated: November 21, 2026_
 
 > Generated from `src/i18n/locales/en.json` by `npm run legal:export`. Edit the JSON, not this file.
 
-This explains what Lock In collects, why, who can see it, and how to delete it. We wrote it in plain language on purpose.
+This explains what Studdle collects, why, who can see it, and how to delete it. We wrote it in plain language on purpose.
 
 ## 1. What we collect
 
@@ -34,7 +34,7 @@ This explains what Lock In collects, why, who can see it, and how to delete it. 
 
 ## 3. How we use it
 
-Only to run Lock In: to sign you in, check you're an 18+ student, show you to the people your settings allow, connect you with friends and classmates, show your study stats, keep the community safe (handling reports and blocks), and fix bugs.
+Only to run Studdle: to sign you in, check you're an 18+ student, show you to the people your settings allow, connect you with friends and classmates, show your study stats, keep the community safe (handling reports and blocks), and fix bugs.
 
 ## 4. Who can see what
 
@@ -79,7 +79,7 @@ Access rules on our servers decide who can see each piece of data, photos are st
 
 ## 9. 18+ only
 
-Lock In is only for people 18 and older. If we learn that an account belongs to someone under 18, we lock it.
+Studdle is only for people 18 and older. If we learn that an account belongs to someone under 18, we lock it.
 
 ## 10. Changes
 

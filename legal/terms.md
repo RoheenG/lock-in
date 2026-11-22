@@ -4,15 +4,15 @@ _Last updated: November 21, 2026_
 
 > Generated from `src/i18n/locales/en.json` by `npm run legal:export`. Edit the JSON, not this file.
 
-These terms are the rules for using Lock In. By creating an account, you agree to them. Please read them, they're short.
+These terms are the rules for using Studdle. By creating an account, you agree to them. Please read them, they're short.
 
-## 1. What Lock In is
+## 1. What Studdle is
 
-Lock In lets university students show which campus building and floor they're studying in, so friends and classmates can join them. It's run by two student founders. Lock In is not affiliated with or endorsed by the University of Ottawa or any other school.
+Studdle lets university students show which campus building and floor they're studying in, so friends and classmates can join them. It's run by two student founders. Studdle is not affiliated with or endorsed by the University of Ottawa or any other school.
 
 ## 2. Who can use it
 
-You must be 18 or older and sign up with your own university email address from a school we support. One account per person. You can't use someone else's email, share your account, or make an account for someone else. If you're under 18, you may not use Lock In and your account will be locked.
+You must be 18 or older and sign up with your own university email address from a school we support. One account per person. You can't use someone else's email, share your account, or make an account for someone else. If you're under 18, you may not use Studdle and your account will be locked.
 
 ## 3. Your account
 
@@ -24,7 +24,7 @@ Be kind. You may NOT:
 
 - harass, bully, threaten, stalk or intimidate anyone;
 
-- use Lock In to follow, track or show up on someone who doesn't want you there;
+- use Studdle to follow, track or show up on someone who doesn't want you there;
 
 - share another person's location, photo or details without their permission;
 
@@ -39,11 +39,11 @@ Be kind. You may NOT:
 
 ## 5. Meeting people safely
 
-Lock In helps you find people to study with, but you decide who to meet. We only check that people have a university email; we don't run background checks. Meet in public campus spaces, trust your instincts, and leave if you feel unsafe. If you're in danger, call 911 or campus security. You're responsible for your own interactions with other users.
+Studdle helps you find people to study with, but you decide who to meet. We only check that people have a university email; we don't run background checks. Meet in public campus spaces, trust your instincts, and leave if you feel unsafe. If you're in danger, call 911 or campus security. You're responsible for your own interactions with other users.
 
 ## 6. Your content
 
-You own what you add (your profile, photo and classes). You give us permission to store it and show it to the people your settings allow, only to run Lock In. We don't sell it. When you delete something or your account, we stop showing it.
+You own what you add (your profile, photo and classes). You give us permission to store it and show it to the people your settings allow, only to run Studdle. We don't sell it. When you delete something or your account, we stop showing it.
 
 ## 7. Reports and enforcement
 
@@ -55,11 +55,11 @@ Our Privacy Policy explains what we collect and who can see it. In short: we nev
 
 ## 9. The service
 
-Lock In is a new student project and is provided "as is". Features may change, have bugs, or stop working, and we may end the service. Lock-in sessions end automatically and the map may not always be up to date, so don't rely on it for anything important.
+Studdle is a new student project and is provided "as is". Features may change, have bugs, or stop working, and we may end the service. Lock-in sessions end automatically and the map may not always be up to date, so don't rely on it for anything important.
 
 ## 10. Limits on our responsibility
 
-As far as the law allows, we're not responsible for what other users do, for meetings between users, or for indirect losses from using Lock In. Nothing in these terms takes away rights you have under consumer protection law.
+As far as the law allows, we're not responsible for what other users do, for meetings between users, or for indirect losses from using Studdle. Nothing in these terms takes away rights you have under consumer protection law.
 
 ## 11. Leaving
 
@@ -71,6 +71,6 @@ These terms are governed by the laws of Ontario and the federal laws of Canada t
 
 ## 13. Changes
 
-We may update these terms. If the changes are important, we'll tell you in the app before they apply. Using Lock In after that means you accept the new terms.
+We may update these terms. If the changes are important, we'll tell you in the app before they apply. Using Studdle after that means you accept the new terms.
 
 Questions? Email us at studdleapp+support@gmail.com.

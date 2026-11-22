@@ -252,14 +252,14 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
-# Lock In: emails show a 6-digit code ({{ .Token }}) instead of a link.
+# Studdle: emails show a 6-digit code ({{ .Token }}) instead of a link.
 # New users get the "confirmation" email, returning users get "magic_link".
 [auth.email.template.confirmation]
-subject = "Your Lock In code: welcome!"
+subject = "Your Studdle code: welcome!"
 content_path = "./supabase/templates/confirm_signup.html"
 
 [auth.email.template.magic_link]
-subject = "Your Lock In sign-in code"
+subject = "Your Studdle sign-in code"
 content_path = "./supabase/templates/magic_link.html"
 
 # Uncomment to customize email template
@@ -297,7 +297,7 @@ max_frequency = "5s"
 # inactivity_timeout = "8h"
 
 # This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
-# Lock In: NOT used. The university-email rule is enforced by the BEFORE INSERT trigger
+# Studdle: NOT used. The university-email rule is enforced by the BEFORE INSERT trigger
 # `enforce_signup_email` on auth.users (see migrations): the Postgres hook failed on hosted
 # Supabase with "SET LOCAL can only be used in transaction blocks".
 # [auth.hook.before_user_created]

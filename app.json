@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Lock In",
+    "name": "Studdle",
     "slug": "lock-in",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -39,8 +39,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Lock In uses your photo library so you can pick a profile photo. Only your friends see it.",
-          "cameraPermission": "Lock In uses the camera so you can take a profile photo. Only your friends see it.",
+          "photosPermission": "Studdle uses your photo library so you can pick a profile photo. Only your friends see it.",
+          "cameraPermission": "Studdle uses the camera so you can take a profile photo. Only your friends see it.",
           "microphonePermission": false
         }
       ],
