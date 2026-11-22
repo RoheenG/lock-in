@@ -58,6 +58,7 @@ function LockInScreen({ userId }: { userId: string }) {
             busy={lockIn.busy}
             initialVisibility={lockIn.ghost ? 'private' : (lockIn.lastChoice?.visibility ?? 'friends')}
             initialCourseId={lockIn.lastChoice?.courseId ?? null}
+            initialMinutes={lockIn.lastChoice?.minutes ?? null}
             onRevealCourse={(y) =>
               scrollRef.current?.scrollTo({ y: Math.max(0, formY.current + y - spacing.xl), animated: true })
             }

@@ -62,7 +62,9 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
 3. **Never store or show exact GPS.** Location = building + floor picked manually from a list.
    No location permission, no background location, no lat/lng columns for users. (Buildings
    have a lat/lng for their map pin only.)
-4. **Lock-in sessions auto-expire.** User picks 1/2/3/4 h; the DB caps every session at 4 h.
+4. **Lock-in sessions auto-expire.** User picks "Until I stop", 1/2/3/4 h, or a custom length
+   (15 min–4 h in 15-min steps); the DB caps every session at 4 h ("Until I stop" =
+   `planned_minutes` NULL, `expires_at` = start + 4 h).
    "Active" always means `ended_at is null and expires_at > now()`. End sessions with
    **UPDATE, never DELETE** (Realtime). Clients also hide sessions past `expires_at` on a local timer.
 5. **Block + report exist before any social feature ships.** Blocked users can never see or

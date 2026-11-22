@@ -3,19 +3,12 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, ChipGroup } from '@/components/ui';
-import { config } from '@/lib/config';
 import { spacing } from '@/theme';
 
-import type {
-  Building,
-  MyCourse,
-  SessionLengthMinutes,
-  SessionNoteType,
-  SessionVisibility,
-  StartLockInInput,
-} from '../api';
+import type { Building, MyCourse, SessionLength, SessionNoteType, SessionVisibility, StartLockInInput } from '../api';
 import { useVisibilityChoice } from '../useVisibilityChoice';
 import { Highlightable } from './Highlightable';
+import { LengthPicker } from './LengthPicker';
 import { LockInButton } from './LockInButton';
 import { VisibilityPicker } from './VisibilityPicker';
 
@@ -31,6 +24,7 @@ export function LockInForm({
   initialFloor,
   initialCourseId,
   initialVisibility,
+  initialMinutes,
   onRevealCourse,
 }: {
   buildings: Building[];
@@ -44,6 +38,8 @@ export function LockInForm({
   initialCourseId?: string | null;
   /** My last lock-in's visibility (Friends only if I never locked in). */
   initialVisibility: SessionVisibility;
+  /** My last lock-in's length (null = until I stop, the default). */
+  initialMinutes?: SessionLength;
   /** Scroll so the Course row (at `y` inside this form) is visible. */
   onRevealCourse?: (y: number) => void;
 }) {
@@ -57,7 +53,7 @@ export function LockInForm({
   const vis = useVisibilityChoice(initialVisibility, courseId !== NONE);
   const [courseY, setCourseY] = useState(0);
   const [coursePulse, setCoursePulse] = useState(0);
-  const [minutes, setMinutes] = useState<SessionLengthMinutes>(120);
+  const [minutes, setMinutes] = useState<SessionLength>(initialMinutes ?? null);
   const [hint, setHint] = useState<string | null>(null);
 
   const building = buildings.find((b) => b.id === buildingId);
@@ -137,15 +133,7 @@ export function LockInForm({
           if (!vis.choose(v, hasCourse)) revealCourse();
         }}
       />
-      <ChipGroup
-        label={t('lockIn.length')}
-        options={config.sessionLengthOptionsMinutes.map((m) => ({
-          value: String(m),
-          label: t('lockIn.hours', { count: m / 60 }),
-        }))}
-        value={String(minutes)}
-        onChange={(v) => setMinutes(Number(v) as SessionLengthMinutes)}
-      />
+      <LengthPicker value={minutes} onChange={setMinutes} />
       {hint ? (
         <AppText variant="caption" tone="danger">
           {hint}

@@ -153,6 +153,9 @@ export const motion = {
 export const sizes = {
   lockInButton: 200,
   profileAvatar: 72,
+  /** Round −/+ buttons (44 pt = minimum touch target). */
+  stepButton: 44,
+  stepperValue: 96,
 } as const;
 
 /** Chart geometry (see the dataviz rules: thin marks, 4px rounded data-ends). */

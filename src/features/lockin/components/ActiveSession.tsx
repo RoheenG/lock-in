@@ -39,7 +39,9 @@ export function ActiveSession({
         {formatDuration(elapsed)}
       </AppText>
       <AppText tone="muted">
-        {t('lockIn.endsAt', { time: formatClockTime(session.expires_at), left: formatDuration(remaining) })}
+        {session.planned_minutes === null
+          ? t('lockIn.untilStopEndsAt', { time: formatClockTime(session.expires_at) })
+          : t('lockIn.endsAt', { time: formatClockTime(session.expires_at), left: formatDuration(remaining) })}
       </AppText>
       <AppText variant="caption" tone="muted">
         {t(`lockIn.visibilityHint.${session.visibility}`, { course: course?.displayCode ?? t('lockIn.thisCourse') })}
