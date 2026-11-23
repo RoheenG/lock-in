@@ -18,6 +18,9 @@ export const config = {
   appearanceReloadDelayMs: 300,
   /** Phone switched light/dark (Appearance → System): wait this long to ignore iOS's background flicker. */
   systemAppearanceSettleMs: 800,
+  /** Toasts ("Password updated"): how long they stay, and their fade in/out. */
+  toastVisibleMs: 2500,
+  toastFadeMs: 200,
 } as const;
 
 export const env = {
