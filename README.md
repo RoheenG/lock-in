@@ -184,45 +184,58 @@ How it works (`.github/workflows/deploy-db.yml`):
 If the secret is missing, `deploy-db` fails with "Repository secret SUPABASE_DB_URL is not set"
 (the merge itself is unaffected — fix the secret, then **Run workflow**).
 
-## Test builds (EAS): installable app for testers
+## Builds and beta (EAS): TestFlight + Play closed testing
 
-Real builds of the app (no Expo Go, no computer needed), made by Expo's cloud build service.
-Config: `eas.json` (profiles `preview` = internal test builds, `production` = store builds),
-app ID `com.studdleapp.app` (iOS + Android, still changeable until the first store upload),
-EAS project `@younes-segs-team/lock-in` (invite teammates in the Expo dashboard → team → Members).
+Real builds are made by Expo's cloud build service (EAS). Config: `eas.json`. EAS project
+`@younes-segs-team/lock-in`. **App id: `com.studdleapp.studdle`** (iOS bundle id + Android package;
+final once the first store upload exists).
 
-**One-time: set the build's environment variables** (Expo dashboard → project → Environment
-variables, or the CLI). They point the build at the **hosted** project, never a local one:
+| Profile       | What for                                                        | Backend (EAS env)                                            | Install            |
+| ------------- | --------------------------------------------------------------- | ------------------------------------------------------------ | ------------------ |
+| `development` | Dev client: Expo Go-like, but with push + our own native config | `development` → **lock-in-dev**                              | internal link / QR |
+| `preview`     | Quick internal test builds (Android APK)                        | `preview` → **lock-in-dev**                                  | internal link / QR |
+| `production`  | TestFlight + Play **closed testing** + stores                   | `production` → **production project** (`docs/PRODUCTION.md`) | TestFlight / Play  |
 
-```bash
-npx eas-cli env:set --name EXPO_PUBLIC_SUPABASE_URL --value https://<ref>.supabase.co --environment preview --visibility plaintext
-npx eas-cli env:set --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <publishable key> --environment preview --visibility plaintext
-npx eas-cli env:set --name EXPO_PUBLIC_SUPPORT_EMAIL --value <support email> --environment preview --visibility plaintext
-npx eas-cli env:set --name GOOGLE_MAPS_ANDROID_API_KEY --value <key> --environment preview --visibility sensitive
-```
+`npm start` still opens **Expo Go** (`--go`); `npm run start:dev-client` serves a development build.
+Versions are managed by EAS (`appVersionSource: remote`, `autoIncrement` on production).
 
-(Repeat with `--environment production` for store builds.)
+**Environment variables per EAS environment** (Expo dashboard → project → Environment variables, or
+`npx eas-cli env:create … --environment <development|preview|production>`):
 
-**Status (2026-11-21):** already set for `preview` + `production`: `GOOGLE_MAPS_ANDROID_API_KEY`
-(Google Cloud project `lock-in-515423`, key restricted to Maps SDK for Android),
-`EXPO_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN` (secret; uploads source maps so crash reports show real
-file/line). npm 12+ blocks package install scripts unless approved: `package.json → allowScripts` approves
-`@sentry/cli` (its postinstall downloads the source-map uploader). After upgrading Sentry, run
-`npm install-scripts ls` and `npm install-scripts approve @sentry/cli`. **Supabase (2026-11-23):** `EXPO_PUBLIC_SUPABASE_URL` + `EXPO_PUBLIC_SUPABASE_ANON_KEY` (publishable key of `lock-in-dev`) and `EXPO_PUBLIC_SUPPORT_EMAIL` are set too: everything a build needs is in EAS.
+| Variable                        | development / preview | production         | Visibility |
+| ------------------------------- | --------------------- | ------------------ | ---------- |
+| `EXPO_PUBLIC_SUPABASE_URL`      | lock-in-dev URL       | **production** URL | plaintext  |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | lock-in-dev key       | **production** key | plaintext  |
+| `EXPO_PUBLIC_SUPPORT_EMAIL`     | support alias         | support alias      | plaintext  |
+| `EXPO_PUBLIC_SENTRY_DSN`        | DSN                   | DSN                | plaintext  |
+| `SENTRY_AUTH_TOKEN`             | token                 | token              | secret     |
+| `GOOGLE_MAPS_ANDROID_API_KEY`   | key                   | key                | sensitive  |
+
+(Status 2026-11-23: all set for `preview` + `production`, with `production` still pointing at
+lock-in-dev — switch it to the production project before the first TestFlight build; add the
+`development` environment.)
 
 **Build:**
 
 ```bash
-npx eas-cli build --profile preview --platform android   # APK: share the link, testers install it
-npx eas-cli build --profile preview --platform ios       # needs the paid Apple Developer account
+npx eas-cli build --profile development --platform ios        # dev client (register iPhones first: npx eas-cli device:create)
+npx eas-cli build --profile preview --platform android        # APK for quick testers
+npx eas-cli build --profile production --platform all         # store builds (iOS .ipa, Android .aab)
 ```
 
-- **Android:** free. When the build finishes, Expo gives an install link/QR. Testers open it on
-  their phone and install the APK (allow "install unknown apps" once).
-- **iPhone:** needs the Apple Developer Program ($99/yr). Register each tester's iPhone first
-  with `npx eas-cli device:create`, then build; or use TestFlight via a `production` build +
-  `npx eas-cli submit -p ios`.
-- Version numbers are managed by EAS (`appVersionSource: remote`, `autoIncrement` on production).
+**Ship to testers:**
+
+```bash
+npx eas-cli submit --profile production --platform ios        # → App Store Connect → TestFlight
+npx eas-cli submit --profile production --platform android    # → Play Console "Closed testing" (alpha), as a draft
+```
+
+- **iOS / TestFlight:** needs the Apple Developer Program. EAS creates the certificates, provisioning
+  profiles and the push key on the first iOS build (log in with the Apple account when asked).
+  `ITSAppUsesNonExemptEncryption: false` (only standard HTTPS) skips the export-compliance question.
+- **Android / Play:** Google requires the **first** `.aab` to be uploaded **by hand** in Play Console;
+  after that `eas submit` works with a Google service-account key uploaded to EAS.
+- Full checklist of account steps: `docs/PRODUCTION.md` → "Beta checklist".
 
 ## Push notifications
 
@@ -230,7 +243,7 @@ Friend requests (and accepted ones), invites and join requests. The database sen
 send_push()` → Expo push service via `pg_net`), respecting Settings → Notifications, blocks and
 suspensions. Only in real EAS builds: Expo Go can't receive push.
 
-- **Android:** needs a Firebase project with an Android app `com.studdleapp.app`. Put its`
+- **Android:** needs a Firebase project with an Android app `com.studdleapp.studdle`. Put its`
 google-services.json` at the repo root + `android.googleServicesFile` in `app.json`, and upload a
   Firebase service-account key to EAS (`npx eas-cli credentials` → Android → Google Service Account →
   FCM V1). See ISSUES N1.

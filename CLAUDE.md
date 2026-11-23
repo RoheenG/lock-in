@@ -220,6 +220,8 @@ npm run db:dev-accounts # fake classmates for local testing (supabase/dev-accoun
     database deploys"). **Nobody, human or Claude, runs `db push` or anything else against the
     hosted project by hand.** After merging a PR with a migration, check the `deploy-db` run on
     the Actions tab and tell RoheenG if it failed.
+  - **Production** (`studdle-prod`, Canada Central) is deployed only by the manual `deploy-prod`
+    workflow (GitHub environment `production`, reviewer approval). See `docs/PRODUCTION.md`.
   - Claude still only _works_ on its own developer's issues (see below); this rule is about merging.
 - Branch names: `feat/<issue-id>-<short-name>` (e.g. `feat/F5-lock-in-screen`), `fix/…`, `chore/…`.
 - Before opening a PR: `npm run check` passes; if you added a migration, `npm run db:reset` works
