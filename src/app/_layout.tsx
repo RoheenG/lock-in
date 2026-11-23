@@ -14,6 +14,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AuthProvider, homeFor, useAuth } from '@/features/auth';
+import { useFollowSystemAppearance } from '@/features/settings/systemAppearance';
 import { initSentry, Sentry } from '@/lib/sentry';
 import { colorScheme, colors, fonts } from '@/theme';
 
@@ -24,6 +25,7 @@ void SplashScreen.preventAutoHideAsync();
 export default Sentry.wrap(RootLayout);
 
 function RootLayout() {
+  useFollowSystemAppearance();
   return (
     <AuthProvider>
       <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />

@@ -409,9 +409,32 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 
 ## Polish (found while testing, do after F9)
 
-| ID  | Area    | What                                                  | Reported by | Owner   | Status |
-| --- | ------- | ----------------------------------------------------- | ----------- | ------- | ------ |
-| P1  | Lock In | Flexible session length: "until I stop" + custom time | Younes-SEG  | RoheenG | Done   |
+| ID  | Area     | What                                                                                        | Reported by | Owner   | Status    |
+| --- | -------- | ------------------------------------------------------------------------------------------- | ----------- | ------- | --------- |
+| P1  | Lock In  | Flexible session length: "until I stop" + custom time                                       | Younes-SEG  | RoheenG | Done      |
+| P2  | Settings | CRASH switching Appearance Dark → Light (reload inside the tap)                             | RoheenG     | RoheenG | In review |
+| P3  | Auth     | Show/hide (eye) on every password field                                                     | RoheenG     | RoheenG | Todo      |
+| P4  | Auth     | Forgot password: no "Password saved" screen; sign in + "Password updated" toast             | RoheenG     | RoheenG | Todo      |
+| P5  | Profile  | Icon picker: selecting an icon makes the photo area above jump                              | RoheenG     | RoheenG | Todo      |
+| P6  | Profile  | Icon + photo side by side; "Show my private photo to friends" toggle (server-enforced)      | RoheenG     | RoheenG | Todo      |
+| P7  | Me       | "Complete your profile" only for required fields (not the optional photo)                   | RoheenG     | RoheenG | Todo      |
+| P8  | Settings | "Delete my account" last on the Settings screen (below Legal + version)                     | RoheenG     | RoheenG | Todo      |
+| P9  | Settings | Switches flip on one tap (whole row), no half-drag                                          | RoheenG     | RoheenG | Todo      |
+| P10 | Settings | CRASH on Appearance → System + follow the phone's dark mode while open (part of P2)         | RoheenG     | RoheenG | In review |
+| P11 | Map      | Map follows dark mode (iOS dark map, dark Google style); recheck pin/card contrast          | RoheenG     | RoheenG | Todo      |
+| P12 | Map      | Cuter pins: purple map-pin + soft label, friendly short names, "Morisset + UCU" when merged | RoheenG     | RoheenG | Todo      |
+| P13 | Map      | Start zoomed in (most buildings separate), tighter fit padding                              | RoheenG     | RoheenG | Todo      |
+| P14 | Lock In  | Sticky Lock In button above the tab bar; disabled until building + floor                    | RoheenG     | RoheenG | Todo      |
+
+### P2 + P10 — Appearance crash
+
+- Cause: Settings reloaded the app (`DevSettings.reload()`) synchronously inside the tap handler,
+  while React was still committing that tap's state update; any switch (Dark → Light, → System)
+  could crash. Fix: `applyAppearance` saves, then reloads after `config.appearanceReloadDelayMs`
+  with Expo's `reloadAppAsync` (works in Expo Go, dev and store builds); rapid taps collapse into
+  one reload. In System mode the app also follows the phone's light/dark switch while open
+  (`useFollowSystemAppearance`, foreground only, ignores iOS's snapshot flicker).
+  Tests: `__tests__/appearance-test.ts`.
 
 ### P1 — Flexible lock-in length
 

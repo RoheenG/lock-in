@@ -14,6 +14,10 @@ export const config = {
   customLengthMinMinutes: 15,
   maxSessionMinutes: 240,
   otpLength: 6,
+  /** Settings → Appearance: wait for the tap's UI update to finish before reloading (ISSUES P2). */
+  appearanceReloadDelayMs: 300,
+  /** Phone switched light/dark (Appearance → System): wait this long to ignore iOS's background flicker. */
+  systemAppearanceSettleMs: 800,
 } as const;
 
 export const env = {
