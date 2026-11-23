@@ -72,8 +72,10 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
 
 - **App:** Expo SDK 58 (React Native 0.88) + TypeScript (strict) + Expo Router (routes in `src/app/`).
 - **Backend:** Supabase — Auth (email OTP), Postgres + RLS, Realtime, Storage, Edge Functions.
-- **Map:** `react-native-maps` — pastel `customMapStyle` on Android (`src/theme/mapStyle.ts`),
-  Apple's `mutedStandard` on iOS. Building pins only; never `showsUserLocation`. Web previews
+- **Map:** `react-native-maps` — pastel (light) or night (dark) `customMapStyle` on Android
+  (`src/theme/mapStyle.ts`), Apple's `mutedStandard` + `userInterfaceStyle` on iOS; both follow the
+  app's light/dark choice. Pins = small purple map-pin + soft label with the friendly name
+  (`buildings.map_label`, else `short_name`). Building pins only; never `showsUserLocation`. Web previews
   use `CampusMap.web.tsx` (a list) because the map has no web support. Android builds need
   `GOOGLE_MAPS_ANDROID_API_KEY` (read by `app.config.ts`, never committed).
 - **Icons:** 24 preset pastel icons — our own artwork drawn with `react-native-svg`

@@ -75,6 +75,7 @@ export type Database = {
           id: string;
           latitude: number;
           longitude: number;
+          map_label: string | null;
           name: string;
           name_fr: string | null;
           needs_verification: boolean;
@@ -88,6 +89,7 @@ export type Database = {
           id?: string;
           latitude: number;
           longitude: number;
+          map_label?: string | null;
           name: string;
           name_fr?: string | null;
           needs_verification?: boolean;
@@ -100,6 +102,7 @@ export type Database = {
           id?: string;
           latitude?: number;
           longitude?: number;
+          map_label?: string | null;
           name?: string;
           name_fr?: string | null;
           needs_verification?: boolean;
