@@ -413,15 +413,15 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 | ID  | Area     | What                                                                                        | Reported by | Owner   | Status    |
 | --- | -------- | ------------------------------------------------------------------------------------------- | ----------- | ------- | --------- |
 | P1  | Lock In  | Flexible session length: "until I stop" + custom time                                       | Younes-SEG  | RoheenG | Done      |
-| P2  | Settings | CRASH switching Appearance Dark → Light (reload inside the tap)                             | RoheenG     | RoheenG | In review |
-| P3  | Auth     | Show/hide (eye) on every password field                                                     | RoheenG     | RoheenG | Todo      |
-| P4  | Auth     | Forgot password: no "Password saved" screen; sign in + "Password updated" toast             | RoheenG     | RoheenG | Todo      |
+| P2  | Settings | CRASH switching Appearance Dark → Light (reload inside the tap)                             | RoheenG     | RoheenG | Done      |
+| P3  | Auth     | Show/hide (eye) on every password field                                                     | RoheenG     | RoheenG | In review |
+| P4  | Auth     | Forgot password: no "Password saved" screen; sign in + "Password updated" toast             | RoheenG     | RoheenG | In review |
 | P5  | Profile  | Icon picker: selecting an icon makes the photo area above jump                              | RoheenG     | RoheenG | Todo      |
 | P6  | Profile  | Icon + photo side by side; "Show my private photo to friends" toggle (server-enforced)      | RoheenG     | RoheenG | Todo      |
 | P7  | Me       | "Complete your profile" only for required fields (not the optional photo)                   | RoheenG     | RoheenG | Todo      |
 | P8  | Settings | "Delete my account" last on the Settings screen (below Legal + version)                     | RoheenG     | RoheenG | In review |
 | P9  | Settings | Switches flip on one tap (whole row), no half-drag                                          | RoheenG     | RoheenG | In review |
-| P10 | Settings | CRASH on Appearance → System + follow the phone's dark mode while open (part of P2)         | RoheenG     | RoheenG | In review |
+| P10 | Settings | CRASH on Appearance → System + follow the phone's dark mode while open (part of P2)         | RoheenG     | RoheenG | Done      |
 | P11 | Map      | Map follows dark mode (iOS dark map, dark Google style); recheck pin/card contrast          | RoheenG     | RoheenG | Todo      |
 | P12 | Map      | Cuter pins: purple map-pin + soft label, friendly short names, "Morisset + UCU" when merged | RoheenG     | RoheenG | Todo      |
 | P13 | Map      | Start zoomed in (most buildings separate), tighter fit padding                              | RoheenG     | RoheenG | Todo      |

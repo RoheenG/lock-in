@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Button, TextField } from '@/components/ui';
+import { Button, PasswordField } from '@/components/ui';
 
 import { emailDomain, signInWithPassword } from './api';
 
@@ -39,12 +39,10 @@ export function PasswordSignIn({
 
   return (
     <>
-      <TextField
+      <PasswordField
         label={t('auth.passwordLabel')}
         value={password}
         onChangeText={setPassword}
-        secureTextEntry
-        autoCapitalize="none"
         autoComplete="current-password"
         textContentType="password"
         returnKeyType="go"

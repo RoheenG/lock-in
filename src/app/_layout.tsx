@@ -13,6 +13,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ToastHost } from '@/components/ui';
 import { AuthProvider, homeFor, useAuth } from '@/features/auth';
 import { useFollowSystemAppearance } from '@/features/settings/systemAppearance';
 import { initSentry, Sentry } from '@/lib/sentry';
@@ -30,6 +31,7 @@ function RootLayout() {
     <AuthProvider>
       <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
       <RootNavigator />
+      <ToastHost />
     </AuthProvider>
   );
 }
