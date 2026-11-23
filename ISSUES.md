@@ -425,7 +425,7 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 | P11 | Map      | Map follows dark mode (iOS dark map, dark Google style); recheck pin/card contrast          | RoheenG     | RoheenG | Todo      |
 | P12 | Map      | Cuter pins: purple map-pin + soft label, friendly short names, "Morisset + UCU" when merged | RoheenG     | RoheenG | Todo      |
 | P13 | Map      | Start zoomed in (most buildings separate), tighter fit padding                              | RoheenG     | RoheenG | Todo      |
-| P14 | Lock In  | Sticky Lock In button above the tab bar; disabled until building + floor                    | RoheenG     | RoheenG | Todo      |
+| P14 | Lock In  | Sticky Lock In button above the tab bar; disabled until building + floor                    | RoheenG     | RoheenG | In review |
 
 ### P2 + P10 — Appearance crash
 

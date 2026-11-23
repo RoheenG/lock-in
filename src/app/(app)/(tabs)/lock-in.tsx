@@ -1,12 +1,13 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useRef } from 'react';
-import { ActivityIndicator, View, type ScrollViewInstance } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
+import { ActivityIndicator, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Screen } from '@/components/ui';
 import { useAuth } from '@/features/auth';
 import { ActiveSession } from '@/features/lockin/components/ActiveSession';
 import { FinishProfileButton } from '@/features/lockin/components/FinishProfileButton';
+import { LockInButton } from '@/features/lockin/components/LockInButton';
 import { LockInForm } from '@/features/lockin/components/LockInForm';
 import { useLockIn } from '@/features/lockin/useLockIn';
 import { colors, spacing } from '@/theme';
@@ -29,9 +30,30 @@ function LockInScreen({ userId }: { userId: string }) {
   const { session } = lockIn;
   const scrollRef = useRef<ScrollViewInstance>(null);
   const formY = useRef(0);
+  const submitRef = useRef<(() => void) | null>(null);
+  const [ready, setReady] = useState(false);
+  const onReadyChange = useCallback((r: boolean) => setReady(r), []);
+  const showForm = !lockIn.loading && !session;
+
+  // Sticky at the bottom (above the tab bar); disabled until a building AND floor are picked.
+  const footer = showForm ? (
+    <>
+      {!ready ? (
+        <AppText variant="caption" tone="muted" style={styles.center}>
+          {t('lockIn.pickPlace')}
+        </AppText>
+      ) : null}
+      <LockInButton
+        label={t('lockIn.button')}
+        onPress={() => submitRef.current?.()}
+        busy={lockIn.busy}
+        disabled={!ready}
+      />
+    </>
+  ) : null;
 
   return (
-    <Screen centered={false} scrollRef={scrollRef}>
+    <Screen centered={false} scrollRef={scrollRef} footer={footer}>
       <AppText variant="title">{session ? t('lockIn.activeTitle') : t('lockIn.title')}</AppText>
       {lockIn.ghost && !session ? <AppText tone="muted">{t('privacy.ghostOnLockIn')}</AppText> : null}
       {lockIn.autoEnded ? <AppText tone="success">{t('lockIn.autoEnded')}</AppText> : null}
@@ -60,7 +82,6 @@ function LockInScreen({ userId }: { userId: string }) {
             joiningName={joining ?? null}
             buildings={lockIn.buildings}
             courses={lockIn.courses}
-            busy={lockIn.busy}
             initialVisibility={lockIn.ghost ? 'private' : (lockIn.lastChoice?.visibility ?? 'friends')}
             initialCourseId={lockIn.lastChoice?.courseId ?? null}
             initialMinutes={lockIn.lastChoice?.minutes ?? null}
@@ -68,9 +89,13 @@ function LockInScreen({ userId }: { userId: string }) {
               scrollRef.current?.scrollTo({ y: Math.max(0, formY.current + y - spacing.xl), animated: true })
             }
             onStart={(input) => void lockIn.start(input)}
+            submitRef={submitRef}
+            onReadyChange={onReadyChange}
           />
         </View>
       )}
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({ center: { textAlign: 'center' } });

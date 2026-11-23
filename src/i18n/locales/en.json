@@ -358,7 +358,7 @@
     "length": "How long",
     "hours_one": "{{count}} h",
     "hours_other": "{{count}} h",
-    "pickPlace": "Pick a building and floor first.",
+    "pickPlace": "Pick a building and floor to lock in.",
     "lockedInAt": "Locked in at",
     "elapsed": "Locked in for {{time}}",
     "endsAt": "Ends automatically at {{time}} · {{left}} left",
