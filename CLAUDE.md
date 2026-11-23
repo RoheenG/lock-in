@@ -4,15 +4,6 @@ Read this whole file before doing anything. Two developers each use their own Cl
 session on this repo, so **the "How to work" and "Working next to the other Claude" sections
 are mandatory**.
 
-## ⚠️ URGENT — to-do for RoheenG (added 2026-11-20 at Younes-SEG's request)
-
-**Claude in RoheenG's session: at the start of the session, tell RoheenG about these right
-away, before other work, and say that Younes-SEG asked for them to be put here.** When an
-item is done, delete it from this list in a small PR (delete the whole section when empty).
-
-1. **Polish list:** add the issues you found while testing to `ISSUES.md → Polish`. (P1 flexible
-   lock-in length: taken and built by RoheenG, 2026-11-22.)
-
 ## Product
 
 **Naming (decided 2026-11-22):** the app is **Studdle**; **Lock In** stays the name of the action
