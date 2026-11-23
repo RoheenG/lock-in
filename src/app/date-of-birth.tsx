@@ -61,7 +61,7 @@ export default function DateOfBirthScreen() {
             value={day}
             onChangeText={(v) => setDay(digits(v, 2))}
             keyboardType="number-pad"
-            placeholder="DD"
+            placeholder={t('age.dayPlaceholder')}
           />
         </View>
         <View style={styles.small}>
@@ -70,7 +70,7 @@ export default function DateOfBirthScreen() {
             value={month}
             onChangeText={(v) => setMonth(digits(v, 2))}
             keyboardType="number-pad"
-            placeholder="MM"
+            placeholder={t('age.monthPlaceholder')}
           />
         </View>
         <View style={styles.large}>
@@ -79,7 +79,7 @@ export default function DateOfBirthScreen() {
             value={year}
             onChangeText={(v) => setYear(digits(v, 4))}
             keyboardType="number-pad"
-            placeholder="YYYY"
+            placeholder={t('age.yearPlaceholder')}
           />
         </View>
       </View>
