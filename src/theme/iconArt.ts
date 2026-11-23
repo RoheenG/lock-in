@@ -46,4 +46,6 @@ export const iconSizes = {
   tile: 64,
   preview: 160,
   badge: 40,
+  /** Icon + photo shown side by side (Edit profile, onboarding). */
+  pair: 104,
 } as const;

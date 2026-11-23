@@ -52,7 +52,9 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
    PUBLIC ICON (preset list in `profile_icons`; art in `src/features/icon`) and may add an
    optional PROFILE PHOTO. The photo (its path in `profile_photos` AND the Storage file) is only
    ever returned to the **owner and their accepted friends** (`can_see_photo()` /
-   `visible_photo_path()`, tested in `09_icons_photos`). Everyone else — classmates on the map,
+   `visible_photo_path()`, tested in `09_icons_photos`), and to friends only while the owner's
+   "Show my private photo to friends" (`privacy_settings.photo_visible_to_friends`, default on)
+   is on (tested in `12_photo_toggle`). Everyone else — classmates on the map,
    search results, friend requests, non-friend profiles, blocked users — gets the icon. Clients
    never decide this: render `PersonPicture` with exactly the `photo_path` the server returned.
    Map pins and the building sheet show a friend's photo (else the icon); `CampusMap` prefetches
