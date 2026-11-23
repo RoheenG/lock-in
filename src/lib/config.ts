@@ -14,6 +14,9 @@ export const config = {
   customLengthMinMinutes: 15,
   maxSessionMinutes: 240,
   otpLength: 6,
+  /** Toasts ("Password updated"): how long they stay, and their fade in/out. */
+  toastVisibleMs: 2500,
+  toastFadeMs: 200,
 } as const;
 
 export const env = {

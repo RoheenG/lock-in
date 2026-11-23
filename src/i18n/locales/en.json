@@ -39,8 +39,6 @@
     "passwordMismatch": "The two passwords don't match.",
     "passwordSame": "That's already your password.",
     "savePassword": "Save password",
-    "passwordSavedTitle": "Password saved",
-    "passwordSavedBody": "Next time, tap \"Sign in with a password\" on the sign-in screen.",
     "devAccountsTitle": "Dev accounts (local testing only)",
     "devAccountsHint": "Sign in as a fake classmate without a code. Only shows when the app uses your local test database.",
     "devAccountsFailed": "Couldn't sign in. Run `npm run db:dev-accounts` on your computer first.",
@@ -51,7 +49,11 @@
     "emailNotConfirmed": "This email isn't confirmed yet. Go back and use \"Email me a code\".",
     "createPasswordTitle": "Create a password (optional)",
     "resetPasswordTitle": "Set a new password",
-    "skipForNow": "Skip for now"
+    "skipForNow": "Skip for now",
+    "passwordUpdatedToast": "Password updated",
+    "passwordSavedToast": "Password saved",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "age": {
     "title": "When's your birthday?",

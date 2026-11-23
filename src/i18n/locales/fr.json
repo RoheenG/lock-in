@@ -39,8 +39,6 @@
     "passwordMismatch": "Les deux mots de passe ne correspondent pas.",
     "passwordSame": "C'est déjà ton mot de passe.",
     "savePassword": "Enregistrer le mot de passe",
-    "passwordSavedTitle": "Mot de passe enregistré",
-    "passwordSavedBody": "La prochaine fois, touche « Se connecter avec un mot de passe » à l'écran de connexion.",
     "devAccountsTitle": "Comptes de test (tests locaux seulement)",
     "devAccountsHint": "Connecte-toi comme un faux camarade sans code. S'affiche seulement quand l'app utilise ta base de données de test locale.",
     "devAccountsFailed": "Connexion impossible. Lance d'abord `npm run db:dev-accounts` sur ton ordinateur.",
@@ -51,7 +49,11 @@
     "emailNotConfirmed": "Ce courriel n'est pas encore confirmé. Reviens en arrière et choisis « M'envoyer un code par courriel ».",
     "createPasswordTitle": "Créer un mot de passe (facultatif)",
     "resetPasswordTitle": "Choisir un nouveau mot de passe",
-    "skipForNow": "Plus tard"
+    "skipForNow": "Plus tard",
+    "passwordUpdatedToast": "Mot de passe mis à jour",
+    "passwordSavedToast": "Mot de passe enregistré",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
   },
   "age": {
     "title": "C'est quand, ta fête?",
