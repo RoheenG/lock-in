@@ -9,6 +9,7 @@ import type { Building, MyCourse, SessionLength, SessionNoteType, SessionVisibil
 import { useVisibilityChoice } from '../useVisibilityChoice';
 import { Highlightable } from './Highlightable';
 import { LengthPicker } from './LengthPicker';
+import { JoiningNote } from './JoiningNote';
 import { LockInButton } from './LockInButton';
 import { VisibilityPicker } from './VisibilityPicker';
 
@@ -26,6 +27,7 @@ export function LockInForm({
   initialVisibility,
   initialMinutes,
   onRevealCourse,
+  joiningName,
 }: {
   buildings: Building[];
   courses: MyCourse[];
@@ -42,6 +44,8 @@ export function LockInForm({
   initialMinutes?: SessionLength;
   /** Scroll so the Course row (at `y` inside this form) is visible. */
   onRevealCourse?: (y: number) => void;
+  /** Set after accepting an invite: the friend's name, so the form says "Ana is here". */
+  joiningName?: string | null;
 }) {
   const { t } = useTranslation();
   const [buildingId, setBuildingId] = useState<string | null>(initialBuildingId ?? null);
@@ -85,8 +89,15 @@ export function LockInForm({
     });
   };
 
+  // After accepting an invite: where the friend is, so nobody changes it by reflex.
+  const joinBuilding = buildings.find((b) => b.id === initialBuildingId);
+  const stillThere = buildingId === initialBuildingId && (!initialFloor || floor === initialFloor);
+
   return (
     <View style={styles.form}>
+      {joiningName && joinBuilding ? (
+        <JoiningNote name={joiningName} building={joinBuilding} floor={initialFloor ?? null} stillThere={stillThere} />
+      ) : null}
       <ChipGroup
         label={t('lockIn.building')}
         options={buildings.map((b) => ({ value: b.id, label: b.name }))}

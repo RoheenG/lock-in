@@ -379,7 +379,10 @@
     "moreTime": "15 minutes more",
     "untilStopHint": "Ends when you tap End, or automatically after 4 h.",
     "fixedLengthHint": "Ends automatically. You can still end it early.",
-    "untilStopEndsAt": "Ends when you tap End · automatically at {{time}} at the latest"
+    "untilStopEndsAt": "Ends when you tap End · automatically at {{time}} at the latest",
+    "joiningHere": "📍 {{name}} is here: {{place}}",
+    "joiningHint": "Picked for you so you can join them. Change it only if you want to study somewhere else.",
+    "joiningElsewhere": "📍 {{name}} is at {{place}}. You picked somewhere else."
   },
   "stats": {
     "title": "Stats",

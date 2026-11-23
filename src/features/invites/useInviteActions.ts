@@ -52,7 +52,12 @@ export function useInviteActions(onChanged: () => void) {
         router.push({
           pathname: '/lock-in',
           params: invite.buildingId
-            ? { buildingId: invite.buildingId, ...(invite.floor ? { floor: invite.floor } : {}) }
+            ? {
+                buildingId: invite.buildingId,
+                ...(invite.floor ? { floor: invite.floor } : {}),
+                // Shown on the form: "Ana is here", so nobody changes the place by reflex.
+                ...(invite.otherDisplayName ? { joining: invite.otherDisplayName } : {}),
+              }
             : {},
         });
       }),

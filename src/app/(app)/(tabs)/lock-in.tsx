@@ -21,7 +21,11 @@ function LockInScreen({ userId }: { userId: string }) {
   const { t } = useTranslation();
   const lockIn = useLockIn(userId);
   // F9: accepting an invite opens this tab with the inviter's building/floor.
-  const { buildingId, floor } = useLocalSearchParams<{ buildingId?: string; floor?: string }>();
+  const { buildingId, floor, joining } = useLocalSearchParams<{
+    buildingId?: string;
+    floor?: string;
+    joining?: string;
+  }>();
   const { session } = lockIn;
   const scrollRef = useRef<ScrollViewInstance>(null);
   const formY = useRef(0);
@@ -53,6 +57,7 @@ function LockInScreen({ userId }: { userId: string }) {
             key={`${buildingId ?? ''}:${floor ?? ''}:${lockIn.lastChoice?.visibility ?? ''}:${lockIn.ghost}:${lockIn.lastChoice?.courseId ?? ''}`}
             initialBuildingId={buildingId ?? null}
             initialFloor={floor ?? null}
+            joiningName={joining ?? null}
             buildings={lockIn.buildings}
             courses={lockIn.courses}
             busy={lockIn.busy}
