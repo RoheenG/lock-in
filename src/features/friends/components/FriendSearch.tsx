@@ -67,7 +67,17 @@ export function FriendSearch({ onChanged }: { onChanged: () => void }) {
           year={p.year}
           icon={p.icon}
           photoPath={p.photoPath}
-          right={<FriendshipButton userId={p.userId} name={p.displayName} state={p.friendship} onChanged={changed} />}
+          {...(p.friendship === 'request_received'
+            ? {
+                footer: (
+                  <FriendshipButton userId={p.userId} name={p.displayName} state={p.friendship} onChanged={changed} />
+                ),
+              }
+            : {
+                right: (
+                  <FriendshipButton userId={p.userId} name={p.displayName} state={p.friendship} onChanged={changed} />
+                ),
+              })}
         />
       ))}
     </View>
