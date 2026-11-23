@@ -433,9 +433,14 @@
     "editClassesTitle": "Tes cours",
     "completeTitle": "Complète ton profil",
     "completeBody": "Ajoute {{missing}} pour compléter ton profil.",
-    "missingClasses": "tes cours",
     "and": " et ",
-    "missingPhoto": "une photo pour tes amis"
+    "missing": {
+      "name": "ton nom",
+      "program": "ton programme",
+      "year": "ton année",
+      "classes": "tes cours",
+      "icon": "une icône publique"
+    }
   },
   "welcome": {
     "logIn": "Se connecter",
