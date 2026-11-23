@@ -1,0 +1,70 @@
+name: deploy-prod
+
+# Deploys to the PRODUCTION Supabase project (Canada Central). Manual only — it never runs on
+# a merge. Run it from the Actions tab → deploy-prod → "Run workflow" (on main), after the same
+# migrations are already live and tested on lock-in-dev. See docs/PRODUCTION.md.
+#
+# Secrets live in the GitHub Environment "production" (repo Settings → Environments), which can
+# require a reviewer to approve each run:
+#   SUPABASE_PROD_DB_URL     session-pooler URI of the production database (never printed)
+#   SUPABASE_ACCESS_TOKEN    personal access token (supabase.com → Account → Access tokens),
+#                            only needed to deploy the delete-account Edge Function
+#   SUPABASE_PROD_PROJECT_REF  the production project ref (e.g. abcdefghijklmnop)
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "production" to deploy migrations + Edge Functions to the PRODUCTION project'
+        required: true
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'production'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check the secrets are configured (without printing them)
+        env:
+          SUPABASE_PROD_DB_URL: ${{ secrets.SUPABASE_PROD_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_PROD_DB_URL" ]; then
+            echo "::error::Environment secret SUPABASE_PROD_DB_URL is not set (docs/PRODUCTION.md)."
+            exit 1
+          fi
+
+      - name: Preview migrations (dry run)
+        env:
+          SUPABASE_PROD_DB_URL: ${{ secrets.SUPABASE_PROD_DB_URL }}
+        run: npx supabase db push --remote="$SUPABASE_PROD_DB_URL" --dry-run --skip-vault --yes
+
+      - name: Push migrations to production
+        env:
+          SUPABASE_PROD_DB_URL: ${{ secrets.SUPABASE_PROD_DB_URL }}
+        run: npx supabase db push --remote="$SUPABASE_PROD_DB_URL" --skip-vault --yes
+
+      - name: Deploy the delete-account Edge Function
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROJECT_REF: ${{ secrets.SUPABASE_PROD_PROJECT_REF }}
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$PROJECT_REF" ]; then
+            echo "::warning::SUPABASE_ACCESS_TOKEN / SUPABASE_PROD_PROJECT_REF not set: Edge Function not deployed."
+            exit 0
+          fi
+          npx supabase functions deploy delete-account --project-ref "$PROJECT_REF"
