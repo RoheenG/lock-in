@@ -879,6 +879,7 @@ export type Database = {
         Returns: {
           building_id: string;
           building_name: string;
+          building_name_fr: string;
           created_at: string;
           direction: string;
           expires_at: string;

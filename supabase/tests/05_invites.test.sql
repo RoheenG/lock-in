@@ -21,6 +21,8 @@ select throws_like($$ insert into public.session_invites (from_user, to_user, ki
   '%permission denied%', 'no direct INSERT on invites');
 
 select tests.as_user('fri');
+select is((select building_name_fr from public.get_my_invites() where kind = 'invite' limit 1), 'Bibliothèque Morisset',
+  'invites carry the French building name too (S6)');
 select is((public.request_to_join(pg_temp.open_session('ana'))).to_user, tests.uid('ana'), 'a friend can ask to join; it goes to the owner');
 select results_eq($$ select direction || ' ' || kind || ' @ ' || building_name || ' fl ' || floor from public.get_my_invites() order by 1 $$,
   $$ values ('incoming invite @ Morisset Library fl 2'), ('outgoing join_request @ Morisset Library fl 2') $$,

@@ -12,42 +12,42 @@ How to use this file (humans and Claude):
 
 ## Board
 
-| ID  | Type | Task                                          | Needs      | Owner      | Branch                           | Status    |
-| --- | ---- | --------------------------------------------- | ---------- | ---------- | -------------------------------- | --------- |
-| S0  | Both | Scaffold, docs, schema, sign-in + 18+         | —          | Claude     | `main` (initial push)            | Done      |
-| B1  | BE   | Lock-in RPCs + expiry job                     | —          | RoheenG    | `feat/B1-lock-in-rpcs`           | Done      |
-| B2  | BE   | Friends RPCs, people search, mutuals          | —          | RoheenG    | `feat/B2-friends-rpcs`           | Done      |
-| B3  | BE   | Invites + join-request RPCs                   | B1, B2     | RoheenG    | `feat/B3-invites-rpcs`           | Done      |
-| B4  | BE   | Stats + streak RPCs                           | B1         | RoheenG    | `feat/B4-stats`                  | Done      |
-| B5  | BE   | Safety RPCs (blocked list, report)            | —          | Younes-SEG | `feat/B5-safety-rpcs`            | Done      |
-| B6  | BE   | RLS test suite (pgTAP) + CI job               | —          | RoheenG    | `feat/B6-rls-tests`              | Done      |
-| B7  | BE   | Verify uOttawa building coords + floors       | —          | RoheenG    | `feat/B7-F8-map-fixes`           | Done      |
-| F1  | FE   | Onboarding: details + classes                 | —          | Younes-SEG | `feat/F1-onboarding`             | Done      |
-| F2  | FE   | Onboarding: optional profile photo            | F1         | Younes-SEG | `feat/F2-profile-photo`          | Done      |
-| F3  | FE   | Avatar builder (replaced by H5 icons)         | F1         | Younes-SEG | `feat/F3-avatar-builder`         | Done      |
-| F4  | FE   | Tab shell + Settings screen                   | —          | RoheenG    | `feat/F4-tabs-settings`          | Done      |
-| F5  | FE   | Lock In screen (picker, timer, end)           | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`         | Done      |
-| F6  | FE   | Block + report UI                             | B5, F4     | Younes-SEG | `feat/F6-block-report`           | Done      |
-| F7  | FE   | Friends screen + user profile screen          | B2, F6     | Younes-SEG | `feat/F7-friends-profile`        | Done      |
-| F8  | FE   | Map + building sheet (live)                   | B1, F3, F6 | RoheenG    | `feat/F8-map`                    | Done      |
-| F9  | FE   | Invites screen + in-app alerts                | B3, F7     | Younes-SEG | `feat/F9-invites`                | Done      |
-| F10 | FE   | Stats screen + profile stats                  | B4         | RoheenG    | `feat/F10-stats-screen`          | Done      |
-| R1  | BE   | Google Maps API key for Android builds        | F8         | RoheenG    | `feat/R1-google-maps-key`        | Done      |
-| H1  | BE   | Sign-up email trigger (hook broke on hosted)  | —          | RoheenG    | `fix/domain-trigger`             | Done      |
-| H2  | FE   | Resume onboarding for incomplete profiles     | F1         | RoheenG    | `fix/resume-onboarding`          | Done      |
-| H3  | FE   | Clear login: password / code, reset, tests    | #32        | RoheenG    | `feat/clear-login`               | Done      |
-| H4  | FE   | Welcome (Log in / Sign up) + build stamp      | H3         | RoheenG    | `feat/welcome-login`             | Done      |
-| H5  | Both | Public icon + friends-only photo, default vis | H4         | RoheenG    | `feat/H5-icons-photos`           | Done      |
-| H6  | BE   | Drop the unused `profiles.avatar` column      | H5         | RoheenG    | `feat/H6-S6-cleanup`             | In review |
-| H7  | Both | 8 more icons (24) + evenly spaced picker      | H5         | RoheenG    | `feat/H7-more-icons`             | Done      |
-| H8  | Both | Lock In visibility UX + remember last choice  | H5         | RoheenG    | `feat/H8-lockin-visibility-ux`   | Done      |
-| S1  | FE   | Settings: Account section                     | —          | RoheenG    | `feat/S1-settings-account`       | Done      |
-| S2  | Both | Settings: Privacy & safety (server-enforced)  | S1         | RoheenG    | `feat/S2-settings-privacy`       | Done      |
-| S3  | FE   | Settings: Notifications (placeholders)        | S1         | RoheenG    | `feat/S3-settings-notifications` | Done      |
-| S4  | FE   | Settings: App — language (fr) + appearance    | S1         | RoheenG    | `feat/S4-settings-app`           | Done      |
-| S5  | FE   | Settings: Support + Legal                     | S1         | RoheenG    | `feat/S5-settings-support-legal` | Done      |
-| S6  | BE   | French building names (buildings.name_fr)     | S4         | RoheenG    | `feat/H6-S6-cleanup`             | In review |
-| L1  | —    | Real Privacy Policy + support email (launch)  | S5         | RoheenG    | —                                | Todo      |
+| ID  | Type | Task                                          | Needs      | Owner      | Branch                           | Status |
+| --- | ---- | --------------------------------------------- | ---------- | ---------- | -------------------------------- | ------ |
+| S0  | Both | Scaffold, docs, schema, sign-in + 18+         | —          | Claude     | `main` (initial push)            | Done   |
+| B1  | BE   | Lock-in RPCs + expiry job                     | —          | RoheenG    | `feat/B1-lock-in-rpcs`           | Done   |
+| B2  | BE   | Friends RPCs, people search, mutuals          | —          | RoheenG    | `feat/B2-friends-rpcs`           | Done   |
+| B3  | BE   | Invites + join-request RPCs                   | B1, B2     | RoheenG    | `feat/B3-invites-rpcs`           | Done   |
+| B4  | BE   | Stats + streak RPCs                           | B1         | RoheenG    | `feat/B4-stats`                  | Done   |
+| B5  | BE   | Safety RPCs (blocked list, report)            | —          | Younes-SEG | `feat/B5-safety-rpcs`            | Done   |
+| B6  | BE   | RLS test suite (pgTAP) + CI job               | —          | RoheenG    | `feat/B6-rls-tests`              | Done   |
+| B7  | BE   | Verify uOttawa building coords + floors       | —          | RoheenG    | `feat/B7-F8-map-fixes`           | Done   |
+| F1  | FE   | Onboarding: details + classes                 | —          | Younes-SEG | `feat/F1-onboarding`             | Done   |
+| F2  | FE   | Onboarding: optional profile photo            | F1         | Younes-SEG | `feat/F2-profile-photo`          | Done   |
+| F3  | FE   | Avatar builder (replaced by H5 icons)         | F1         | Younes-SEG | `feat/F3-avatar-builder`         | Done   |
+| F4  | FE   | Tab shell + Settings screen                   | —          | RoheenG    | `feat/F4-tabs-settings`          | Done   |
+| F5  | FE   | Lock In screen (picker, timer, end)           | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`         | Done   |
+| F6  | FE   | Block + report UI                             | B5, F4     | Younes-SEG | `feat/F6-block-report`           | Done   |
+| F7  | FE   | Friends screen + user profile screen          | B2, F6     | Younes-SEG | `feat/F7-friends-profile`        | Done   |
+| F8  | FE   | Map + building sheet (live)                   | B1, F3, F6 | RoheenG    | `feat/F8-map`                    | Done   |
+| F9  | FE   | Invites screen + in-app alerts                | B3, F7     | Younes-SEG | `feat/F9-invites`                | Done   |
+| F10 | FE   | Stats screen + profile stats                  | B4         | RoheenG    | `feat/F10-stats-screen`          | Done   |
+| R1  | BE   | Google Maps API key for Android builds        | F8         | RoheenG    | `feat/R1-google-maps-key`        | Done   |
+| H1  | BE   | Sign-up email trigger (hook broke on hosted)  | —          | RoheenG    | `fix/domain-trigger`             | Done   |
+| H2  | FE   | Resume onboarding for incomplete profiles     | F1         | RoheenG    | `fix/resume-onboarding`          | Done   |
+| H3  | FE   | Clear login: password / code, reset, tests    | #32        | RoheenG    | `feat/clear-login`               | Done   |
+| H4  | FE   | Welcome (Log in / Sign up) + build stamp      | H3         | RoheenG    | `feat/welcome-login`             | Done   |
+| H5  | Both | Public icon + friends-only photo, default vis | H4         | RoheenG    | `feat/H5-icons-photos`           | Done   |
+| H6  | BE   | Drop the unused `profiles.avatar` column      | H5         | RoheenG    | `feat/H6-S6-cleanup`             | Done   |
+| H7  | Both | 8 more icons (24) + evenly spaced picker      | H5         | RoheenG    | `feat/H7-more-icons`             | Done   |
+| H8  | Both | Lock In visibility UX + remember last choice  | H5         | RoheenG    | `feat/H8-lockin-visibility-ux`   | Done   |
+| S1  | FE   | Settings: Account section                     | —          | RoheenG    | `feat/S1-settings-account`       | Done   |
+| S2  | Both | Settings: Privacy & safety (server-enforced)  | S1         | RoheenG    | `feat/S2-settings-privacy`       | Done   |
+| S3  | FE   | Settings: Notifications (placeholders)        | S1         | RoheenG    | `feat/S3-settings-notifications` | Done   |
+| S4  | FE   | Settings: App — language (fr) + appearance    | S1         | RoheenG    | `feat/S4-settings-app`           | Done   |
+| S5  | FE   | Settings: Support + Legal                     | S1         | RoheenG    | `feat/S5-settings-support-legal` | Done   |
+| S6  | BE   | French building names (buildings.name_fr)     | S4         | RoheenG    | `feat/H6-S6-cleanup`             | Done   |
+| L1  | —    | Real Privacy Policy + support email (launch)  | S5         | RoheenG    | —                                | Todo   |
 
 **Split (vertical slices = fewer conflicts):**
 
@@ -275,8 +275,8 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 - **Built:** `app.config.ts` reads `GOOGLE_MAPS_ANDROID_API_KEY` (`.env` / EAS env var) into
   `android.config.googleMaps.apiKey` (kept out of the public config) and fails Android EAS
   builds without it. README → "Android builds: Google Maps key".
-- **Still to decide (RoheenG):** the Android package / iOS bundle id (e.g. `ca.lockin.app`) —
-  needed for any store build and to restrict the key. Then create the key and add it to EAS.
+- **Decided:** app id `com.studdleapp.app` (Younes-SEG, #55); the key is in EAS. Restricting it
+  to the package + SHA-1 after the first build is ISSUES L5.
 
 ### F9 — Invites (FE)
 
@@ -305,8 +305,8 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 
 - **H6 + S6 (RoheenG):** `profiles.avatar` is dropped. `buildings.name_fr` holds French names;
   `fetchBuildings()` returns `name` in the app's language. When you add a building, add its
-  `name_fr` in the same migration. Invites still show the English building name (from
-  `get_my_invites`): small follow-up if it matters.
+  `name_fr` in the same migration. Invites show it too: `get_my_invites()` returns
+  `building_name_fr` and the app picks it in French (`fix/S6-invites-french`).
 
 - **S4 (RoheenG): French + dark mode.** Younes-SEG, when you add a string to `en.json`, add the
   same key to `fr.json` too (it won't compile otherwise). For colours, use `colors.primaryText`
@@ -407,9 +407,9 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 
 ## Polish (found while testing, do after F9)
 
-| ID  | Area    | What                                                  | Reported by | Owner   | Status    |
-| --- | ------- | ----------------------------------------------------- | ----------- | ------- | --------- |
-| P1  | Lock In | Flexible session length: "until I stop" + custom time | Younes-SEG  | RoheenG | In review |
+| ID  | Area    | What                                                  | Reported by | Owner   | Status |
+| --- | ------- | ----------------------------------------------------- | ----------- | ------- | ------ |
+| P1  | Lock In | Flexible session length: "until I stop" + custom time | Younes-SEG  | RoheenG | Done   |
 
 ### P1 — Flexible lock-in length
 
@@ -436,8 +436,14 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   `npm run legal:export`). Written in plain language by Claude for Younes-SEG; not legal advice.
 - ~~**L2 — Real support email**~~ — done: `studdleapp+support@gmail.com` (Gmail alias of studdleapp@gmail.com;
   filter `to:studdleapp+support@gmail.com` into a Support label). Set in EAS + `config.ts` fallback.
-- **L3 — Public web copy:** App Store / Play need a Privacy Policy URL. Host `legal/*.md`
-  (e.g. GitHub Pages or the future landing page).
+- **L3 — Public web copy:** App Store / Play need a Privacy Policy URL. `npm run legal:export` now
+  also builds a ready-to-host static site in `legal/site/` (EN + FR Privacy Policy + Terms,
+  light/dark, mobile) plus French Markdown in `legal/fr/`. **Left (RoheenG):** put `legal/site/`
+  online. The repo is private, so free GitHub Pages won't serve it from here: either a small
+  **public** repo (e.g. `studdle-legal`, Pages on) with the folder copied in, or drag the folder
+  onto Netlify Drop / Cloudflare Pages. Then put the URL in the store listings.
+- **Fixed 2026-11-23:** the French policy was missing the crash-report (Sentry) update from #48,
+  and both languages said the app never uses the camera (it does, only for "Take a photo").
 - **L4 — Check before each release:** if the app starts collecting something new (push
   tokens, analytics, a new provider), update `legalDocs` + the "Last updated" date first.
 
