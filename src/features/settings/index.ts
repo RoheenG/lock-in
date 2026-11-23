@@ -8,3 +8,4 @@ export * from './components/SupportSection';
 export * from './components/LegalSection';
 export * from './components/AppSection';
 export * from './systemAppearance';
+export * from './components/SwitchRow';
