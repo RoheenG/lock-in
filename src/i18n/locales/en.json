@@ -202,16 +202,22 @@
   "photo": {
     "title": "Add a photo? (only friends see it)",
     "subtitle": "Optional. Your friends see your photo; everyone else sees your icon.",
-    "yourPhoto": "Your profile photo",
     "noPhoto": "No photo",
     "remove": "Remove photo",
     "failed": "Couldn't save your photo. Please try again.",
     "editTitle": "Profile photo",
-    "friendsOnly": "Only you and your friends can see your photo.",
     "chooseFromLibrary": "Choose from library",
     "changeFromLibrary": "Change from library",
     "takePhoto": "Take a photo",
-    "cameraDenied": "Camera access is off. Allow it in your phone's Settings, or choose from your library."
+    "cameraDenied": "Camera access is off. Allow it in your phone's Settings, or choose from your library.",
+    "publicIcon": "Public icon",
+    "everyoneSees": "Everyone sees it",
+    "privatePhoto": "Private photo",
+    "friendsOnlyShort": "Only friends see it",
+    "hiddenFromFriends": "Hidden: friends see your icon",
+    "showToFriends": "Show my private photo to friends",
+    "showToFriendsOnHint": "Your friends see this photo. Everyone else sees your icon.",
+    "showToFriendsOffHint": "Off: your friends see your icon too. Only you see the photo."
   },
   "friends": {
     "searchLabel": "Find people",
@@ -513,7 +519,7 @@
       },
       "photo": {
         "q": "Who sees my photo?",
-        "a": "Only you and your friends. Everyone else sees your icon."
+        "a": "Only you, and your friends while \"Show my private photo to friends\" is on (Edit profile, or Settings → Privacy & safety). Everyone else sees your icon."
       },
       "ghost": {
         "q": "What does Ghost mode do?",
@@ -533,7 +539,7 @@
       },
       "delete": {
         "q": "How do I delete my account?",
-        "a": "Settings → Account → Delete my account. It permanently removes your profile, photo, friends and history."
+        "a": "Settings → Delete my account (at the very bottom). It permanently removes your profile, photo, friends and history."
       }
     }
   },
@@ -625,7 +631,7 @@
       },
       "visibility": {
         "title": "4. Who can see what",
-        "body": "• Your icon, name, program and year: other students at your school (unless you're in Ghost mode, have blocked them, or they've blocked you).\n• Your photo: only you and your friends.\n• Your lock-ins: only who you choose each time (Just me, Friends, or Friends + classmates in that course). Lock-ins end automatically.\n• Your classes: everyone at your school or friends only (your choice).\n• Your stats: friends only, or only you (your choice).\n• Your email, date of birth, password, blocks and reports: never shown to other users.\n• People you block (and people who block you) can't see you anywhere."
+        "body": "• Your icon, name, program and year: other students at your school (unless you're in Ghost mode, have blocked them, or they've blocked you).\n• Your photo: only you, and your friends unless you turn that off (your choice).\n• Your lock-ins: only who you choose each time (Just me, Friends, or Friends + classmates in that course). Lock-ins end automatically.\n• Your classes: everyone at your school or friends only (your choice).\n• Your stats: friends only, or only you (your choice).\n• Your email, date of birth, password, blocks and reports: never shown to other users.\n• People you block (and people who block you) can't see you anywhere."
       },
       "providers": {
         "title": "5. Services we use",

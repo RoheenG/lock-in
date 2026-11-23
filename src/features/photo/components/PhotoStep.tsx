@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Button } from '@/components/ui';
+import { useIconChoice } from '@/features/icon';
 
-import { PhotoEditor } from './PhotoEditor';
+import { ProfilePictures } from './ProfilePictures';
 
 /**
  * Last onboarding step: optional real photo ("only friends see it"), then Finish.
@@ -14,6 +15,7 @@ export function PhotoStep({ onBack, onFinish }: { onBack: () => void; onFinish: 
   const [busy, setBusy] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { choice: icon } = useIconChoice();
 
   async function finish() {
     setError(null);
@@ -28,7 +30,7 @@ export function PhotoStep({ onBack, onFinish }: { onBack: () => void; onFinish: 
     <>
       <AppText variant="title">{t('photo.title')}</AppText>
       <AppText tone="muted">{t('photo.subtitle')}</AppText>
-      <PhotoEditor onBusyChange={setBusy} />
+      <ProfilePictures icon={icon} onBusyChange={setBusy} />
       {error ? (
         <AppText variant="caption" tone="danger">
           {error}

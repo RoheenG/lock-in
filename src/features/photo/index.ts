@@ -5,3 +5,6 @@ export * from './components/PhotoStep';
 export * from './components/PhotoEditor';
 export * from './components/PersonPicture';
 export * from './usePrefetchedPhotos';
+export * from './components/PicturePair';
+export * from './components/PhotoSharingSwitch';
+export * from './components/ProfilePictures';

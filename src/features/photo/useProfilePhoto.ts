@@ -61,3 +61,5 @@ export function useProfilePhoto() {
 
   return { hasPhoto: path !== null, url, busy, choose, remove };
 }
+
+export type ProfilePhoto = ReturnType<typeof useProfilePhoto>;

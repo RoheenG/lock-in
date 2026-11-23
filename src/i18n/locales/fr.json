@@ -202,16 +202,22 @@
   "photo": {
     "title": "Ajouter une photo? (seuls tes amis la voient)",
     "subtitle": "Facultatif. Tes amis voient ta photo; tous les autres voient ton icône.",
-    "yourPhoto": "Ta photo de profil",
     "noPhoto": "Aucune photo",
     "remove": "Retirer la photo",
     "failed": "Impossible d'enregistrer ta photo. Réessaie.",
     "editTitle": "Photo de profil",
-    "friendsOnly": "Seuls toi et tes amis pouvez voir ta photo.",
     "chooseFromLibrary": "Choisir dans la photothèque",
     "changeFromLibrary": "Changer depuis la photothèque",
     "takePhoto": "Prendre une photo",
-    "cameraDenied": "L'accès à l'appareil photo est désactivé. Autorise-le dans les Réglages de ton téléphone, ou choisis une photo dans ta photothèque."
+    "cameraDenied": "L'accès à l'appareil photo est désactivé. Autorise-le dans les Réglages de ton téléphone, ou choisis une photo dans ta photothèque.",
+    "publicIcon": "Icône publique",
+    "everyoneSees": "Tout le monde la voit",
+    "privatePhoto": "Photo privée",
+    "friendsOnlyShort": "Seuls tes amis la voient",
+    "hiddenFromFriends": "Masquée : tes amis voient ton icône",
+    "showToFriends": "Montrer ma photo privée à mes amis",
+    "showToFriendsOnHint": "Tes amis voient cette photo. Les autres voient ton icône.",
+    "showToFriendsOffHint": "Désactivé : tes amis voient aussi ton icône. Toi seul·e vois la photo."
   },
   "friends": {
     "searchLabel": "Trouver des gens",
@@ -513,7 +519,7 @@
       },
       "photo": {
         "q": "Qui voit ma photo?",
-        "a": "Seulement toi et tes amis. Tous les autres voient ton icône."
+        "a": "Seulement toi, et tes amis tant que « Montrer ma photo privée à mes amis » est activé (Modifier le profil, ou Paramètres → Confidentialité et sécurité). Tous les autres voient ton icône."
       },
       "ghost": {
         "q": "À quoi sert le mode fantôme?",
@@ -533,7 +539,7 @@
       },
       "delete": {
         "q": "Comment supprimer mon compte?",
-        "a": "Paramètres → Compte → Supprimer mon compte. Cela efface définitivement ton profil, ta photo, tes amis et ton historique."
+        "a": "Paramètres → Supprimer mon compte (tout en bas). Cela efface définitivement ton profil, ta photo, tes amis et ton historique."
       }
     }
   },
@@ -625,7 +631,7 @@
       },
       "visibility": {
         "title": "4. Qui peut voir quoi",
-        "body": "• Ton icône, ton nom, ton programme et ton année : les autres étudiants de ton université (sauf si tu es en mode fantôme, si tu les as bloqués ou s'ils t'ont bloqué·e).\n• Ta photo : seulement toi et tes amis.\n• Tes sessions d'étude : seulement les personnes que tu choisis chaque fois (Moi seulement, Amis, ou Amis + camarades de ce cours). Les sessions se terminent automatiquement.\n• Tes cours : tout le monde à ton université ou tes amis seulement (à toi de choisir).\n• Tes statistiques : tes amis seulement, ou toi seulement (à toi de choisir).\n• Ton courriel, ta date de naissance, ton mot de passe, tes blocages et tes signalements : jamais montrés aux autres utilisateurs.\n• Les personnes que tu bloques (et celles qui te bloquent) ne peuvent te voir nulle part."
+        "body": "• Ton icône, ton nom, ton programme et ton année : les autres étudiants de ton université (sauf si tu es en mode fantôme, si tu les as bloqués ou s'ils t'ont bloqué·e).\n• Ta photo : seulement toi, et tes amis sauf si tu le désactives (à toi de choisir).\n• Tes sessions d'étude : seulement les personnes que tu choisis chaque fois (Moi seulement, Amis, ou Amis + camarades de ce cours). Les sessions se terminent automatiquement.\n• Tes cours : tout le monde à ton université ou tes amis seulement (à toi de choisir).\n• Tes statistiques : tes amis seulement, ou toi seulement (à toi de choisir).\n• Ton courriel, ta date de naissance, ton mot de passe, tes blocages et tes signalements : jamais montrés aux autres utilisateurs.\n• Les personnes que tu bloques (et celles qui te bloquent) ne peuvent te voir nulle part."
       },
       "providers": {
         "title": "5. Services que nous utilisons",

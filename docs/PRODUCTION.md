@@ -136,7 +136,7 @@ npx eas-cli env:set production --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <pro
   - **Apple App Privacy:** contact info (email); user content (photos); identifiers (user ID); usage data (crash data via Sentry). Not used for tracking. Linked to the user, except crash data.
   - **Play Data safety:** same answers; data is encrypted in transit and users can request deletion (in-app account deletion).
   - **Age rating:** 18+ / Mature (user-generated content, users can meet in person). Answer honestly.
-- [ ] **Account deletion** is required by both stores and already in the app: Settings → Account → Delete my account.
+- [ ] **Account deletion** is required by both stores and already in the app: Settings → Delete my account (bottom of Settings).
 - [ ] **Legal review** (ISSUES L1) of the Terms and Privacy Policy before external testers.
 
 ### Code / config (already done, or done by Claude)
