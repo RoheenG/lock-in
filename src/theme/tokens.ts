@@ -155,6 +155,8 @@ export const motion = {
 /** Fixed component sizes. */
 export const sizes = {
   lockInButton: 200,
+  /** Height of the sticky Lock In bar at the bottom of the Lock In tab. */
+  lockInBar: 64,
   profileAvatar: 72,
   /** Round −/+ buttons (44 pt = minimum touch target). */
   stepButton: 44,

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState, type MutableRefObject } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -10,16 +10,17 @@ import { useVisibilityChoice } from '../useVisibilityChoice';
 import { Highlightable } from './Highlightable';
 import { LengthPicker } from './LengthPicker';
 import { JoiningNote } from './JoiningNote';
-import { LockInButton } from './LockInButton';
 import { VisibilityPicker } from './VisibilityPicker';
 
 const NONE = 'none';
 
-/** Building → floor → course → note → visibility → length → big Lock In button. */
+/**
+ * Building → floor → course → note → visibility → length. The Lock In button itself is pinned
+ * under the scroll view by the screen: it calls `submitRef.current()`, enabled once `onReadyChange(true)`.
+ */
 export function LockInForm({
   buildings,
   courses,
-  busy,
   onStart,
   initialBuildingId,
   initialFloor,
@@ -28,10 +29,11 @@ export function LockInForm({
   initialMinutes,
   onRevealCourse,
   joiningName,
+  submitRef,
+  onReadyChange,
 }: {
   buildings: Building[];
   courses: MyCourse[];
-  busy: boolean;
   onStart: (input: StartLockInInput) => void;
   /** Pre-fill (e.g. from an accepted invite: "come lock in with me at Morisset, floor 2"). */
   initialBuildingId?: string | null;
@@ -46,6 +48,10 @@ export function LockInForm({
   onRevealCourse?: (y: number) => void;
   /** Set after accepting an invite: the friend's name, so the form says "Ana is here". */
   joiningName?: string | null;
+  /** The screen's sticky button calls this to start. */
+  submitRef: MutableRefObject<(() => void) | null>;
+  /** True once a building AND floor are picked (the button is disabled until then). */
+  onReadyChange: (ready: boolean) => void;
 }) {
   const { t } = useTranslation();
   const [buildingId, setBuildingId] = useState<string | null>(initialBuildingId ?? null);
@@ -58,7 +64,6 @@ export function LockInForm({
   const [courseY, setCourseY] = useState(0);
   const [coursePulse, setCoursePulse] = useState(0);
   const [minutes, setMinutes] = useState<SessionLength>(initialMinutes ?? null);
-  const [hint, setHint] = useState<string | null>(null);
 
   const building = buildings.find((b) => b.id === buildingId);
   const hasCourse = courseId !== NONE;
@@ -77,8 +82,7 @@ export function LockInForm({
   };
 
   const submit = () => {
-    if (!buildingId || !floor) return setHint(t('lockIn.pickPlace'));
-    setHint(null);
+    if (!buildingId || !floor) return;
     onStart({
       buildingId,
       floor,
@@ -88,6 +92,12 @@ export function LockInForm({
       noteType: note === NONE ? null : note,
     });
   };
+
+  useEffect(() => {
+    submitRef.current = submit;
+  });
+  const ready = !!buildingId && !!floor;
+  useEffect(() => onReadyChange(ready), [ready, onReadyChange]);
 
   // After accepting an invite: where the friend is, so nobody changes it by reflex.
   const joinBuilding = buildings.find((b) => b.id === initialBuildingId);
@@ -145,12 +155,6 @@ export function LockInForm({
         }}
       />
       <LengthPicker value={minutes} onChange={setMinutes} />
-      {hint ? (
-        <AppText variant="caption" tone="danger">
-          {hint}
-        </AppText>
-      ) : null}
-      <LockInButton label={t('lockIn.button')} onPress={submit} busy={busy} />
     </View>
   );
 }
