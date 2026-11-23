@@ -1,4 +1,7 @@
+import { useTranslation } from 'react-i18next';
+
 import { Screen } from '@/components/ui';
+import { DeleteAccountButton } from '@/features/auth/DeleteAccountButton';
 import {
   AccountSection,
   AppSection,
@@ -8,8 +11,9 @@ import {
   SupportSection,
 } from '@/features/settings';
 
-/** Settings, one section per feature (src/features/settings). */
+/** Settings, one section per feature (src/features/settings). Delete my account comes last, on its own. */
 export default function SettingsScreen() {
+  const { t } = useTranslation();
   return (
     <Screen centered={false}>
       <AccountSection />
@@ -18,6 +22,7 @@ export default function SettingsScreen() {
       <AppSection />
       <SupportSection />
       <LegalSection />
+      <DeleteAccountButton label={t('settings.deleteAccount')} />
     </Screen>
   );
 }
