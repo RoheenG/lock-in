@@ -1,6 +1,6 @@
 # Terms of Use
 
-_Last updated: November 21, 2026_
+_Last updated: November 23, 2026_
 
 > Generated from `src/i18n/locales/en.json` by `npm run legal:export`. Edit the JSON, not this file.
 

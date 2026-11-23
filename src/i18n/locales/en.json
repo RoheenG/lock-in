@@ -534,7 +534,7 @@
     "restartToApply": "Close and reopen Studdle to see the new look."
   },
   "legalDocs": {
-    "updated": "Last updated: November 21, 2026",
+    "updated": "Last updated: November 23, 2026",
     "contactLine": "Questions? Email us at {{email}}.",
     "terms": {
       "title": "Terms of Use",
@@ -601,7 +601,7 @@
       },
       "notCollect": {
         "title": "2. What we don't collect",
-        "body": "• No GPS or location tracking, ever. You pick a building and floor yourself.\n• No access to your contacts, camera or microphone. Photos come only from the photo you choose.\n• No advertising trackers. We don't sell or rent your information."
+        "body": "• No GPS or location tracking, ever. You pick a building and floor yourself.\n• No access to your contacts or microphone. The camera is used only when you tap \"Take a photo\" for your profile photo, and photos come only from the one you take or choose.\n• No advertising trackers. We don't sell or rent your information."
       },
       "use": {
         "title": "3. How we use it",

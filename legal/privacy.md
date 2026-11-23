@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: November 21, 2026_
+_Last updated: November 23, 2026_
 
 > Generated from `src/i18n/locales/en.json` by `npm run legal:export`. Edit the JSON, not this file.
 
@@ -28,7 +28,7 @@ This explains what Studdle collects, why, who can see it, and how to delete it. 
 
 - No GPS or location tracking, ever. You pick a building and floor yourself.
 
-- No access to your contacts, camera or microphone. Photos come only from the photo you choose.
+- No access to your contacts or microphone. The camera is used only when you tap "Take a photo" for your profile photo, and photos come only from the one you take or choose.
 
 - No advertising trackers. We don't sell or rent your information.
 
