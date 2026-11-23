@@ -40,7 +40,7 @@ Seulement pour faire fonctionner Studdle : te connecter, vérifier que tu es un�
 
 - Ton icône, ton nom, ton programme et ton année : les autres étudiants de ton université (sauf si tu es en mode fantôme, si tu les as bloqués ou s'ils t'ont bloqué·e).
 
-- Ta photo : seulement toi et tes amis.
+- Ta photo : seulement toi, et tes amis sauf si tu le désactives (à toi de choisir).
 
 - Tes sessions d'étude : seulement les personnes que tu choisis chaque fois (Moi seulement, Amis, ou Amis + camarades de ce cours). Les sessions se terminent automatiquement.
 

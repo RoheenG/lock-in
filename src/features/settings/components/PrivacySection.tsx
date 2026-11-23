@@ -63,6 +63,13 @@ export function PrivacySection() {
         disabled={disabled}
         onChange={(v) => void update({ stats_visible_to_friends: v })}
       />
+      <SwitchRow
+        label={t('photo.showToFriends')}
+        hint={t(settings.photo_visible_to_friends ? 'photo.showToFriendsOnHint' : 'photo.showToFriendsOffHint')}
+        value={settings.photo_visible_to_friends}
+        disabled={disabled}
+        onChange={(v) => void update({ photo_visible_to_friends: v })}
+      />
       <ListRow
         icon="hand-left-outline"
         label={t('safety.blockedUsers')}

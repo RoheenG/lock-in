@@ -40,7 +40,7 @@ Only to run Studdle: to sign you in, check you're an 18+ student, show you to th
 
 - Your icon, name, program and year: other students at your school (unless you're in Ghost mode, have blocked them, or they've blocked you).
 
-- Your photo: only you and your friends.
+- Your photo: only you, and your friends unless you turn that off (your choice).
 
 - Your lock-ins: only who you choose each time (Just me, Friends, or Friends + classmates in that course). Lock-ins end automatically.
 

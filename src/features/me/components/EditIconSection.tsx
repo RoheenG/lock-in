@@ -3,13 +3,13 @@ import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/ui';
-import { IconPicker, useIconChoice } from '@/features/icon';
+import { IconPicker, type useIconChoice } from '@/features/icon';
 import { spacing } from '@/theme';
 
-/** Edit profile: change your public icon (saves on tap). */
-export function EditIconSection() {
+/** Edit profile: change your public icon (saves on tap). `icon` is the screen's useIconChoice(). */
+export function EditIconSection({ icon }: { icon: ReturnType<typeof useIconChoice> }) {
   const { t } = useTranslation();
-  const { choice, pickAndSave } = useIconChoice();
+  const { choice, pickAndSave } = icon;
   const [status, setStatus] = useState<'saved' | 'failed' | null>(null);
 
   return (
@@ -20,8 +20,8 @@ export function EditIconSection() {
       </AppText>
       <IconPicker
         value={choice}
-        onChange={(icon) => {
-          void pickAndSave(icon).then((ok) => setStatus(ok ? 'saved' : 'failed'));
+        onChange={(id) => {
+          void pickAndSave(id).then((ok) => setStatus(ok ? 'saved' : 'failed'));
         }}
       />
       {/* Always rendered (blank until a save finishes) so the photo section below never moves. */}

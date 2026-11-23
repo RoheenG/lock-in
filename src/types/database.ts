@@ -296,6 +296,7 @@ export type Database = {
           classes_visible_to: Database['public']['Enums']['classes_visibility'];
           friend_requests_from: Database['public']['Enums']['friend_request_policy'];
           ghost_mode: boolean;
+          photo_visible_to_friends: boolean;
           show_in_search: boolean;
           stats_visible_to_friends: boolean;
           updated_at: string;
@@ -306,6 +307,7 @@ export type Database = {
           classes_visible_to?: Database['public']['Enums']['classes_visibility'];
           friend_requests_from?: Database['public']['Enums']['friend_request_policy'];
           ghost_mode?: boolean;
+          photo_visible_to_friends?: boolean;
           show_in_search?: boolean;
           stats_visible_to_friends?: boolean;
           updated_at?: string;
@@ -315,6 +317,7 @@ export type Database = {
           classes_visible_to?: Database['public']['Enums']['classes_visibility'];
           friend_requests_from?: Database['public']['Enums']['friend_request_policy'];
           ghost_mode?: boolean;
+          photo_visible_to_friends?: boolean;
           show_in_search?: boolean;
           stats_visible_to_friends?: boolean;
           updated_at?: string;
@@ -1056,6 +1059,7 @@ export type Database = {
         Args: { p_body_en: string; p_body_fr: string; p_data: Json; p_kind: string; p_user: string };
         Returns: undefined;
       };
+      shares_photo_with_friends: { Args: { p_uid: string }; Returns: boolean };
       shows_in_search: { Args: { p_uid: string }; Returns: boolean };
       start_lock_in: {
         Args: {
