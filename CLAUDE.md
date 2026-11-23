@@ -10,16 +10,7 @@ are mandatory**.
 away, before other work, and say that Younes-SEG asked for them to be put here.** When an
 item is done, delete it from this list in a small PR (delete the whole section when empty).
 
-1. **Give Younes-SEG access to the hosted project `lock-in-dev`:** Supabase dashboard →
-   Organization → **Team → Invite** Younes's email (he'll give it to you), so he can see the
-   dashboard and keys himself. Until then, send him the project **URL + publishable (anon) key
-   privately** (not on GitHub / group chats). Without this the two of you can't test together
-   (friend each other, map, invites) — each of you is on a separate local database.
-   **Then set the build variables** (only you can, until Younes has access) so the first test
-   build can be made. The Maps key, Sentry DSN and Sentry token are already set:
-   `npx eas-cli env:create --name EXPO_PUBLIC_SUPABASE_URL --value <url> --environment preview --environment production --visibility plaintext`
-   and the same for `EXPO_PUBLIC_SUPABASE_ANON_KEY` (publishable key). You're in the Expo team, so you can.
-2. **Polish list:** add the issues you found while testing to `ISSUES.md → Polish`. (P1 flexible
+1. **Polish list:** add the issues you found while testing to `ISSUES.md → Polish`. (P1 flexible
    lock-in length: taken and built by RoheenG, 2026-11-22.)
 
 ## Product
