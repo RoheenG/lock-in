@@ -21,15 +21,13 @@ export function EditIconSection() {
       <IconPicker
         value={choice}
         onChange={(icon) => {
-          setStatus(null);
           void pickAndSave(icon).then((ok) => setStatus(ok ? 'saved' : 'failed'));
         }}
       />
-      {status ? (
-        <AppText variant="caption" tone={status === 'saved' ? 'muted' : 'danger'} accessibilityLiveRegion="polite">
-          {status === 'saved' ? t('icon.saved') : t('common.tryAgain')}
-        </AppText>
-      ) : null}
+      {/* Always rendered (blank until a save finishes) so the photo section below never moves. */}
+      <AppText variant="caption" tone={status === 'failed' ? 'danger' : 'muted'} accessibilityLiveRegion="polite">
+        {status === 'saved' ? t('icon.saved') : status === 'failed' ? t('common.tryAgain') : ' '}
+      </AppText>
     </View>
   );
 }

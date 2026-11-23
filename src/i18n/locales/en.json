@@ -435,9 +435,14 @@
     "editClassesTitle": "Your classes",
     "completeTitle": "Complete your profile",
     "completeBody": "Add {{missing}} to finish your profile.",
-    "missingClasses": "your classes",
     "and": " and ",
-    "missingPhoto": "a photo for your friends"
+    "missing": {
+      "name": "your name",
+      "program": "your program",
+      "year": "your year",
+      "classes": "your classes",
+      "icon": "a public icon"
+    }
   },
   "welcome": {
     "logIn": "Log in",

@@ -5,21 +5,25 @@ import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/ui';
 import { colors, radii, spacing } from '@/theme';
 
+import { missingProfileFields } from '../profileCompleteness';
 import type { MyProfile } from '../useMyProfile';
 
-/** Nudge when optional-but-important bits are missing: classes or a photo for friends. */
+/** Nudge only when a REQUIRED field is missing (name, program, year, classes, icon) — never the photo. */
 export function CompleteProfileBanner({ profile }: { profile: MyProfile }) {
   const { t } = useTranslation();
-  const missing = [
-    profile.courses.length === 0 ? t('me.missingClasses') : null,
-    profile.photoPath === null ? t('me.missingPhoto') : null,
-  ].filter((m): m is string => m !== null);
+  const missing = missingProfileFields(profile);
   if (missing.length === 0) return null;
-  const target = profile.courses.length === 0 ? '/edit-classes' : '/edit-profile';
+  const onlyClasses = missing.length === 1 && missing[0] === 'classes';
   return (
-    <Pressable accessibilityRole="button" style={styles.banner} onPress={() => router.push(target)}>
+    <Pressable
+      accessibilityRole="button"
+      style={styles.banner}
+      onPress={() => router.push(onlyClasses ? '/edit-classes' : '/edit-profile')}
+    >
       <AppText variant="subtitle">{t('me.completeTitle')}</AppText>
-      <AppText variant="caption">{t('me.completeBody', { missing: missing.join(t('me.and')) })}</AppText>
+      <AppText variant="caption">
+        {t('me.completeBody', { missing: missing.map((m) => t(`me.missing.${m}`)).join(t('me.and')) })}
+      </AppText>
     </Pressable>
   );
 }
