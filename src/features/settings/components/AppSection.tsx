@@ -45,7 +45,7 @@ export function AppSection() {
         onChange={(v) => {
           if (v === appearance) return;
           setAppearance(v);
-          setNeedsRestart(!applyAppearance(v));
+          applyAppearance(v, () => setNeedsRestart(true));
         }}
       />
     </SettingsSection>
