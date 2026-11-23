@@ -3,6 +3,7 @@ import { Platform, StyleSheet, type LayoutChangeEvent } from 'react-native';
 import MapView, { Marker, type Region } from 'react-native-maps';
 import { useTranslation } from 'react-i18next';
 
+import { usePrefetchedPhotos } from '@/features/photo';
 import { mapSizes } from '@/theme';
 import { pastelMapStyle } from '@/theme/mapStyle';
 
@@ -39,8 +40,10 @@ export function CampusMap({
   const [size, setSize] = useState({ width: 0, height: 0 });
   const fitted = useRef(false);
   // Android snapshots custom markers; let them redraw briefly after their content changes so
-  // the icon SVGs are captured, then stop tracking to keep panning smooth.
+  // the icon SVGs (and friends' photos, once downloaded) are captured, then stop tracking to
+  // keep panning smooth.
   const [tracking, setTracking] = useState(true);
+  const photosReady = usePrefetchedPhotos(activity.flatMap((a) => a.people.map((p) => p.photo_path)));
 
   const fit = (items: BuildingActivity[], animated: boolean) => {
     if (items.length === 0) return;
@@ -69,7 +72,8 @@ export function CampusMap({
 
   const contentKey =
     clusters.map((c) => c.ids.join('+') + ':' + c.members.length).join('|') +
-    activity.map((a) => a.people.map((p) => p.session_id).join(',')).join('|');
+    activity.map((a) => a.people.map((p) => p.session_id).join(',')).join('|') +
+    `#${photosReady}`;
   useEffect(() => {
     setTracking(true);
     const id = setTimeout(() => setTracking(false), mapSizes.markerRedrawMs);
