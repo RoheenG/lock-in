@@ -1,5 +1,6 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 
+import i18n from '@/i18n';
 import { supabase } from '@/lib/supabase';
 import type { Database } from '@/types/database';
 
@@ -94,7 +95,8 @@ export async function fetchMyInvites(): Promise<Invite[]> {
     otherPhotoPath: r.other_photo_path,
     sessionId: r.session_id,
     buildingId: r.building_id,
-    buildingName: r.building_name,
+    // Building in the app's language (French name when the app is in French and one exists).
+    buildingName: (i18n.language === 'fr' && r.building_name_fr) || r.building_name,
     floor: r.floor,
     createdAt: r.created_at,
     expiresAt: r.expires_at,
