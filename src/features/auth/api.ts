@@ -1,3 +1,4 @@
+import { unregisterThisDevice } from '@/features/notifications/push';
 import { supabase } from '@/lib/supabase';
 
 /** Normalised email domain, e.g. " Me@UOttawa.ca " → "uottawa.ca". */
@@ -142,5 +143,7 @@ export async function deleteMyAccount(): Promise<void> {
 }
 
 export async function signOut(): Promise<void> {
+  // This device stops getting this account's push notifications (needs the session, so first).
+  await unregisterThisDevice();
   await supabase.auth.signOut();
 }

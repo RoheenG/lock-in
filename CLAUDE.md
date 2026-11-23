@@ -113,6 +113,10 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
 - **Crash reports:** Sentry (`@sentry/react-native`, `src/lib/sentry.ts`), org `younes-seg`, project `lock-in`.
   Only on in EAS builds with `EXPO_PUBLIC_SENTRY_DSN` (never in dev / Expo Go). No replay, no tracing,
   no PII; breadcrumbs = screen changes only (ids redacted). New data sent there → update the Privacy Policy.
+- **Push notifications:** `expo-notifications` (`src/features/notifications`). DB decides who gets what:
+  `push_tokens` + `notification_settings` + triggers on friendships / session_invites → `send_push()`
+  (pg_net → Expo push service). Lock screens name the person, never the building. Kill switch:
+  `app_config.push_enabled`. Real builds only (not Expo Go); Android needs Firebase FCM V1 on EAS.
 - **i18n:** `i18next` + `react-i18next` + `expo-localization`. **English + French**: every key in
   `en.json` must exist in `fr.json` (`src/i18n/index.ts` fails to compile otherwise). Settings →
   App → Language switches live; the choice is per device (`src/lib/preferences.ts`).

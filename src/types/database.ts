@@ -258,6 +258,39 @@ export type Database = {
           },
         ];
       };
+      notification_settings: {
+        Row: {
+          friend_requests: boolean;
+          invites: boolean;
+          join_requests: boolean;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          friend_requests?: boolean;
+          invites?: boolean;
+          join_requests?: boolean;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          friend_requests?: boolean;
+          invites?: boolean;
+          join_requests?: boolean;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notification_settings_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       privacy_settings: {
         Row: {
           classes_visible_to: Database['public']['Enums']['classes_visibility'];
@@ -433,6 +466,39 @@ export type Database = {
             columns: ['school_id'];
             isOneToOne: false;
             referencedRelation: 'schools';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      push_tokens: {
+        Row: {
+          locale: string;
+          platform: string;
+          token: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          locale?: string;
+          platform: string;
+          token: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          locale?: string;
+          platform?: string;
+          token?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'push_tokens_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
         ];
@@ -873,6 +939,11 @@ export type Database = {
       is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };
       is_ghost: { Args: { p_uid: string }; Returns: boolean };
       photo_owner: { Args: { p_name: string }; Returns: string };
+      push_messages: {
+        Args: { p_body_en: string; p_body_fr: string; p_data: Json; p_kind: string; p_user: string };
+        Returns: Json;
+      };
+      register_push_token: { Args: { p_locale?: string; p_platform: string; p_token: string }; Returns: undefined };
       remove_friend: { Args: { p_user_id: string }; Returns: undefined };
       request_to_join: {
         Args: { p_session_id: string };
@@ -981,6 +1052,10 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      send_push: {
+        Args: { p_body_en: string; p_body_fr: string; p_data: Json; p_kind: string; p_user: string };
+        Returns: undefined;
+      };
       shows_in_search: { Args: { p_uid: string }; Returns: boolean };
       start_lock_in: {
         Args: {
@@ -1021,6 +1096,7 @@ export type Database = {
         };
         Returns: string;
       };
+      unregister_push_token: { Args: { p_token: string }; Returns: undefined };
       visible_photo_path: { Args: { p_owner: string }; Returns: string };
     };
     Enums: {

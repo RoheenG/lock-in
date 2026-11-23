@@ -16,5 +16,4 @@ it yet. If something moves into v1, update this file and ISSUES.md in the same P
 | Phone app blocker         | Screen Time (iOS) / Usage Access (Android) APIs; needs a dev build, not Expo Go.                 |
 | Weekly "Wrapped" card     | Shareable stats image. Public icon only, no real photo by default.                               |
 | More schools              | Add a `schools` row + `school_email_domains` row(s) + buildings in a new migration. No app code. |
-| Push notifications        | Friend requests, invites, join requests. Settings → Notifications has placeholder rows to wire.  |
 | Moderation dashboard      | v1 uses the Supabase dashboard + SQL (see MODERATION.md).                                        |

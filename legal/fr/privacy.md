@@ -22,7 +22,7 @@ Ce document explique ce que Studdle recueille, pourquoi, qui peut le voir et com
 
 - Paramètres : tes choix de confidentialité (comme le mode fantôme et qui peut te trouver).
 
-- Technique : les jetons de connexion enregistrés sur ton téléphone, des journaux de serveur de base (comme l'adresse IP et l'heure) conservés pour la sécurité, et des rapports de plantage quand l'app plante (ce qui s'est passé, quel écran, le modèle de l'appareil, le système d'exploitation et la version de l'app).
+- Technique : les jetons de connexion enregistrés sur ton téléphone, un jeton de notification pour chaque téléphone que tu utilises (seulement si tu autorises les notifications), des journaux de serveur de base (comme l'adresse IP et l'heure) conservés pour la sécurité, et des rapports de plantage quand l'app plante (ce qui s'est passé, quel écran, le modèle de l'appareil, le système d'exploitation et la version de l'app).
 
 ## 2. Ce que nous ne recueillons pas
 
@@ -61,6 +61,8 @@ Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app, 
 - Resend : envoie les courriels contenant tes codes de connexion.
 
 - Sentry : reçoit les rapports de plantage et d'erreur pour que nous puissions corriger les bogues. Nous ne lui envoyons pas ton nom, ton courriel, ta photo, ta position ni ce que tu écris, et nous n'enregistrons pas ton écran.
+
+- Expo, avec Apple (iPhone) et Google Firebase (Android) : livrent les notifications. Ils reçoivent le jeton de notification de ton appareil et le court message (comme « Ana t'invite à étudier »), jamais ta position.
 
 - Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta position.
   Tes données peuvent être conservées ou traitées à l'extérieur du Canada (par exemple aux États-Unis) par ces fournisseurs.

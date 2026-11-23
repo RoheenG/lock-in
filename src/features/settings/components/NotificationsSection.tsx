@@ -1,28 +1,45 @@
 import { useTranslation } from 'react-i18next';
 
-import { AppText, ListRow } from '@/components/ui';
+import { AppText } from '@/components/ui';
+import { useNotificationSettings } from '@/features/notifications/useNotificationSettings';
 
 import { SettingsSection } from './SettingsSection';
+import { SwitchRow } from './SwitchRow';
 
 /**
- * Notifications — placeholders until push notifications are built (ROADMAP). Today these all
- * show up in the app (Realtime); wire each row to a real toggle when push lands.
+ * Notifications: which push notifications this account gets (all devices). Saved in
+ * `notification_settings`; the server checks it before sending. In-app alerts still show.
  */
 export function NotificationsSection() {
   const { t } = useTranslation();
-  const soon = t('notifications.comingSoon');
+  const { settings, failed, update } = useNotificationSettings();
   return (
     <SettingsSection
       title={t('notifications.title')}
       footer={
-        <AppText variant="caption" tone="muted">
-          {t('notifications.hint')}
+        <AppText variant="caption" tone={failed ? 'danger' : 'muted'}>
+          {failed ? t('common.tryAgain') : t('notifications.hint')}
         </AppText>
       }
     >
-      <ListRow icon="person-add-outline" label={t('notifications.friendRequests')} detail={soon} />
-      <ListRow icon="mail-unread-outline" label={t('notifications.invites')} detail={soon} />
-      <ListRow icon="hand-right-outline" label={t('notifications.joinRequests')} detail={soon} />
+      <SwitchRow
+        label={t('notifications.friendRequests')}
+        hint={t('notifications.friendRequestsHint')}
+        value={settings.friendRequests}
+        onChange={(v) => void update({ friendRequests: v })}
+      />
+      <SwitchRow
+        label={t('notifications.invites')}
+        hint={t('notifications.invitesHint')}
+        value={settings.invites}
+        onChange={(v) => void update({ invites: v })}
+      />
+      <SwitchRow
+        label={t('notifications.joinRequests')}
+        hint={t('notifications.joinRequestsHint')}
+        value={settings.joinRequests}
+        onChange={(v) => void update({ joinRequests: v })}
+      />
     </SettingsSection>
   );
 }

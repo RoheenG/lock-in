@@ -465,7 +465,10 @@
     "invites": "Invitations",
     "joinRequests": "Demandes pour te rejoindre",
     "comingSoon": "Bientôt",
-    "hint": "Les notifications push s'en viennent. Pour l'instant, tu les vois dans l'app dès qu'elles arrivent."
+    "hint": "Notifications sur ton téléphone pour ce compte, sur tous tes appareils. Tu les vois aussi toujours dans l'app.",
+    "friendRequestsHint": "Quand quelqu'un t'envoie une demande, ou accepte la tienne.",
+    "invitesHint": "Quand un·e ami·e t'invite à étudier.",
+    "joinRequestsHint": "Quand quelqu'un demande à te rejoindre."
   },
   "support": {
     "title": "Aide",
@@ -597,7 +600,7 @@
       "intro": "Ce document explique ce que Studdle recueille, pourquoi, qui peut le voir et comment le supprimer. Nous l'avons volontairement écrit en langage simple.",
       "collect": {
         "title": "1. Ce que nous recueillons",
-        "body": "• Compte : ton courriel universitaire et, si tu en crées un, ton mot de passe (conservé seulement sous forme brouillée, « hachée »).\n• Vérification de l'âge : ta date de naissance, gardée privée et utilisée seulement pour confirmer que tu as 18 ans ou plus. Si tu as moins de 18 ans, nous ne gardons pas ta date de naissance; nous gardons une version brouillée de ton courriel pour que le compte ne puisse pas être recréé.\n• Profil : ton nom, ton programme, ton année d'études, tes cours, l'icône choisie et, si tu en ajoutes une, ta photo de profil.\n• Sessions d'étude : le pavillon et l'étage que tu choisis et, au besoin, le cours et l'ambiance, qui peut voir la session, et quand elle a commencé et s'est terminée.\n• Social : tes amis, tes demandes d'ami, tes invitations et demandes pour rejoindre, et les personnes que tu bloques.\n• Sécurité : les signalements que tu envoies et ceux qui te concernent.\n• Paramètres : tes choix de confidentialité (comme le mode fantôme et qui peut te trouver).\n• Technique : les jetons de connexion enregistrés sur ton téléphone, des journaux de serveur de base (comme l'adresse IP et l'heure) conservés pour la sécurité, et des rapports de plantage quand l'app plante (ce qui s'est passé, quel écran, le modèle de l'appareil, le système d'exploitation et la version de l'app)."
+        "body": "• Compte : ton courriel universitaire et, si tu en crées un, ton mot de passe (conservé seulement sous forme brouillée, « hachée »).\n• Vérification de l'âge : ta date de naissance, gardée privée et utilisée seulement pour confirmer que tu as 18 ans ou plus. Si tu as moins de 18 ans, nous ne gardons pas ta date de naissance; nous gardons une version brouillée de ton courriel pour que le compte ne puisse pas être recréé.\n• Profil : ton nom, ton programme, ton année d'études, tes cours, l'icône choisie et, si tu en ajoutes une, ta photo de profil.\n• Sessions d'étude : le pavillon et l'étage que tu choisis et, au besoin, le cours et l'ambiance, qui peut voir la session, et quand elle a commencé et s'est terminée.\n• Social : tes amis, tes demandes d'ami, tes invitations et demandes pour rejoindre, et les personnes que tu bloques.\n• Sécurité : les signalements que tu envoies et ceux qui te concernent.\n• Paramètres : tes choix de confidentialité (comme le mode fantôme et qui peut te trouver).\n• Technique : les jetons de connexion enregistrés sur ton téléphone, un jeton de notification pour chaque téléphone que tu utilises (seulement si tu autorises les notifications), des journaux de serveur de base (comme l'adresse IP et l'heure) conservés pour la sécurité, et des rapports de plantage quand l'app plante (ce qui s'est passé, quel écran, le modèle de l'appareil, le système d'exploitation et la version de l'app)."
       },
       "notCollect": {
         "title": "2. Ce que nous ne recueillons pas",
@@ -613,7 +616,7 @@
       },
       "providers": {
         "title": "5. Services que nous utilisons",
-        "body": "Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app, et ils traitent les données seulement pour nous :\n• Supabase : conserve les données et les photos de l'app et gère la connexion.\n• Resend : envoie les courriels contenant tes codes de connexion.\n• Sentry : reçoit les rapports de plantage et d'erreur pour que nous puissions corriger les bogues. Nous ne lui envoyons pas ton nom, ton courriel, ta photo, ta position ni ce que tu écris, et nous n'enregistrons pas ton écran.\n• Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta position.\nTes données peuvent être conservées ou traitées à l'extérieur du Canada (par exemple aux États-Unis) par ces fournisseurs."
+        "body": "Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app, et ils traitent les données seulement pour nous :\n• Supabase : conserve les données et les photos de l'app et gère la connexion.\n• Resend : envoie les courriels contenant tes codes de connexion.\n• Sentry : reçoit les rapports de plantage et d'erreur pour que nous puissions corriger les bogues. Nous ne lui envoyons pas ton nom, ton courriel, ta photo, ta position ni ce que tu écris, et nous n'enregistrons pas ton écran.\n• Expo, avec Apple (iPhone) et Google Firebase (Android) : livrent les notifications. Ils reçoivent le jeton de notification de ton appareil et le court message (comme « Ana t'invite à étudier »), jamais ta position.\n• Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta position.\nTes données peuvent être conservées ou traitées à l'extérieur du Canada (par exemple aux États-Unis) par ces fournisseurs."
       },
       "retention": {
         "title": "6. Combien de temps nous les gardons",

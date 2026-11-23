@@ -116,9 +116,10 @@
           <li>Sécurité : les signalements que tu envoies et ceux qui te concernent.</li>
           <li>Paramètres : tes choix de confidentialité (comme le mode fantôme et qui peut te trouver).</li>
           <li>
-            Technique : les jetons de connexion enregistrés sur ton téléphone, des journaux de serveur de base (comme
-            l'adresse IP et l'heure) conservés pour la sécurité, et des rapports de plantage quand l'app plante (ce qui
-            s'est passé, quel écran, le modèle de l'appareil, le système d'exploitation et la version de l'app).
+            Technique : les jetons de connexion enregistrés sur ton téléphone, un jeton de notification pour chaque
+            téléphone que tu utilises (seulement si tu autorises les notifications), des journaux de serveur de base
+            (comme l'adresse IP et l'heure) conservés pour la sécurité, et des rapports de plantage quand l'app plante
+            (ce qui s'est passé, quel écran, le modèle de l'appareil, le système d'exploitation et la version de l'app).
           </li>
         </ul>
       </section>
@@ -176,6 +177,10 @@
             Sentry : reçoit les rapports de plantage et d'erreur pour que nous puissions corriger les bogues. Nous ne
             lui envoyons pas ton nom, ton courriel, ta photo, ta position ni ce que tu écris, et nous n'enregistrons pas
             ton écran.
+          </li>
+          <li>
+            Expo, avec Apple (iPhone) et Google Firebase (Android) : livrent les notifications. Ils reçoivent le jeton
+            de notification de ton appareil et le court message (comme « Ana t'invite à étudier »), jamais ta position.
           </li>
           <li>
             Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta
