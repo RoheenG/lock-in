@@ -442,3 +442,5 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   tokens, analytics, a new provider), update `legalDocs` + the "Last updated" date first.
 
 - **L5 — Restrict the Maps key** after the first Android build: Google Cloud → project `lock-in-515423` → Credentials → "Lock In Android Maps" → Application restrictions → **Android apps** → package `com.studdleapp.app` + the SHA-1 from `npx eas-cli credentials -p android`.
+
+- **N1 — Push on Android needs Firebase:** create a Firebase project (can reuse Google Cloud project `lock-in-515423`), add Android app `com.studdleapp.app`, commit `google-services.json` + set `android.googleServicesFile`, generate a service-account key (keep it OUT of git) and upload it to EAS as the FCM V1 key. iPhone push comes with the Apple Developer account.

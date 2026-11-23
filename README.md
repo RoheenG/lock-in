@@ -224,6 +224,19 @@ npx eas-cli build --profile preview --platform ios       # needs the paid Apple 
   `npx eas-cli submit -p ios`.
 - Version numbers are managed by EAS (`appVersionSource: remote`, `autoIncrement` on production).
 
+## Push notifications
+
+Friend requests (and accepted ones), invites and join requests. The database sends them (triggers →`
+send_push()` → Expo push service via `pg_net`), respecting Settings → Notifications, blocks and
+suspensions. Only in real EAS builds: Expo Go can't receive push.
+
+- **Android:** needs a Firebase project with an Android app `com.studdleapp.app`. Put its`
+google-services.json` at the repo root + `android.googleServicesFile` in `app.json`, and upload a
+  Firebase service-account key to EAS (`npx eas-cli credentials` → Android → Google Service Account →
+  FCM V1). See ISSUES N1.
+- **iPhone:** needs the Apple Developer account; EAS creates the push key during the first iOS build.
+- **Turn everything off:** `update app_config set value = 'false' where key = 'push_enabled';`
+
 ## Android builds: Google Maps key
 
 Only needed for **real Android builds** (EAS / Play Store). Expo Go and iOS (Apple Maps) need no

@@ -43,6 +43,19 @@ describe('translations', () => {
   });
 });
 
+describe('privacy policy says the same thing in both languages', () => {
+  // Every service named in the English "Services we use" must be named in French too
+  // (French once missed Sentry while English had it).
+  const services = ['Supabase', 'Resend', 'Sentry', 'Expo', 'Firebase', 'Google Maps'];
+  it('names the same third-party services', () => {
+    const enText = (en as { legalDocs: { privacy: { providers: { body: string } } } }).legalDocs.privacy.providers.body;
+    const frText = (fr as { legalDocs: { privacy: { providers: { body: string } } } }).legalDocs.privacy.providers.body;
+    const missing = services.filter((s) => enText.includes(s) && !frText.includes(s));
+    expect(missing).toEqual([]);
+    expect(services.filter((s) => !enText.includes(s))).toEqual([]);
+  });
+});
+
 describe('crash report redaction', () => {
   it('replaces ids in screen paths', () => {
     expect(redactIds('/profile/d0000000-0000-4000-8000-00000000000a')).toBe('/profile/[id]');
