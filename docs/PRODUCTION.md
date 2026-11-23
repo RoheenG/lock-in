@@ -1,0 +1,159 @@
+# Production + first beta (TestFlight / Play closed testing)
+
+Two Supabase projects, never mixed:
+
+| Project              | Used by                                                   | Deployed by                                       |
+| -------------------- | --------------------------------------------------------- | ------------------------------------------------- |
+| `lock-in-dev`        | local dev against hosted, EAS `development`/`preview`     | `deploy-db` — automatically on every merge        |
+| `studdle-prod` (new) | EAS `production` builds: TestFlight, Play testing, stores | `deploy-prod` — **manually**, from GitHub Actions |
+
+Same migrations, same auth rules, same email templates. Production only ever gets migrations
+that already ran on `lock-in-dev` (they're on `main`, and `deploy-db` already applied them).
+Nobody runs `supabase db push` or `functions deploy` against production by hand (CLAUDE.md).
+
+---
+
+## Part A — Create the production Supabase project (RoheenG, dashboard)
+
+1. **supabase.com → New project**
+   - Organization: the same one as `lock-in-dev` (invite Younes-SEG to the org first).
+   - Name: `studdle-prod`. **Region: Canada (Central)** (`ca-central-1`).
+   - Database password: generate a strong one, store it in a shared password manager. It's needed
+     once, for the connection string in Part C.
+   - Plan: Free works for a closed beta, but **free projects pause after 7 days without
+     activity** and have no automatic backups. Upgrade to **Pro** before real users rely on it
+     (daily backups, no pausing).
+2. **Authentication → Sign In / Providers**
+   - **Email**: on. Turn **off** every other provider (phone, anonymous, all OAuth).
+   - **Confirm email: ON** (required: users can set passwords; see CLAUDE.md hard rule 2).
+   - **Email OTP length: 6**, **Email OTP expiration: 3600** seconds.
+   - Secure email change: on.
+3. **Authentication → Passwords** (or Policies): minimum length **8**, require **letters and digits**.
+   On Pro, also turn on **leaked password protection**.
+4. **Authentication → Emails → SMTP Settings → custom SMTP (Resend)**, same as lock-in-dev:
+   host `smtp.resend.com`, port `465`, user `resend`, password = a **new Resend API key** made just
+   for production, sender = an address on the domain verified in Resend (Resend can't send from a
+   `@gmail.com` address). Sender name: `Studdle`.
+5. **Authentication → Emails → Templates** (code only, no links):
+
+   | Template            | Subject                       | Body: paste the whole file               |
+   | ------------------- | ----------------------------- | ---------------------------------------- |
+   | **Confirm sign up** | `Your Studdle code: welcome!` | `supabase/templates/confirm_signup.html` |
+   | **Magic Link**      | `Your Studdle sign-in code`   | `supabase/templates/magic_link.html`     |
+
+6. **Authentication → Rate limits**: leave the defaults (they protect the code emails).
+7. **Do NOT** add a "Before User Created" Auth hook (it broke sign-in; the domain check is the
+   `enforce_signup_email` trigger from the migrations).
+8. **Project Settings → API**: copy the **Project URL** and the **publishable (anon) key**. They go
+   into EAS in Part D. **Never** copy the service-role / secret key anywhere.
+9. **Account security:** turn on **MFA** on both developers' supabase.com accounts.
+
+Everything else comes from the migrations in Part C:
+
+- tables, RLS, RPCs and triggers;
+- the `profile-photos` bucket and its policies;
+- the Realtime publication;
+- the `pg_cron` expiry job;
+- `pg_net` for push;
+- school email domains and buildings.
+
+## Part B — GitHub "production" environment (RoheenG, github.com)
+
+1. Repo **Settings → Environments → New environment** → `production`.
+2. **Required reviewers:** add RoheenG (and Younes-SEG). Every production deploy then waits for
+   one of you to click **Approve**.
+3. **Deployment branches:** "Selected branches" → `main` only.
+4. **Environment secrets** (Add secret):
+   - `SUPABASE_PROD_DB_URL`
+     - Where: the production project → **Connect** → **Session pooler** → URI.
+     - Put the database password in it, and URL-encode `@ : / ? # %` if they appear.
+   - `SUPABASE_PROD_PROJECT_REF`: the project ref, i.e. the `xxxx` in `https://xxxx.supabase.co`.
+   - `SUPABASE_ACCESS_TOKEN`
+     - Where: supabase.com → Account → **Access tokens** → New token. Name it `github deploy-prod`.
+     - Only used to deploy the `delete-account` Edge Function.
+
+## Part C — First deploy
+
+1. GitHub → **Actions → deploy-prod → Run workflow** (branch `main`), type `production`, then
+   approve the run.
+2. It does three things:
+   - previews the migrations (dry run);
+   - applies every migration;
+   - deploys `delete-account`.
+3. Check in the dashboard:
+   - **Table Editor** shows `profiles`, `buildings` (9 uOttawa rows) and `school_email_domains` (`uottawa.ca`);
+   - **Storage** shows `profile-photos`;
+   - **Edge Functions** shows `delete-account`.
+4. Smoke test from a preview build pointed at production, or from the SQL editor: sign up with a
+   `@uottawa.ca` address, get the 6-digit code, finish onboarding, lock in, delete the account.
+
+Later releases: merge as usual (lock-in-dev updates by itself). When a build is about to go to
+testers, run **deploy-prod** once so production has the same migrations **before** the build
+that needs them is installed.
+
+## Part D — EAS environment variables (RoheenG or Younes-SEG, expo.dev)
+
+**Production** environment, the one TestFlight and Play builds use:
+
+- set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` to the **production** project;
+- keep `EXPO_PUBLIC_SUPPORT_EMAIL`, `EXPO_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN` and `GOOGLE_MAPS_ANDROID_API_KEY` as they are.
+
+```bash
+npx eas-cli env:set production --name EXPO_PUBLIC_SUPABASE_URL --value https://<prod-ref>.supabase.co --visibility plaintext
+npx eas-cli env:set production --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <prod publishable key> --visibility plaintext
+```
+
+**Development** environment, used by dev-client builds: create the same variables as `preview`, which points at lock-in-dev.
+
+---
+
+## Beta checklist
+
+### Accounts and credentials (only a person can do these)
+
+- [ ] **Apple Developer Program** ($99/yr): enroll as an individual, or as an organization (needs a D-U-N-S number, which takes days).
+- [ ] **App Store Connect → My Apps → +**:
+  - name `Studdle`;
+  - bundle ID `com.studdleapp.studdle` (EAS can register it on the first build);
+  - SKU `studdle`;
+  - primary language English (Canada).
+- [ ] First iOS build: `npx eas-cli build -p ios --profile production`. Log in with the Apple ID when asked; EAS creates the certificate, profile and push key.
+- [ ] `npx eas-cli submit -p ios --profile production` uploads to TestFlight. Then:
+  - add **Internal testers** (up to 100 App Store Connect users, no review needed);
+  - for **External testers**, fill in Test Information (beta description, feedback email = support alias, privacy policy URL) and wait for Beta App Review (about a day).
+- [ ] **Google Play Console** ($25 one-time): create app `Studdle`, package `com.studdleapp.studdle`.
+  - New personal developer accounts must run a **closed test with at least 12 testers for 14 days** before production access.
+- [ ] First Android build: `npx eas-cli build -p android --profile production` (.aab). **Upload this first .aab by hand** in Play Console → Testing → **Closed testing** → create a track, add testers (email list or Google Group).
+- [ ] Play Console → Setup → API access: create a **service account**, then upload its JSON key to EAS (`npx eas-cli credentials -p android`). After that, `eas submit -p android` works.
+- [ ] **Firebase** (Android push, ISSUES N1):
+  - create a project, using Google Cloud project `lock-in-515423`;
+  - add Android app `com.studdleapp.studdle` and download `google-services.json`;
+  - commit it and set `android.googleServicesFile` (a small PR);
+  - upload the FCM V1 service-account key to EAS.
+- [ ] **Google Maps key** (ISSUES L5): after the first Android build, restrict the key to `com.studdleapp.studdle` plus the SHA-1 from `npx eas-cli credentials -p android`. Do this for **both** the upload key and Play's app-signing key; the latter is under Play Console → App integrity.
+- [ ] **Privacy Policy URL** (ISSUES L3): put `legal/site/` online, then paste the URL into App Store Connect, Play Console and the TestFlight test info.
+- [ ] **Store questionnaires.** Answer from `legal/privacy.md`:
+  - **Apple App Privacy:** contact info (email); user content (photos); identifiers (user ID); usage data (crash data via Sentry). Not used for tracking. Linked to the user, except crash data.
+  - **Play Data safety:** same answers; data is encrypted in transit and users can request deletion (in-app account deletion).
+  - **Age rating:** 18+ / Mature (user-generated content, users can meet in person). Answer honestly.
+- [ ] **Account deletion** is required by both stores and already in the app: Settings → Account → Delete my account.
+- [ ] **Legal review** (ISSUES L1) of the Terms and Privacy Policy before external testers.
+
+### Code / config (already done, or done by Claude)
+
+- [x] App id `com.studdleapp.studdle`; EAS profiles `development` / `preview` / `production`;
+      `eas submit` targets TestFlight and Play closed testing (`alpha`, draft).
+- [x] Icon (iOS light + dark, Android adaptive + themed) and splash (light/dark).
+- [x] Settings complete: account, privacy and ghost mode (server-enforced), notifications, French, dark mode, support, legal.
+- [x] Crash reports (Sentry, no personal data); push notifications (needs Apple and Firebase above).
+- [x] `ITSAppUsesNonExemptEncryption = false` (only standard HTTPS).
+
+### Before each beta build
+
+1. `main` is green; **deploy-prod** has run, so production has the same migrations.
+2. EAS `production` variables point at production.
+3. `npx eas-cli build -p all --profile production`, then `npx eas-cli submit -p ios` and `npx eas-cli submit -p android`.
+4. On a test phone:
+   - sign up (code email arrives, Studdle template), 18+ step, onboarding, lock in, map, friends, invites, push, Settings;
+   - check French + dark mode;
+   - delete the account.
