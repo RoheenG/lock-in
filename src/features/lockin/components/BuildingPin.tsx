@@ -1,53 +1,23 @@
-import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/ui';
-import { colors, mapSizes, radii, shadows, spacing } from '@/theme';
+import { mapSizes } from '@/theme';
 
+import { pinLabel } from '../pinLabels';
 import type { BuildingActivity } from '../useCampusActivity';
 import { AvatarStack } from './AvatarStack';
+import { PinLabel } from './PinLabel';
 
-/** Pin bubble: icon stack + "Morisset · 5 locked in", or a small dot when empty. */
+/** Purple map-pin with "Morisset · 5 locked in" (+ faces), or just "Morisset" when nobody's there. */
 export function BuildingPin({ activity }: { activity: BuildingActivity }) {
   const { t } = useTranslation();
-  const count = activity.people.length;
-  if (count === 0) {
-    return (
-      <View style={styles.empty}>
-        <AppText variant="caption" tone="muted">
-          {activity.building.short_name}
-        </AppText>
-      </View>
-    );
-  }
+  const active = activity.people.length > 0;
   return (
-    <View style={styles.bubble}>
-      <AvatarStack people={activity.people} size={mapSizes.pinAvatar} />
-      <AppText variant="label">{t('map.pinLabel', { name: activity.building.short_name, count })}</AppText>
-    </View>
+    <PinLabel active={active}>
+      {active ? <AvatarStack people={activity.people} size={mapSizes.pinAvatar} /> : null}
+      <AppText variant={active ? 'label' : 'caption'} tone={active ? 'default' : 'muted'}>
+        {pinLabel(t, activity)}
+      </AppText>
+    </PinLabel>
   );
 }
-
-const styles = StyleSheet.create({
-  bubble: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    backgroundColor: colors.surface,
-    borderRadius: radii.pill,
-    paddingVertical: spacing.xs,
-    paddingLeft: spacing.xs,
-    paddingRight: spacing.md,
-    borderWidth: 2,
-    borderColor: colors.primarySoft,
-    ...shadows.card,
-  },
-  empty: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.pill,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xxs,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-});

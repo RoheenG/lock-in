@@ -174,16 +174,20 @@ export const mapSizes = {
   pinAvatar: 30,
   sheetAvatar: 44,
   /** Initial zoom around campus (degrees) — used until fitToCoordinates runs. */
-  campusDelta: 0.012,
-  /** Space kept around the pins when fitting the campus (header on top, tab bar below). */
-  fitPadding: { top: 140, right: 70, bottom: 70, left: 70 },
-  /** Estimated pin label boxes (px) for overlap detection; generous so labels never touch. */
+  campusDelta: 0.008,
+  /** Space kept around the pins when fitting the campus (header on top, tab bar below). Tight, so
+   *  most buildings show on their own at the start. */
+  fitPadding: { top: 110, right: 36, bottom: 36, left: 36 },
+  /** The little purple map-pin under each label. */
+  pinMarker: 24,
+  /** Estimated pin label boxes (px) for overlap detection. */
   pinTextCharWidth: 7.5,
-  pinActiveBaseWidth: 96,
-  pinActiveHeight: 46,
+  pinEmptyCharWidth: 6.5,
+  pinActiveBaseWidth: 88,
+  pinActiveHeight: 42,
   pinEmptyBaseWidth: 18,
-  pinEmptyHeight: 24,
-  pinGap: 6,
+  pinEmptyHeight: 22,
+  pinGap: 4,
   /** How long markers keep redrawing after their content changes (Android snapshot). */
   markerRedrawMs: 800,
 } as const;

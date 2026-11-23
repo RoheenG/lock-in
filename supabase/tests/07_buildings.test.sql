@@ -19,6 +19,10 @@ select is((select count(*)::int from public.buildings where cardinality(floors) 
 -- S6 / H6
 select is((select count(*)::int from public.buildings where name_fr is null), 0, 'every uOttawa building has a French name');
 select is((select name_fr from public.buildings where short_name = 'MRT'), 'Bibliothèque Morisset', 'French name for Morisset');
+select is((select map_label from public.buildings where short_name = 'MRT'), 'Morisset', 'friendly pin name for Morisset (P12)');
+select is((select count(*)::int from public.buildings where map_label is null), 0, 'every uOttawa building has a pin name');
+select throws_ok($$ update public.buildings set map_label = '' where short_name = 'MRT' $$, '23514', null,
+  'pin names cannot be empty');
 select hasnt_column('public', 'profiles', 'avatar', 'the old avatar JSON column is gone (H6)');
 
 select * from finish();

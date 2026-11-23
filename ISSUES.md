@@ -422,9 +422,9 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 | P8  | Settings | "Delete my account" last on the Settings screen (below Legal + version)                     | RoheenG     | RoheenG | Todo      |
 | P9  | Settings | Switches flip on one tap (whole row), no half-drag                                          | RoheenG     | RoheenG | Todo      |
 | P10 | Settings | CRASH on Appearance → System + follow the phone's dark mode while open (part of P2)         | RoheenG     | RoheenG | Done      |
-| P11 | Map      | Map follows dark mode (iOS dark map, dark Google style); recheck pin/card contrast          | RoheenG     | RoheenG | Todo      |
-| P12 | Map      | Cuter pins: purple map-pin + soft label, friendly short names, "Morisset + UCU" when merged | RoheenG     | RoheenG | Todo      |
-| P13 | Map      | Start zoomed in (most buildings separate), tighter fit padding                              | RoheenG     | RoheenG | Todo      |
+| P11 | Map      | Map follows dark mode (iOS dark map, dark Google style); recheck pin/card contrast          | RoheenG     | RoheenG | In review |
+| P12 | Map      | Cuter pins: purple map-pin + soft label, friendly short names, "Morisset + UCU" when merged | RoheenG     | RoheenG | In review |
+| P13 | Map      | Start zoomed in (most buildings separate), tighter fit padding                              | RoheenG     | RoheenG | In review |
 | P14 | Lock In  | Sticky Lock In button above the tab bar; disabled until building + floor                    | RoheenG     | RoheenG | Todo      |
 
 ### P2 + P10 — Appearance crash

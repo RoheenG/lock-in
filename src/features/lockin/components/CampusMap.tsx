@@ -4,8 +4,8 @@ import MapView, { Marker, type Region } from 'react-native-maps';
 import { useTranslation } from 'react-i18next';
 
 import { usePrefetchedPhotos } from '@/features/photo';
-import { mapSizes } from '@/theme';
-import { pastelMapStyle } from '@/theme/mapStyle';
+import { colorScheme, mapSizes } from '@/theme';
+import { mapStyleFor } from '@/theme/mapStyle';
 
 import { clusterPins } from '../clusterPins';
 import { clusterLabel, estimatePinBox } from '../pinLabels';
@@ -21,9 +21,17 @@ const CAMPUS_FALLBACK: Region = {
   longitudeDelta: mapSizes.campusDelta,
 };
 
+/** Bottom-centre of the marker view = the building (Android anchor / iOS offset). */
+const PIN_ANCHOR = { x: 0.5, y: 1 };
+const pinCenterOffset = (active: boolean) => ({
+  x: 0,
+  y: -((active ? mapSizes.pinActiveHeight : mapSizes.pinEmptyHeight) + mapSizes.pinMarker) / 2,
+});
+
 /**
  * Native campus map. No location permission and no user dot (hard rule 3) — only
- * building pins. Android gets the pastel style; iOS uses Apple's muted map.
+ * building pins. Follows the app's light/dark choice: Android gets our pastel (or night)
+ * style, iOS Apple's muted map in light or dark.
  * Fits all buildings on load; pins whose labels would overlap merge into one cluster
  * label (tap it to zoom in until they separate).
  */
@@ -91,13 +99,13 @@ export function CampusMap({
         setRegion(r);
         fitOnce();
       }}
-      customMapStyle={pastelMapStyle}
+      customMapStyle={mapStyleFor(colorScheme)}
       mapType={Platform.OS === 'ios' ? 'mutedStandard' : 'standard'}
       showsUserLocation={false}
       showsPointsOfInterests={false}
       toolbarEnabled={false}
       pitchEnabled={false}
-      userInterfaceStyle="light"
+      userInterfaceStyle={colorScheme}
     >
       {clusters.map((c) => {
         const only = c.members.length === 1 ? c.members[0] : undefined;
@@ -108,6 +116,9 @@ export function CampusMap({
             coordinate={c.coordinate}
             onPress={() => (only ? onSelect(only) : fit(c.members, true))}
             tracksViewChanges={tracking}
+            // The pin's tip (bottom centre of the marker view) sits on the building.
+            anchor={PIN_ANCHOR}
+            centerOffset={pinCenterOffset(c.members.some((m) => m.people.length > 0))}
             accessibilityLabel={only ? only.building.name : clusterLabel(t, c.members)}
           >
             {only ? (
