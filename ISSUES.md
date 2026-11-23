@@ -417,15 +417,15 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 | P3  | Auth     | Show/hide (eye) on every password field                                                     | RoheenG     | RoheenG | Done      |
 | P4  | Auth     | Forgot password: no "Password saved" screen; sign in + "Password updated" toast             | RoheenG     | RoheenG | Done      |
 | P5  | Profile  | Icon picker: selecting an icon makes the photo area above jump                              | RoheenG     | RoheenG | Done      |
-| P6  | Profile  | Icon + photo side by side; "Show my private photo to friends" toggle (server-enforced)      | RoheenG     | RoheenG | In review |
+| P6  | Profile  | Icon + photo side by side; "Show my private photo to friends" toggle (server-enforced)      | RoheenG     | RoheenG | Done      |
 | P7  | Me       | "Complete your profile" only for required fields (not the optional photo)                   | RoheenG     | RoheenG | Done      |
-| P8  | Settings | "Delete my account" last on the Settings screen (below Legal + version)                     | RoheenG     | RoheenG | In review |
-| P9  | Settings | Switches flip on one tap (whole row), no half-drag                                          | RoheenG     | RoheenG | In review |
+| P8  | Settings | "Delete my account" last on the Settings screen (below Legal + version)                     | RoheenG     | RoheenG | Done      |
+| P9  | Settings | Switches flip on one tap (whole row), no half-drag                                          | RoheenG     | RoheenG | Done      |
 | P10 | Settings | CRASH on Appearance → System + follow the phone's dark mode while open (part of P2)         | RoheenG     | RoheenG | Done      |
 | P11 | Map      | Map follows dark mode (iOS dark map, dark Google style); recheck pin/card contrast          | RoheenG     | RoheenG | In review |
 | P12 | Map      | Cuter pins: purple map-pin + soft label, friendly short names, "Morisset + UCU" when merged | RoheenG     | RoheenG | In review |
 | P13 | Map      | Start zoomed in (most buildings separate), tighter fit padding                              | RoheenG     | RoheenG | In review |
-| P14 | Lock In  | Sticky Lock In button above the tab bar; disabled until building + floor                    | RoheenG     | RoheenG | Todo      |
+| P14 | Lock In  | Sticky Lock In button above the tab bar; disabled until building + floor                    | RoheenG     | RoheenG | Done      |
 
 ### P2 + P10 — Appearance crash
 

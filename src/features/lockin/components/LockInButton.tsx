@@ -5,8 +5,18 @@ import { ActivityIndicator, Animated, Platform, Pressable, StyleSheet } from 're
 import { AppText } from '@/components/ui';
 import { colors, motion, radii, shadows, sizes } from '@/theme';
 
-/** The big round, bouncy Lock In button. */
-export function LockInButton({ label, onPress, busy }: { label: string; onPress: () => void; busy: boolean }) {
+/** The bouncy Lock In button: a wide bar pinned at the bottom of the Lock In tab. */
+export function LockInButton({
+  label,
+  onPress,
+  busy,
+  disabled = false,
+}: {
+  label: string;
+  onPress: () => void;
+  busy: boolean;
+  disabled?: boolean;
+}) {
   const scale = useRef(new Animated.Value(1)).current;
   const spring = (toValue: number) =>
     Animated.spring(scale, { toValue, useNativeDriver: Platform.OS !== 'web', ...motion.bounce });
@@ -23,12 +33,12 @@ export function LockInButton({ label, onPress, busy }: { label: string; onPress:
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
-        accessibilityState={{ busy }}
-        disabled={busy}
+        accessibilityState={{ busy, disabled }}
+        disabled={busy || disabled}
         onPressIn={() => spring(motion.pressScale).start()}
         onPressOut={() => spring(1).start()}
         onPress={handlePress}
-        style={styles.button}
+        style={[styles.button, disabled ? styles.disabled : null]}
       >
         {busy ? (
           <ActivityIndicator color={colors.textOnPrimary} />
@@ -43,15 +53,15 @@ export function LockInButton({ label, onPress, busy }: { label: string; onPress:
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignSelf: 'center', borderRadius: radii.pill, ...shadows.card },
+  wrap: { alignSelf: 'stretch', borderRadius: radii.pill, ...shadows.card },
   button: {
-    width: sizes.lockInButton,
-    height: sizes.lockInButton,
+    height: sizes.lockInBar,
     borderRadius: radii.pill,
     backgroundColor: colors.primary,
-    borderWidth: 8,
+    borderWidth: 4,
     borderColor: colors.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  disabled: { opacity: 0.45 },
 });

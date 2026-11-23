@@ -364,7 +364,7 @@
     "length": "Durée",
     "hours_one": "{{count}} h",
     "hours_other": "{{count}} h",
-    "pickPlace": "Choisis d'abord un pavillon et un étage.",
+    "pickPlace": "Choisis un pavillon et un étage pour te mettre en mode Lock In.",
     "lockedInAt": "En mode étude à",
     "elapsed": "En mode étude depuis {{time}}",
     "endsAt": "Se termine automatiquement à {{time}} · il reste {{left}}",
