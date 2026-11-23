@@ -19,21 +19,8 @@ item is done, delete it from this list in a small PR (delete the whole section w
    build can be made. The Maps key, Sentry DSN and Sentry token are already set:
    `npx eas-cli env:create --name EXPO_PUBLIC_SUPABASE_URL --value <url> --environment preview --environment production --visibility plaintext`
    and the same for `EXPO_PUBLIC_SUPABASE_ANON_KEY` (publishable key). You're in the Expo team, so you can.
-2. **Agree the merge rule.** Younes-SEG has been merging his own `needs-review` PRs once CI
-   passes (his instruction), which goes against "How to work" below. Pick one rule together
-   and update that section so both Claudes follow the same thing.
-3. **Polish list:** add the issues you found while testing to `ISSUES.md → Polish`. (P1 flexible
+2. **Polish list:** add the issues you found while testing to `ISSUES.md → Polish`. (P1 flexible
    lock-in length: taken and built by RoheenG, 2026-11-22.)
-4. **Accept the Sentry invite** sent to ghafuriroheen@gmail.com (org `younes-seg`, project `lock-in`:
-   crash reports from builds). You're already in the Expo team `younes-segs-team` (done 2026-11-22).
-5. **Re-paste the sign-in email templates** on `lock-in-dev` (Authentication → Emails): the app is
-   now called **Studdle**, so `supabase/templates/*.html` and the subjects in `supabase/config.toml`
-   changed ("Your Studdle code: welcome!" / "Your Studdle sign-in code").
-6. **The app's email exists: studdleapp@gmail.com** (made 2026-11-22). Ask Younes for the password
-   privately and save it where you both can reach it. Use plain `studdleapp@gmail.com` for social
-   media sign-ups. App support uses the alias `studdleapp+support@gmail.com` (Report a bug, Terms,
-   Privacy); a Gmail filter labels those "Support" and keeps them out of spam. Don't change the
-   support address without updating `EXPO_PUBLIC_SUPPORT_EMAIL` (EAS) + `src/lib/config.ts`.
 
 ## Product
 
@@ -223,7 +210,7 @@ npm run db:dev-accounts # fake classmates for local testing (supabase/dev-accoun
 
 - **Never push to `main`.** Every change goes on a feature branch → pull request → merge.
   One issue (or one tightly related group) per branch.
-- **Merge rule (RoheenG, 2026-11-18): CI decides — no human approval needed.** Anyone, human or
+- **Merge rule (RoheenG, 2026-11-18; agreed by RoheenG + Younes-SEG, 2026-11-23): CI decides — no human approval needed.** Anyone, human or
   Claude, may merge **any** PR (their own or the other developer's) when ALL of these hold:
   1. **Every CI job passed** on the PR's current head: `app` **and** `db` (pgTAP tests + types).
      Never merge when a job is red, cancelled, skipped, missing or still running.
