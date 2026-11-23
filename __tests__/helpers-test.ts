@@ -6,6 +6,7 @@ import { INVITE_ERROR_KEY, inviteErrorKey } from '@/features/invites/useInviteAc
 import { InvitesError } from '@/features/invites/api';
 import { clusterPins, type PinBox, type Region } from '@/features/lockin/clusterPins';
 import { normaliseCourseCode } from '@/features/onboarding/api';
+import { uniquePhotoPaths } from '@/features/photo/usePrefetchedPhotos';
 import { last7Days } from '@/features/stats/format';
 import { formatDuration } from '@/lib/dates';
 
@@ -86,5 +87,17 @@ describe('map pin clustering', () => {
   it('does not cluster before the map has a size', () => {
     const pins = [pin('a', 45.42, -75.68), pin('b', 45.42, -75.68)];
     expect(clusterPins(pins, region, { width: 0, height: 0 }, 4)).toHaveLength(2);
+  });
+});
+
+describe('uniquePhotoPaths (map pin photo prefetch)', () => {
+  it('drops empty values (no photo / not a friend) and duplicates, sorted', () => {
+    expect(uniquePhotoPaths(['u2/b.jpg', null, 'u1/a.jpg', undefined, '', 'u2/b.jpg'])).toEqual([
+      'u1/a.jpg',
+      'u2/b.jpg',
+    ]);
+  });
+  it('is empty when nobody on the map is a friend with a photo', () => {
+    expect(uniquePhotoPaths([null, null])).toEqual([]);
   });
 });
