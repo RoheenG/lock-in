@@ -379,7 +379,10 @@
     "moreTime": "15 minutes de plus",
     "untilStopHint": "Se termine quand tu touches Terminer, ou automatiquement après 4 h.",
     "fixedLengthHint": "Se termine automatiquement. Tu peux quand même l'arrêter plus tôt.",
-    "untilStopEndsAt": "Se termine quand tu touches Terminer · automatiquement à {{time}} au plus tard"
+    "untilStopEndsAt": "Se termine quand tu touches Terminer · automatiquement à {{time}} au plus tard",
+    "joiningHere": "📍 {{name}} est ici : {{place}}",
+    "joiningHint": "Choisi pour toi pour que tu puisses la ou le rejoindre. Change-le seulement si tu veux étudier ailleurs.",
+    "joiningElsewhere": "📍 {{name}} est à {{place}}. Tu as choisi un autre endroit."
   },
   "stats": {
     "title": "Statistiques",

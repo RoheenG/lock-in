@@ -24,13 +24,24 @@ export const IconView = memo(function IconView({ icon, size, label }: { icon: un
       accessibilityElementsHidden={!label}
       importantForAccessibility={label ? 'yes' : 'no-hide-descendants'}
     >
-      <Svg width={size} height={size} viewBox="0 0 100 100">
+      {/* The border sits INSIDE `size`, so the art gets what's left and is centred in it
+          (full-size art used to start at the border's edge: shifted right/down and clipped). */}
+      <Svg width={size - 2 * BORDER} height={size - 2 * BORDER} viewBox="0 0 100 100">
         <Art />
       </Svg>
     </View>
   );
 });
 
+const BORDER = 2;
+
 const styles = StyleSheet.create({
-  circle: { borderRadius: radii.pill, overflow: 'hidden', borderWidth: 2, borderColor: colors.surface },
+  circle: {
+    borderRadius: radii.pill,
+    overflow: 'hidden',
+    borderWidth: BORDER,
+    borderColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });
