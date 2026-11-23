@@ -64,7 +64,8 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
    `visible_photo_path()`, tested in `09_icons_photos`). Everyone else — classmates on the map,
    search results, friend requests, non-friend profiles, blocked users — gets the icon. Clients
    never decide this: render `PersonPicture` with exactly the `photo_path` the server returned.
-   Map pins always draw icons (photos appear in the building sheet for friends).
+   Map pins and the building sheet show a friend's photo (else the icon); `CampusMap` prefetches
+   those photos before Android snapshots the pins (`usePrefetchedPhotos`).
 7. **Secrets in `.env` (gitignored)**, `.env.example` committed. Only `EXPO_PUBLIC_*` values
    (URL + anon/publishable key) go in the app. The service role key is never in the app or repo.
 8. **Row Level Security on every table.** New table → enable RLS + policies in the same migration.

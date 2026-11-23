@@ -50,6 +50,7 @@ How to use this file (humans and Claude):
 | L1  | —    | Real Privacy Policy + support email (launch)               | S5         | RoheenG    | —                                | Todo      |
 | BR1 | FE   | Brand: Studdle app icon (light/dark) + splash              | —          | RoheenG    | `feat/brand-icon-splash`         | In review |
 | R2  | Both | Beta setup: app id, EAS profiles, production Supabase plan | —          | RoheenG    | `chore/release-setup`            | In review |
+| M1  | FE   | Map pins: friends' photos (others: icon)                   | H5         | RoheenG    | `feat/map-pin-photos`            | In review |
 
 **Split (vertical slices = fewer conflicts):**
 
