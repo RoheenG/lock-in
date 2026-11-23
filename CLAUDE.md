@@ -98,6 +98,11 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
 - **i18n:** `i18next` + `react-i18next` + `expo-localization`. **English + French**: every key in
   `en.json` must exist in `fr.json` (`src/i18n/index.ts` fails to compile otherwise). Settings →
   App → Language switches live; the choice is per device (`src/lib/preferences.ts`).
+- **Brand (app icon + splash):** sources in `assets/brand/` (logo on light + dark). Run
+  `python3 scripts/make-brand-assets.py` (needs Pillow) to rebuild every icon/splash image after
+  changing them. iOS: light icon + dark-mode icon; Android: adaptive icon (white background) +
+  themed monochrome; splash = the pin on the app's light/dark background (kept in sync with
+  `tokens.ts` by `__tests__/brand-test.ts`). Icons only change in a new build, not in Expo Go.
 - **Font:** Nunito (rounded). Theme tokens in `src/theme/tokens.ts`.
 - **Light / dark:** `tokens.ts` has a light and a dark pastel palette with the same keys; the
   scheme is picked ONCE at startup (Settings → App → Appearance, else the system) and changing

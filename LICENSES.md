@@ -24,9 +24,11 @@ licenses (mostly MIT); list them here only if they ship design assets.
 - License: **SIL Open Font License, Version 1.1** (quoted from `LICENSE_FONT`: "This Font
   Software is licensed under the SIL Open Font License, Version 1.1.") — commercial use allowed.
 
-## App icon / splash
+## App icon / splash (Studdle logo)
 
-- Currently the Expo template placeholders. Replace with our own art before launch.
+- Files: `assets/brand/logo-light.png` + `logo-dark.png` (sources, provided by RoheenG, 2026-11-23);
+  every icon/splash image is generated from them by `scripts/make-brand-assets.py`.
+- **Our own brand artwork** (the Studdle pin with a face and an open book). Owned by the project.
 
 ## Map
 
