@@ -49,6 +49,7 @@ How to use this file (humans and Claude):
 | S6  | BE   | French building names (buildings.name_fr)     | S4         | RoheenG    | `feat/H6-S6-cleanup`             | Done      |
 | L1  | —    | Real Privacy Policy + support email (launch)  | S5         | RoheenG    | —                                | Todo      |
 | BR1 | FE   | Brand: Studdle app icon (light/dark) + splash | —          | RoheenG    | `feat/brand-icon-splash`         | In review |
+| M1  | FE   | Map pins: friends' photos (others: icon)      | H5         | RoheenG    | `feat/map-pin-photos`            | In review |
 
 **Split (vertical slices = fewer conflicts):**
 
