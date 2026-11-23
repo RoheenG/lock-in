@@ -94,6 +94,9 @@ const darkColors: Palette = {
 
 export const colors: Palette = colorScheme === 'dark' ? darkColors : lightColors;
 
+/** Both palettes (e.g. to keep the native splash colours in app.json in sync: __tests__/brand-test). */
+export const palettes: { light: Palette; dark: Palette } = { light: lightColors, dark: darkColors };
+
 export const spacing = {
   xxs: 2,
   xs: 4,
