@@ -436,8 +436,14 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   `npm run legal:export`). Written in plain language by Claude for Younes-SEG; not legal advice.
 - ~~**L2 — Real support email**~~ — done: `studdleapp+support@gmail.com` (Gmail alias of studdleapp@gmail.com;
   filter `to:studdleapp+support@gmail.com` into a Support label). Set in EAS + `config.ts` fallback.
-- **L3 — Public web copy:** App Store / Play need a Privacy Policy URL. Host `legal/*.md`
-  (e.g. GitHub Pages or the future landing page).
+- **L3 — Public web copy:** App Store / Play need a Privacy Policy URL. `npm run legal:export` now
+  also builds a ready-to-host static site in `legal/site/` (EN + FR Privacy Policy + Terms,
+  light/dark, mobile) plus French Markdown in `legal/fr/`. **Left (RoheenG):** put `legal/site/`
+  online. The repo is private, so free GitHub Pages won't serve it from here: either a small
+  **public** repo (e.g. `studdle-legal`, Pages on) with the folder copied in, or drag the folder
+  onto Netlify Drop / Cloudflare Pages. Then put the URL in the store listings.
+- **Fixed 2026-11-23:** the French policy was missing the crash-report (Sentry) update from #48,
+  and both languages said the app never uses the camera (it does, only for "Take a photo").
 - **L4 — Check before each release:** if the app starts collecting something new (push
   tokens, analytics, a new provider), update `legalDocs` + the "Last updated" date first.
 
