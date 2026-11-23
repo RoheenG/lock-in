@@ -8,14 +8,17 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.studdleapp.app",
+      "bundleIdentifier": "com.studdleapp.studdle",
       "icon": {
         "light": "./assets/icon.png",
         "dark": "./assets/icon-dark.png"
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.studdleapp.app",
+      "package": "com.studdleapp.studdle",
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png",
