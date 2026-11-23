@@ -16,6 +16,7 @@ export function PersonRow({
   icon,
   photoPath,
   right,
+  footer,
 }: {
   userId: string;
   name: string;
@@ -24,45 +25,49 @@ export function PersonRow({
   icon: string | null;
   /** Pass exactly what the server returned (null unless we're friends). */
   photoPath?: string | null;
-  /** Action area on the right (button, status). */
+  /** Action area on the right (ONE compact button or a status). */
   right?: ReactNode;
+  /** Full-width area under the name, for wider actions (e.g. Accept + Decline). */
+  footer?: ReactNode;
 }) {
   const { t } = useTranslation();
   const details = [program, year ? t('me.yearLabel', { year }) : null].filter(Boolean).join(' · ');
   return (
-    <View style={styles.row}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('friends.openProfile', { name })}
-        onPress={() => router.push({ pathname: '/profile/[id]', params: { id: userId } })}
-        style={({ pressed }) => [styles.person, pressed && styles.pressed]}
-      >
-        <PersonPicture icon={icon} photoPath={photoPath} size={mapSizes.sheetAvatar} />
-        <View style={styles.text}>
-          <AppText variant="subtitle" numberOfLines={1}>
-            {name}
-          </AppText>
-          {details ? (
-            <AppText variant="caption" tone="muted" numberOfLines={1}>
-              {details}
+    <View style={styles.card}>
+      <View style={styles.row}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('friends.openProfile', { name })}
+          onPress={() => router.push({ pathname: '/profile/[id]', params: { id: userId } })}
+          style={({ pressed }) => [styles.person, pressed && styles.pressed]}
+        >
+          <PersonPicture icon={icon} photoPath={photoPath} size={mapSizes.sheetAvatar} />
+          <View style={styles.text}>
+            <AppText variant="subtitle" numberOfLines={1}>
+              {name}
             </AppText>
-          ) : null}
-        </View>
-      </Pressable>
-      {right ? <View style={styles.right}>{right}</View> : null}
+            {details ? (
+              <AppText variant="caption" tone="muted" numberOfLines={1}>
+                {details}
+              </AppText>
+            ) : null}
+          </View>
+        </Pressable>
+        {right ? <View style={styles.right}>{right}</View> : null}
+      </View>
+      {footer ? <View>{footer}</View> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  card: {
     gap: spacing.md,
     padding: spacing.md,
     borderRadius: radii.md,
     backgroundColor: colors.surface,
   },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   person: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   pressed: { opacity: 0.7 },
   text: { flex: 1, gap: spacing.xxs },

@@ -47,7 +47,7 @@ export function FriendsScreen() {
               year={r.year}
               icon={r.icon}
               photoPath={r.photoPath}
-              right={
+              footer={
                 <FriendshipButton
                   userId={r.userId}
                   name={r.displayName}
