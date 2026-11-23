@@ -208,7 +208,7 @@ npx eas-cli env:set --name GOOGLE_MAPS_ANDROID_API_KEY --value <key> --environme
 `EXPO_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN` (secret; uploads source maps so crash reports show real
 file/line). npm 12+ blocks package install scripts unless approved: `package.json → allowScripts` approves
 `@sentry/cli` (its postinstall downloads the source-map uploader). After upgrading Sentry, run
-`npm install-scripts ls` and `npm install-scripts approve @sentry/cli`. **Still missing:** `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_SUPPORT_EMAIL`.
+`npm install-scripts ls` and `npm install-scripts approve @sentry/cli`. **Supabase (2026-11-23):** `EXPO_PUBLIC_SUPABASE_URL` + `EXPO_PUBLIC_SUPABASE_ANON_KEY` (publishable key of `lock-in-dev`) and `EXPO_PUBLIC_SUPPORT_EMAIL` are set too: everything a build needs is in EAS.
 
 **Build:**
 
