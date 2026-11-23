@@ -14,6 +14,10 @@ export const config = {
   customLengthMinMinutes: 15,
   maxSessionMinutes: 240,
   otpLength: 6,
+  /** Settings → Appearance: wait for the tap's UI update to finish before reloading (ISSUES P2). */
+  appearanceReloadDelayMs: 300,
+  /** Phone switched light/dark (Appearance → System): wait this long to ignore iOS's background flicker. */
+  systemAppearanceSettleMs: 800,
   /** Toasts ("Password updated"): how long they stay, and their fade in/out. */
   toastVisibleMs: 2500,
   toastFadeMs: 200,
