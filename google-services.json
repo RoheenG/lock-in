@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "101381235690",
+    "project_id": "studdle-b94c7",
+    "storage_bucket": "studdle-b94c7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:101381235690:android:2de166315841a4ef4f0893",
+        "android_client_info": {
+          "package_name": "com.studdleapp.studdle"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVvNNSCUdiNIiw4wW1TDa0Ae2ly8x2e1A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
