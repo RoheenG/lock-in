@@ -1,6 +1,6 @@
 # Terms of Use
 
-_Last updated: November 23, 2026_
+_Last updated: November 24, 2026_
 
 > Generated from `src/i18n/locales/en.json` by `npm run legal:export`. Edit the JSON, not this file.
 
@@ -47,7 +47,7 @@ You own what you add (your profile, photo and classes). You give us permission t
 
 ## 7. Reports and enforcement
 
-We review reports and may remove content, limit features, or suspend or delete accounts that break these rules or put others at risk, with or without warning. Serious threats may be passed to campus security or the police. If you think we made a mistake, email us.
+We have zero tolerance for objectionable content and abusive users. We review reports at least once a day and act within 24 hours: we may remove content, limit features, or suspend or delete accounts that break these rules or put others at risk, with or without warning. Serious threats may be passed to campus security or the police. If you think we made a mistake, email us.
 
 ## 8. Privacy
 
@@ -67,7 +67,7 @@ You can delete your account any time in Settings → Account. We may suspend or 
 
 ## 12. Law
 
-These terms are governed by the laws of Ontario and the federal laws of Canada that apply there.
+These terms are governed by the laws of Ontario and the federal laws of Canada that apply there. If you live in Quebec or another province, you also keep the protections of your local consumer law.
 
 ## 13. Changes
 

@@ -1,6 +1,6 @@
 # Conditions d'utilisation
 
-_Dernière mise à jour : 23 novembre 2026_
+_Dernière mise à jour : 24 novembre 2026_
 
 > Generated from `src/i18n/locales/fr.json` by `npm run legal:export`. Edit the JSON, not this file.
 
@@ -47,7 +47,7 @@ Ce que tu ajoutes (ton profil, ta photo et tes cours) t'appartient. Tu nous donn
 
 ## 7. Signalements et sanctions
 
-Nous examinons les signalements et pouvons retirer du contenu, limiter des fonctions, ou suspendre ou supprimer les comptes qui enfreignent ces règles ou mettent d'autres personnes en danger, avec ou sans avertissement. Les menaces graves peuvent être transmises à la sécurité du campus ou à la police. Si tu penses que nous avons fait une erreur, écris-nous.
+Nous avons une tolérance zéro envers le contenu inacceptable et les utilisateurs abusifs. Nous examinons les signalements au moins une fois par jour et agissons dans un délai de 24 heures : nous pouvons retirer du contenu, limiter des fonctions, ou suspendre ou supprimer les comptes qui enfreignent ces règles ou mettent d'autres personnes en danger, avec ou sans avertissement. Les menaces graves peuvent être transmises à la sécurité du campus ou à la police. Si tu penses que nous avons fait une erreur, écris-nous.
 
 ## 8. Confidentialité
 
@@ -67,7 +67,7 @@ Tu peux supprimer ton compte en tout temps dans Paramètres → Compte. Nous pou
 
 ## 12. Loi applicable
 
-Ces conditions sont régies par les lois de l'Ontario et les lois fédérales du Canada qui s'y appliquent.
+Ces conditions sont régies par les lois de l'Ontario et les lois fédérales du Canada qui s'y appliquent. Si tu vis au Québec ou dans une autre province, tu conserves aussi les protections de ta loi locale sur la protection du consommateur.
 
 ## 13. Modifications
 

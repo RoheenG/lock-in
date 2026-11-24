@@ -556,7 +556,7 @@
     "restartToApply": "Close and reopen Studdle to see the new look."
   },
   "legalDocs": {
-    "updated": "Last updated: November 23, 2026",
+    "updated": "Last updated: November 24, 2026",
     "contactLine": "Questions? Email us at {{email}}.",
     "terms": {
       "title": "Terms of Use",
@@ -587,7 +587,7 @@
       },
       "moderation": {
         "title": "7. Reports and enforcement",
-        "body": "We review reports and may remove content, limit features, or suspend or delete accounts that break these rules or put others at risk, with or without warning. Serious threats may be passed to campus security or the police. If you think we made a mistake, email us."
+        "body": "We have zero tolerance for objectionable content and abusive users. We review reports at least once a day and act within 24 hours: we may remove content, limit features, or suspend or delete accounts that break these rules or put others at risk, with or without warning. Serious threats may be passed to campus security or the police. If you think we made a mistake, email us."
       },
       "privacy": {
         "title": "8. Privacy",
@@ -607,7 +607,7 @@
       },
       "law": {
         "title": "12. Law",
-        "body": "These terms are governed by the laws of Ontario and the federal laws of Canada that apply there."
+        "body": "These terms are governed by the laws of Ontario and the federal laws of Canada that apply there. If you live in Quebec or another province, you also keep the protections of your local consumer law."
       },
       "changes": {
         "title": "13. Changes",
@@ -635,15 +635,15 @@
       },
       "providers": {
         "title": "5. Services we use",
-        "body": "We use a few trusted providers to run the app, and they only process data for us:\n• Supabase: stores the app's data and photos and handles sign-in.\n• Resend: sends your sign-in code emails.\n• Sentry: receives crash and error reports so we can fix bugs. We don't send it your name, email, photo, location or what you type, and we don't record your screen.\n• Expo, with Apple (iPhone) and Google Firebase (Android): deliver push notifications. They get your device's notification token and the short message (like \"Ana invited you to lock in\"), never your location.\n• Apple Maps (iPhone) and Google Maps (Android): draw the campus map. We don't send them your location.\nYour data may be stored or processed outside Canada (for example in the United States) by these providers."
+        "body": "We use a few trusted providers to run the app. They only process data for us, under their own security and privacy terms:\n• Supabase: stores the app's data and photos and handles sign-in.\n• Resend: sends your sign-in code emails.\n• Sentry: receives crash and error reports so we can fix bugs. We don't send it your name, email, photo, location or what you type, and we don't record your screen.\n• Expo, with Apple (iPhone) and Google Firebase (Android): deliver push notifications. They get your device's notification token and the short message (like \"Ana invited you to lock in\"), never your location.\n• Apple Maps (iPhone) and Google Maps (Android): draw the campus map. We don't send them your location.\nYour data may be stored or processed outside Quebec and outside Canada (for example in the United States) by these providers, where local laws may let authorities access it."
       },
       "retention": {
-        "title": "6. How long we keep it",
-        "body": "We keep your information while your account exists. When you delete your account, we delete your profile, photo, classes, lock-ins, friends, invites and settings. Reports you sent stay for moderation, without your name attached. Deleted data may remain in backups for a short time before it's overwritten."
+        "title": "6. How long we keep it, and deleting your account",
+        "body": "We keep your information while your account exists.\n• Delete your account any time: Settings → Delete my account (at the bottom). If you can't open the app, email us from your university address and we'll delete it within 30 days.\n• When you delete your account, we delete your profile, photo, classes, lock-ins, friends, invites, settings and notification tokens right away.\n• Reports you sent stay for moderation and safety, without your name attached.\n• If an account is blocked for being under 18, we keep only a scrambled version of the email, so it can't sign up again.\n• Server logs and crash reports are kept only for a limited time (at most 90 days) for security and bug fixing.\n• Deleted data may remain in backups for up to 30 days before it's overwritten."
       },
       "rights": {
         "title": "7. Your choices and rights",
-        "body": "You can edit your profile, change your privacy settings, turn on Ghost mode, and delete your account at any time in Settings. You can also ask us for a copy of your information, or to correct it, by emailing us."
+        "body": "• In the app, any time: edit your profile, change your privacy settings, turn on Ghost mode, turn notifications off, or delete your account.\n• By email: ask for a copy of your information (in a common format like JSON, if you want), to correct it, or to stop a use you consented to. We answer within 30 days.\n• Our privacy officer: Studdle's founders are responsible for protecting your personal information. Reach them at the email below.\n• Complaints: if you're not happy with our answer, you can complain to the Office of the Privacy Commissioner of Canada (priv.gc.ca) or, in Quebec, the Commission d'accès à l'information (cai.gouv.qc.ca)."
       },
       "security": {
         "title": "8. Security",

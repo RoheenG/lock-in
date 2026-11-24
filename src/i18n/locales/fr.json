@@ -556,7 +556,7 @@
     "restartToApply": "Ferme et rouvre Studdle pour voir la nouvelle apparence."
   },
   "legalDocs": {
-    "updated": "Dernière mise à jour : 23 novembre 2026",
+    "updated": "Dernière mise à jour : 24 novembre 2026",
     "contactLine": "Des questions? Écris-nous à {{email}}.",
     "terms": {
       "title": "Conditions d'utilisation",
@@ -587,7 +587,7 @@
       },
       "moderation": {
         "title": "7. Signalements et sanctions",
-        "body": "Nous examinons les signalements et pouvons retirer du contenu, limiter des fonctions, ou suspendre ou supprimer les comptes qui enfreignent ces règles ou mettent d'autres personnes en danger, avec ou sans avertissement. Les menaces graves peuvent être transmises à la sécurité du campus ou à la police. Si tu penses que nous avons fait une erreur, écris-nous."
+        "body": "Nous avons une tolérance zéro envers le contenu inacceptable et les utilisateurs abusifs. Nous examinons les signalements au moins une fois par jour et agissons dans un délai de 24 heures : nous pouvons retirer du contenu, limiter des fonctions, ou suspendre ou supprimer les comptes qui enfreignent ces règles ou mettent d'autres personnes en danger, avec ou sans avertissement. Les menaces graves peuvent être transmises à la sécurité du campus ou à la police. Si tu penses que nous avons fait une erreur, écris-nous."
       },
       "privacy": {
         "title": "8. Confidentialité",
@@ -607,7 +607,7 @@
       },
       "law": {
         "title": "12. Loi applicable",
-        "body": "Ces conditions sont régies par les lois de l'Ontario et les lois fédérales du Canada qui s'y appliquent."
+        "body": "Ces conditions sont régies par les lois de l'Ontario et les lois fédérales du Canada qui s'y appliquent. Si tu vis au Québec ou dans une autre province, tu conserves aussi les protections de ta loi locale sur la protection du consommateur."
       },
       "changes": {
         "title": "13. Modifications",
@@ -635,15 +635,15 @@
       },
       "providers": {
         "title": "5. Services que nous utilisons",
-        "body": "Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app, et ils traitent les données seulement pour nous :\n• Supabase : conserve les données et les photos de l'app et gère la connexion.\n• Resend : envoie les courriels contenant tes codes de connexion.\n• Sentry : reçoit les rapports de plantage et d'erreur pour que nous puissions corriger les bogues. Nous ne lui envoyons pas ton nom, ton courriel, ta photo, ta position ni ce que tu écris, et nous n'enregistrons pas ton écran.\n• Expo, avec Apple (iPhone) et Google Firebase (Android) : livrent les notifications. Ils reçoivent le jeton de notification de ton appareil et le court message (comme « Ana t'invite à étudier »), jamais ta position.\n• Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta position.\nTes données peuvent être conservées ou traitées à l'extérieur du Canada (par exemple aux États-Unis) par ces fournisseurs."
+        "body": "Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app. Ils traitent les données seulement pour nous, selon leurs propres conditions de sécurité et de confidentialité :\n• Supabase : conserve les données et les photos de l'app et gère la connexion.\n• Resend : envoie les courriels contenant tes codes de connexion.\n• Sentry : reçoit les rapports de plantage et d'erreur pour que nous puissions corriger les bogues. Nous ne lui envoyons pas ton nom, ton courriel, ta photo, ta position ni ce que tu écris, et nous n'enregistrons pas ton écran.\n• Expo, avec Apple (iPhone) et Google Firebase (Android) : livrent les notifications. Ils reçoivent le jeton de notification de ton appareil et le court message (comme « Ana t'invite à étudier »), jamais ta position.\n• Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta position.\nTes données peuvent être conservées ou traitées à l'extérieur du Québec et du Canada (par exemple aux États-Unis) par ces fournisseurs, où les lois locales peuvent permettre aux autorités d'y accéder."
       },
       "retention": {
-        "title": "6. Combien de temps nous les gardons",
-        "body": "Nous gardons tes renseignements tant que ton compte existe. Quand tu supprimes ton compte, nous supprimons ton profil, ta photo, tes cours, tes sessions, tes amis, tes invitations et tes paramètres. Les signalements que tu as envoyés restent pour la modération, sans ton nom. Les données supprimées peuvent rester peu de temps dans des copies de sauvegarde avant d'être écrasées."
+        "title": "6. Combien de temps nous les gardons, et supprimer ton compte",
+        "body": "Nous gardons tes renseignements tant que ton compte existe.\n• Supprime ton compte en tout temps : Paramètres → Supprimer mon compte (tout en bas). Si tu ne peux pas ouvrir l'app, écris-nous à partir de ton adresse universitaire et nous le supprimerons dans un délai de 30 jours.\n• Quand tu supprimes ton compte, nous supprimons immédiatement ton profil, ta photo, tes cours, tes sessions, tes amis, tes invitations, tes paramètres et tes jetons de notification.\n• Les signalements que tu as envoyés restent pour la modération et la sécurité, sans ton nom.\n• Si un compte est bloqué parce que la personne a moins de 18 ans, nous gardons seulement une version brouillée du courriel, pour qu'il ne puisse pas être réinscrit.\n• Les journaux du serveur et les rapports de plantage sont gardés seulement pour une durée limitée (90 jours au maximum), pour la sécurité et la correction de bogues.\n• Les données supprimées peuvent rester jusqu'à 30 jours dans des copies de sauvegarde avant d'être écrasées."
       },
       "rights": {
         "title": "7. Tes choix et tes droits",
-        "body": "Tu peux modifier ton profil, changer tes paramètres de confidentialité, activer le mode fantôme et supprimer ton compte en tout temps dans les Paramètres. Tu peux aussi nous demander une copie de tes renseignements, ou de les corriger, en nous écrivant."
+        "body": "• Dans l'app, en tout temps : modifier ton profil, changer tes paramètres de confidentialité, activer le mode fantôme, désactiver les notifications ou supprimer ton compte.\n• Par courriel : demander une copie de tes renseignements (dans un format courant comme JSON, si tu veux), les faire corriger, ou retirer ton consentement à une utilisation. Nous répondons dans un délai de 30 jours.\n• Notre responsable de la protection des renseignements personnels : les fondateurs de Studdle sont responsables de la protection de tes renseignements personnels. Joins-les à l'adresse ci-dessous.\n• Plaintes : si notre réponse ne te satisfait pas, tu peux porter plainte auprès du Commissariat à la protection de la vie privée du Canada (priv.gc.ca) ou, au Québec, de la Commission d'accès à l'information (cai.gouv.qc.ca)."
       },
       "security": {
         "title": "8. Sécurité",
