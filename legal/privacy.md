@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: November 23, 2026_
+_Last updated: November 24, 2026_
 
 > Generated from `src/i18n/locales/en.json` by `npm run legal:export`. Edit the JSON, not this file.
 
@@ -54,7 +54,7 @@ Only to run Studdle: to sign you in, check you're an 18+ student, show you to th
 
 ## 5. Services we use
 
-We use a few trusted providers to run the app, and they only process data for us:
+We use a few trusted providers to run the app. They only process data for us, under their own security and privacy terms:
 
 - Supabase: stores the app's data and photos and handles sign-in.
 
@@ -65,15 +65,33 @@ We use a few trusted providers to run the app, and they only process data for us
 - Expo, with Apple (iPhone) and Google Firebase (Android): deliver push notifications. They get your device's notification token and the short message (like "Ana invited you to lock in"), never your location.
 
 - Apple Maps (iPhone) and Google Maps (Android): draw the campus map. We don't send them your location.
-  Your data may be stored or processed outside Canada (for example in the United States) by these providers.
+  Your data may be stored or processed outside Quebec and outside Canada (for example in the United States) by these providers, where local laws may let authorities access it.
 
-## 6. How long we keep it
+## 6. How long we keep it, and deleting your account
 
-We keep your information while your account exists. When you delete your account, we delete your profile, photo, classes, lock-ins, friends, invites and settings. Reports you sent stay for moderation, without your name attached. Deleted data may remain in backups for a short time before it's overwritten.
+We keep your information while your account exists.
+
+- Delete your account any time: Settings → Delete my account (at the bottom). If you can't open the app, email us from your university address and we'll delete it within 30 days.
+
+- When you delete your account, we delete your profile, photo, classes, lock-ins, friends, invites, settings and notification tokens right away.
+
+- Reports you sent stay for moderation and safety, without your name attached.
+
+- If an account is blocked for being under 18, we keep only a scrambled version of the email, so it can't sign up again.
+
+- Server logs and crash reports are kept only for a limited time (at most 90 days) for security and bug fixing.
+
+- Deleted data may remain in backups for up to 30 days before it's overwritten.
 
 ## 7. Your choices and rights
 
-You can edit your profile, change your privacy settings, turn on Ghost mode, and delete your account at any time in Settings. You can also ask us for a copy of your information, or to correct it, by emailing us.
+- In the app, any time: edit your profile, change your privacy settings, turn on Ghost mode, turn notifications off, or delete your account.
+
+- By email: ask for a copy of your information (in a common format like JSON, if you want), to correct it, or to stop a use you consented to. We answer within 30 days.
+
+- Our privacy officer: Studdle's founders are responsible for protecting your personal information. Reach them at the email below.
+
+- Complaints: if you're not happy with our answer, you can complain to the Office of the Privacy Commissioner of Canada (priv.gc.ca) or, in Quebec, the Commission d'accès à l'information (cai.gouv.qc.ca).
 
 ## 8. Security
 

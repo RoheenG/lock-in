@@ -457,9 +457,8 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
 
 ## Before launch (legal)
 
-- **L1 — Legal review:** have someone qualified (e.g. uOttawa's student legal clinic) review
-  `legal/terms.md` + `legal/privacy.md` (generated from `en.json → legalDocs` by
-  `npm run legal:export`). Written in plain language by Claude for Younes-SEG; not legal advice.
+- **L1 — Legal review** ✅ **Self-review done 2026-11-24 (Younes-SEG decided a self-review is enough; not a lawyer's review).** Checked against PIPEDA (openness/accountability), Quebec Law 25 (privacy officer, portability, transfers outside Quebec), Apple 1.2 + 5.1.1(v) and Google Play User Data. Added: privacy officer (the founders) + contact, 30-day answers, copy in a common format (JSON), withdraw consent, complaints to the OPC / CAI, transfer-outside-Quebec/Canada notice, a clear deletion section (in app + by email if you can't open it), retention limits (logs/crash reports ≤ 90 days, backups ≤ 30 days, under-18 scrambled email), zero tolerance + act on reports within 24 h (matches MODERATION.md: daily review), and local consumer-law protections. **If you change a retention or response time, change the text too.**
+- **L6 — Apple 1.2 asks for a way to filter objectionable content** (names, photos). Today we have report + block + daily moderation, but no automatic filter. Before App Store review: a small banned-words check on display names (server-side), and consider photo moderation. Owner: TBD.
 - ~~**L2 — Real support email**~~ — done: `studdleapp+support@gmail.com` (Gmail alias of studdleapp@gmail.com;
   filter `to:studdleapp+support@gmail.com` into a Support label). Set in EAS + `config.ts` fallback.
 - **L3 — Public web copy:** App Store / Play need a Privacy Policy URL. `npm run legal:export` now

@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-_Dernière mise à jour : 23 novembre 2026_
+_Dernière mise à jour : 24 novembre 2026_
 
 > Generated from `src/i18n/locales/fr.json` by `npm run legal:export`. Edit the JSON, not this file.
 
@@ -54,7 +54,7 @@ Seulement pour faire fonctionner Studdle : te connecter, vérifier que tu es un�
 
 ## 5. Services que nous utilisons
 
-Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app, et ils traitent les données seulement pour nous :
+Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app. Ils traitent les données seulement pour nous, selon leurs propres conditions de sécurité et de confidentialité :
 
 - Supabase : conserve les données et les photos de l'app et gère la connexion.
 
@@ -65,15 +65,33 @@ Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app, 
 - Expo, avec Apple (iPhone) et Google Firebase (Android) : livrent les notifications. Ils reçoivent le jeton de notification de ton appareil et le court message (comme « Ana t'invite à étudier »), jamais ta position.
 
 - Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta position.
-  Tes données peuvent être conservées ou traitées à l'extérieur du Canada (par exemple aux États-Unis) par ces fournisseurs.
+  Tes données peuvent être conservées ou traitées à l'extérieur du Québec et du Canada (par exemple aux États-Unis) par ces fournisseurs, où les lois locales peuvent permettre aux autorités d'y accéder.
 
-## 6. Combien de temps nous les gardons
+## 6. Combien de temps nous les gardons, et supprimer ton compte
 
-Nous gardons tes renseignements tant que ton compte existe. Quand tu supprimes ton compte, nous supprimons ton profil, ta photo, tes cours, tes sessions, tes amis, tes invitations et tes paramètres. Les signalements que tu as envoyés restent pour la modération, sans ton nom. Les données supprimées peuvent rester peu de temps dans des copies de sauvegarde avant d'être écrasées.
+Nous gardons tes renseignements tant que ton compte existe.
+
+- Supprime ton compte en tout temps : Paramètres → Supprimer mon compte (tout en bas). Si tu ne peux pas ouvrir l'app, écris-nous à partir de ton adresse universitaire et nous le supprimerons dans un délai de 30 jours.
+
+- Quand tu supprimes ton compte, nous supprimons immédiatement ton profil, ta photo, tes cours, tes sessions, tes amis, tes invitations, tes paramètres et tes jetons de notification.
+
+- Les signalements que tu as envoyés restent pour la modération et la sécurité, sans ton nom.
+
+- Si un compte est bloqué parce que la personne a moins de 18 ans, nous gardons seulement une version brouillée du courriel, pour qu'il ne puisse pas être réinscrit.
+
+- Les journaux du serveur et les rapports de plantage sont gardés seulement pour une durée limitée (90 jours au maximum), pour la sécurité et la correction de bogues.
+
+- Les données supprimées peuvent rester jusqu'à 30 jours dans des copies de sauvegarde avant d'être écrasées.
 
 ## 7. Tes choix et tes droits
 
-Tu peux modifier ton profil, changer tes paramètres de confidentialité, activer le mode fantôme et supprimer ton compte en tout temps dans les Paramètres. Tu peux aussi nous demander une copie de tes renseignements, ou de les corriger, en nous écrivant.
+- Dans l'app, en tout temps : modifier ton profil, changer tes paramètres de confidentialité, activer le mode fantôme, désactiver les notifications ou supprimer ton compte.
+
+- Par courriel : demander une copie de tes renseignements (dans un format courant comme JSON, si tu veux), les faire corriger, ou retirer ton consentement à une utilisation. Nous répondons dans un délai de 30 jours.
+
+- Notre responsable de la protection des renseignements personnels : les fondateurs de Studdle sont responsables de la protection de tes renseignements personnels. Joins-les à l'adresse ci-dessous.
+
+- Plaintes : si notre réponse ne te satisfait pas, tu peux porter plainte auprès du Commissariat à la protection de la vie privée du Canada (priv.gc.ca) ou, au Québec, de la Commission d'accès à l'information (cai.gouv.qc.ca).
 
 ## 8. Sécurité
 

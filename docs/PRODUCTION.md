@@ -133,7 +133,7 @@ npx eas-cli env:set production --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <pro
   - **Play Data safety:** same answers; data is encrypted in transit and users can request deletion (in-app account deletion).
   - **Age rating:** 18+ / Mature (user-generated content, users can meet in person). Answer honestly.
 - [ ] **Account deletion** is required by both stores and already in the app: Settings → Delete my account (bottom of Settings).
-- [ ] **Legal review** (ISSUES L1) of the Terms and Privacy Policy before external testers.
+- [x] **Legal review** (ISSUES L1): self-review done 2026-11-24 (not a lawyer). Also see ISSUES L6 (Apple content filter).
 
 ### Code / config (already done, or done by Claude)
 
