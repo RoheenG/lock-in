@@ -127,7 +127,7 @@ npx eas-cli env:set production --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <pro
 - [ ] Play Console → Setup → API access: create a **service account**, then upload its JSON key to EAS (`npx eas-cli credentials -p android`). After that, `eas submit -p android` works.
 - [x] **Firebase** (Android push, ISSUES N1): done 2026-11-24. Separate free project `studdle-b94c7` (not `lock-in-515423`, which has billing on), `google-services.json` committed, FCM V1 key uploaded to EAS.
 - [~] **Google Maps key** (ISSUES L5): upload key done 2026-11-24; **Play's app-signing SHA-1 still to add** once Play is set up. Restrict the key to `com.studdleapp.studdle` plus the SHA-1 from `npx eas-cli credentials -p android`. Do this for **both** the upload key and Play's app-signing key; the latter is under Play Console → App integrity.
-- [ ] **Privacy Policy URL** (ISSUES L3): put `legal/site/` online, then paste the URL into App Store Connect, Play Console and the TestFlight test info.
+- [x] **Privacy Policy URL** (ISSUES L3): online at https://younes-seg.github.io/studdle-legal/ (`en/privacy.html`, `fr/privacy.html`). Paste it into App Store Connect, Play Console and the TestFlight test info.
 - [ ] **Store questionnaires.** Answer from `legal/privacy.md`:
   - **Apple App Privacy:** contact info (email); user content (photos); identifiers (user ID); usage data (crash data via Sentry). Not used for tracking. Linked to the user, except crash data.
   - **Play Data safety:** same answers; data is encrypted in transit and users can request deletion (in-app account deletion).

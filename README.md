@@ -342,3 +342,10 @@ Commit the migration and the regenerated `src/types/database.ts` together.
 | `npm run db:dev-accounts` | Add fake classmates (Ana, Bob, Cy, Dee) to the local DB                            |
 | `npm test`                | App unit tests (jest-expo): hard rules, helpers, English/French in sync            |
 | `npm run legal:export`    | Regenerate `legal/` (EN + FR Markdown + `legal/site/` web pages) from the app text |
+
+### Legal pages (public copy)
+
+The Privacy Policy + Terms are public at https://younes-seg.github.io/studdle-legal/ (repo
+[Younes-SEG/studdle-legal](https://github.com/Younes-SEG/studdle-legal), GitHub Pages; the store
+listings link there). After changing `legalDocs` in `en.json` / `fr.json`: `npm run legal:export`,
+copy `legal/site/*` into a clone of that repo, commit and push. Pages updates in about a minute.
