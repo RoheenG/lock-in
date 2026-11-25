@@ -455,18 +455,37 @@ avatar, blocked_at` (suspended users left out). `submit_report(...)` → report 
   NULL, ends at End or the 4 h cap), 1–4 h, or Custom (−/+ in 15-min steps, 15 min–4 h). The
   form remembers the last length. Migration `flexible_lock_in_length`; tests in `03_lockin_stats`.
 
+## Checkup 2026-11-25 (Younes-SEG's Claude: security + rules review before outside testers)
+
+Passed: RLS on every table; all 58 `security definer` functions have `search_path = ''`; signed-out
+users can only reach trigger functions + 3 harmless helpers; photos (Storage + `profile_photos`) only
+for owner + friends; sessions / classes / invites gated by friends, blocks and visibility; DOB, blocks,
+reports, push tokens owner-only; `delete-account` checks the caller's login first; no secrets in git
+(Firebase `google-services.json` key is a public client key); no PII in logs; hosted Auth matches the
+rules (confirm email ON, password ≥ 8 letters+digits, anonymous sign-ins OFF). `npm audit`: 6
+moderate, all in build tools (glob/minimatch), none in the app at runtime.
+
+| ID  | What                                                                                                                                                                                                                                             | Risk            | Status                      |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- | --------------------------- |
+| C1  | Notification spam: send friend request → cancel → send again (and invite → cancel → invite) pushes the same person every time. Add a cooldown (e.g. one push per sender → receiver per kind per few hours).                                      | Medium          | Open (Younes-SEG)           |
+| C2  | Hosted Auth sends at most **30 emails/hour for the whole project** (sign-up + log-in codes). Fine for a beta; on launch day sign-ups would fail. Raise it (Auth → Rate Limits) and check the email provider's own limit (Resend free = 100/day). | Medium (launch) | Open (decide before launch) |
+| C3  | Restrict the Firebase API key in `google-services.json` (Google Cloud project `studdle-b94c7` → Credentials) to Android app `com.studdleapp.studdle` + SHA-1. It's public by design, but unrestricted.                                           | Low             | Open (Younes-SEG)           |
+| C4  | Revoke `execute` from `anon` on `current_school_id()`, `email_sha256()`, `photo_owner()` (harmless today, tidiness).                                                                                                                             | Low             | Open (Younes-SEG)           |
+| C5  | The "📍 Ana is here" note after accepting an invite takes the name from the link (`joining=`), so a crafted `lockin://` link can show any name. Show the name from the server instead.                                                           | Low             | Open (Younes-SEG)           |
+| C6  | "Require current password when updating" is OFF on hosted Auth. Keep OFF for now (code-only users have no password to type), but note it if passwords become the main sign-in.                                                                   | Info            | —                           |
+
 ## Before launch (legal)
 
 - **L1 — Legal review** ✅ **Self-review done 2026-11-24 (Younes-SEG decided a self-review is enough; not a lawyer's review).** Checked against PIPEDA (openness/accountability), Quebec Law 25 (privacy officer, portability, transfers outside Quebec), Apple 1.2 + 5.1.1(v) and Google Play User Data. Added: privacy officer (the founders) + contact, 30-day answers, copy in a common format (JSON), withdraw consent, complaints to the OPC / CAI, transfer-outside-Quebec/Canada notice, a clear deletion section (in app + by email if you can't open it), retention limits (logs/crash reports ≤ 90 days, backups ≤ 30 days, under-18 scrambled email), zero tolerance + act on reports within 24 h (matches MODERATION.md: daily review), and local consumer-law protections. **If you change a retention or response time, change the text too.**
 - **L6 — Apple 1.2: filter objectionable content** ✅ **Done 2026-11-24 (Younes-SEG):** server-side word filter on display names + programs (`banned_terms` + `name_text_allowed()` + trigger `profiles_check_text`; EN + FR swear words and slurs; sees through l33t, accents, split letters, v→u, stretched letters; ~360 words incl. the LDNOOBW EN + FR lists; 0 false hits on 208 common names/surnames/programs). App shows "That name isn't allowed". How to add a word: MODERATION.md → Word filter. Photos aren't auto-filtered (friends-only + report + daily review).
 - ~~**L2 — Real support email**~~ — done: `studdleapp+support@gmail.com` (Gmail alias of studdleapp@gmail.com;
   filter `to:studdleapp+support@gmail.com` into a Support label). Set in EAS + `config.ts` fallback.
-- **L3 — Public web copy:** App Store / Play need a Privacy Policy URL. `npm run legal:export` now
-  also builds a ready-to-host static site in `legal/site/` (EN + FR Privacy Policy + Terms,
-  light/dark, mobile) plus French Markdown in `legal/fr/`. **Left (RoheenG):** put `legal/site/`
-  online. The repo is private, so free GitHub Pages won't serve it from here: either a small
-  **public** repo (e.g. `studdle-legal`, Pages on) with the folder copied in, or drag the folder
-  onto Netlify Drop / Cloudflare Pages. Then put the URL in the store listings.
+- **L3 — Public web copy** ✅ **Done 2026-11-25 (Younes-SEG took it over, RoheenG's earlier item):**
+  public repo [Younes-SEG/studdle-legal](https://github.com/Younes-SEG/studdle-legal) with GitHub Pages:
+  **https://younes-seg.github.io/studdle-legal/** (privacy: `en/privacy.html`, `fr/privacy.html`; terms: `en/terms.html`,
+  `fr/terms.html`). Use these URLs in App Store Connect, Play Console and TestFlight. **After any
+  `legalDocs` change:** `npm run legal:export`, then copy `legal/site/*` into that repo and push
+  (README → Legal pages).
 - **Fixed 2026-11-23:** the French policy was missing the crash-report (Sentry) update from #48,
   and both languages said the app never uses the camera (it does, only for "Take a photo").
 - **L4 — Check before each release:** if the app starts collecting something new (push
