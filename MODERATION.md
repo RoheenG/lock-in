@@ -53,7 +53,9 @@ v1 has no admin app. Two developers review reports by hand in the Supabase dashb
 ## Word filter (names + programs)
 
 The server rejects offensive display names and programs (ISSUES L6, Apple guideline 1.2): table `public.banned_terms`, function `public.name_text_allowed()`, trigger `profiles_check_text`. It sees
-through case, accents, simple l33t (`5h1t`) and split letters (`f.u.c.k`). Users see "That name
+through case, accents, simple l33t (`5h1t`), split letters (`f.u.c.k`), v for u (`fvck`) and
+stretched letters (`fuuuck`). Most words come from the LDNOOBW English + French lists (LICENSES.md); real
+names and everyday words were removed on purpose (Butt, Hooker, Peter/péter, Gerber, "sexuality"…). Users see "That name
 isn't allowed".
 
 - **Add a word:** new migration (`npm run db:new ban_<word>`) with
