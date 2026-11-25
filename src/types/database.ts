@@ -35,6 +35,22 @@ export type Database = {
         };
         Relationships: [];
       };
+      banned_terms: {
+        Row: {
+          term: string;
+          whole_word: boolean;
+        };
+        ComputedFields: never;
+        Insert: {
+          term: string;
+          whole_word?: boolean;
+        };
+        Update: {
+          term?: string;
+          whole_word?: boolean;
+        };
+        Relationships: [];
+      };
       blocks: {
         Row: {
           blocked_id: string;
@@ -944,6 +960,7 @@ export type Database = {
       is_blocked_either_way: { Args: { a: string; b: string }; Returns: boolean };
       is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };
       is_ghost: { Args: { p_uid: string }; Returns: boolean };
+      name_text_allowed: { Args: { p_text: string }; Returns: boolean };
       photo_owner: { Args: { p_name: string }; Returns: string };
       push_messages: {
         Args: { p_body_en: string; p_body_fr: string; p_data: Json; p_kind: string; p_user: string };

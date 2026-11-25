@@ -163,7 +163,9 @@
     "courseInvalid": "Use 3 letters and 4 numbers, like SEG 3102.",
     "courseDuplicate": "You already added that one.",
     "courseTooMany": "That's the max: 12 classes.",
-    "finish": "Finish"
+    "finish": "Finish",
+    "nameNotAllowed": "That name isn’t allowed. Please use your real name or the name friends know you by.",
+    "programNotAllowed": "That program name isn’t allowed. Please enter your real program."
   },
   "icon": {
     "stepTitle": "Pick your icon",

@@ -50,6 +50,19 @@ v1 has no admin app. Two developers review reports by hand in the Supabase dashb
 6. A suspended user is hidden everywhere (RLS). Unsuspend with `is_suspended = false`.
 7. Always fill `reviewer_notes` — it's our only audit trail.
 
+## Word filter (names + programs)
+
+The server rejects offensive display names and programs (ISSUES L6, Apple guideline 1.2): table `public.banned_terms`, function `public.name_text_allowed()`, trigger `profiles_check_text`. It sees
+through case, accents, simple l33t (`5h1t`) and split letters (`f.u.c.k`). Users see "That name
+isn't allowed".
+
+- **Add a word:** new migration (`npm run db:new ban_<word>`) with
+  `insert into public.banned_terms (term, whole_word) values ('word', true);` (lowercase a–z only).
+  `whole_word = true` unless the word never appears inside real names ("cock" is whole-word because of
+  "Hancock"). Add a line to `supabase/tests/13_name_filter.test.sql`.
+- **A real name is blocked by mistake:** a migration that sets `whole_word = true` or deletes the term.
+- The filter doesn't check photos. Those are friends-only, and the report button covers them.
+
 ## Rules for us
 
 - Two-person rule for permanent deletions of someone else's account (both devs agree).
