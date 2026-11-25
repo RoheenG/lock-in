@@ -34,3 +34,11 @@ licenses (mostly MIT); list them here only if they ship design assets.
 
 - Map tiles: Apple Maps (iOS) / Google Maps (Android) via `react-native-maps`, under each
   provider's terms. Our pastel map style JSON will be our own work (TODO when the map lands).
+
+## Word filter list (LDNOOBW)
+
+- **What:** most words in `public.banned_terms` (migration `20261125182819_name_filter_word_list.sql`) come
+  from the English and French lists of [List of Dirty, Naughty, Obscene, and Otherwise Bad Words](https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words).
+- **License:** [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/), © Shutterstock, Inc.
+- **Changes we made:** normalized (lowercase, no accents, l33t undone), phrases and symbols dropped,
+  real names / everyday words removed, a few misspellings added.
