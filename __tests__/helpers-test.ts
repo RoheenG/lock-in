@@ -5,7 +5,7 @@ import { FALLBACK_ICON, ICON_IDS, isIconId, toIconId } from '@/features/icon/cat
 import { INVITE_ERROR_KEY, inviteErrorKey } from '@/features/invites/useInviteActions';
 import { InvitesError } from '@/features/invites/api';
 import { clusterPins, type PinBox, type Region } from '@/features/lockin/clusterPins';
-import { normaliseCourseCode } from '@/features/onboarding/api';
+import { normaliseCourseCode, toDetailsErrorCode } from '@/features/onboarding/api';
 import { uniquePhotoPaths } from '@/features/photo/usePrefetchedPhotos';
 import { last7Days } from '@/features/stats/format';
 import { formatDuration } from '@/lib/dates';
@@ -99,5 +99,16 @@ describe('uniquePhotoPaths (map pin photo prefetch)', () => {
   });
   it('is empty when nobody on the map is a friend with a photo', () => {
     expect(uniquePhotoPaths([null, null])).toEqual([]);
+  });
+});
+
+describe('toDetailsErrorCode (L6 name filter)', () => {
+  it('keeps the server filter codes', () => {
+    expect(toDetailsErrorCode('name_not_allowed')).toBe('name_not_allowed');
+    expect(toDetailsErrorCode('program_not_allowed')).toBe('program_not_allowed');
+  });
+  it('maps anything else to unknown', () => {
+    expect(toDetailsErrorCode('new row violates row-level security policy')).toBe('unknown');
+    expect(toDetailsErrorCode('')).toBe('unknown');
   });
 });

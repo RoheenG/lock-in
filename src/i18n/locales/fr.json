@@ -163,7 +163,9 @@
     "courseInvalid": "Utilise 3 lettres et 4 chiffres, comme SEG 3102.",
     "courseDuplicate": "Tu as déjà ajouté ce cours.",
     "courseTooMany": "C'est le maximum : 12 cours.",
-    "finish": "Terminer"
+    "finish": "Terminer",
+    "nameNotAllowed": "Ce nom n’est pas permis. Utilise ton vrai nom ou le nom que tes amis connaissent.",
+    "programNotAllowed": "Ce nom de programme n’est pas permis. Entre ton vrai programme."
   },
   "icon": {
     "stepTitle": "Choisis ton icône",

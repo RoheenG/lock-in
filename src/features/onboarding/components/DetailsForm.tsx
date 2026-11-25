@@ -4,7 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { AppText, Button, ChipGroup, TextField } from '@/components/ui';
 import { useAuth } from '@/features/auth';
 
-import { fetchProfileDetails, NAME_MAX, PROGRAM_MAX, saveProfileDetails, YEARS, type StudyYear } from '../api';
+import {
+  DetailsError,
+  fetchProfileDetails,
+  NAME_MAX,
+  PROGRAM_MAX,
+  saveProfileDetails,
+  YEARS,
+  type StudyYear,
+} from '../api';
 
 /** Name, program, year. Calls `onSaved` once the profile row is updated. */
 export function DetailsForm({ onSaved }: { onSaved: () => void }) {
@@ -44,8 +52,15 @@ export function DetailsForm({ onSaved }: { onSaved: () => void }) {
     try {
       await saveProfileDetails(userId, { displayName: name, program, year });
       onSaved();
-    } catch {
-      setError(t('common.tryAgain'));
+    } catch (e) {
+      const code = e instanceof DetailsError ? e.code : 'unknown';
+      setError(
+        code === 'name_not_allowed'
+          ? t('onboarding.nameNotAllowed')
+          : code === 'program_not_allowed'
+            ? t('onboarding.programNotAllowed')
+            : t('common.tryAgain'),
+      );
     } finally {
       setSaving(false);
     }

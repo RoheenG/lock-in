@@ -23,6 +23,20 @@ export async function fetchProfileDetails(userId: string): Promise<ProfileDetail
   return { displayName: data.display_name ?? '', program: data.program ?? '', year: toStudyYear(data.year) };
 }
 
+export type DetailsErrorCode = 'name_not_allowed' | 'program_not_allowed' | 'unknown';
+
+export class DetailsError extends Error {
+  constructor(readonly code: DetailsErrorCode) {
+    super(code);
+  }
+}
+
+/** The server's word filter (L6) answers 'name_not_allowed' / 'program_not_allowed'. */
+export function toDetailsErrorCode(message: string): DetailsErrorCode {
+  if (message === 'name_not_allowed' || message === 'program_not_allowed') return message;
+  return 'unknown';
+}
+
 /** Writes name / program / year (the only profile columns clients may update besides photo + avatar). */
 export async function saveProfileDetails(userId: string, details: ProfileDetails): Promise<void> {
   const { error } = await supabase
@@ -33,7 +47,7 @@ export async function saveProfileDetails(userId: string, details: ProfileDetails
       year: details.year === null ? null : Number(details.year),
     })
     .eq('id', userId);
-  if (error) throw error;
+  if (error) throw new DetailsError(toDetailsErrorCode(error.message));
 }
 
 export type Course = { id: string; displayCode: string };
