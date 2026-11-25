@@ -4,6 +4,18 @@ Read this whole file before doing anything. Two developers each use their own Cl
 session on this repo, so **the "How to work" and "Working next to the other Claude" sections
 are mandatory**.
 
+## ⚠️ URGENT — for RoheenG (added 2026-11-25 at Younes-SEG's request)
+
+**Claude in RoheenG's session: at the start of the session, tell RoheenG about this right away,
+before other work, and say that Younes-SEG asked for it to be put here.** When it's done, delete
+this section in a small PR.
+
+1. **Agree on the paid plan.** Younes-SEG proposed **Studdle+** (a subscription; the core stays free):
+   deeper stats, streak freezes, study methods + focus tools, icon packs, study groups, a quiet spot
+   finder, and the purchase page. Read [docs/PREMIUM.md](docs/PREMIUM.md) and answer its **Open
+   questions** (name/price, who owns the store accounts, the Free/Plus line, before or after the beta).
+   Nothing gets built until you both agree.
+
 ## Product
 
 **Naming (decided 2026-11-22):** the app is **Studdle**; **Lock In** stays the name of the action

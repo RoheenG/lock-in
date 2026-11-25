@@ -474,6 +474,22 @@ moderate, all in build tools (glob/minimatch), none in the app at runtime.
 | C5  | The "📍 Ana is here" note after accepting an invite takes the name from the link (`joining=`), so a crafted `lockin://` link can show any name. Show the name from the server instead.                                                           | Low             | ✅ Done 2026-11-25: the link carries only the invite id; name + place come from `get_my_invites` (`useJoining`).                                                        |
 | C6  | "Require current password when updating" is OFF on hosted Auth. Keep OFF for now (code-only users have no password to type), but note it if passwords become the main sign-in.                                                                   | Info            | —                                                                                                                                                                       |
 
+## Studdle+ (paid plan): PROPOSAL, not agreed
+
+Full plan: [docs/PREMIUM.md](docs/PREMIUM.md). **Don't build until RoheenG and Younes-SEG both agree**
+(open questions at the bottom of that file). Then each row becomes a real task here.
+
+| ID  | Feature                                                                                                                 | Status   |
+| --- | ----------------------------------------------------------------------------------------------------------------------- | -------- |
+| M1  | Deeper stats (full history, charts, time per course, weekly goal)                                                       | Proposed |
+| M2  | Streak freezes                                                                                                          | Proposed |
+| M3  | Study methods guide + focus tools (Pomodoro, 52/17, Flowtime, active recall, Feynman, spaced repetition, time blocking) | Proposed |
+| M4  | Icon packs, profile color, Plus badge                                                                                   | Proposed |
+| M5  | Study groups                                                                                                            | Proposed |
+| M6  | Quiet spot finder (uOttawa spots + student-added spots, live busyness as counts only)                                   | Proposed |
+| M7  | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | Proposed |
+| M8  | Terms/Privacy subscription section + store setup                                                                        | Proposed |
+
 ## Before launch (legal)
 
 - **L1 — Legal review** ✅ **Self-review done 2026-11-24 (Younes-SEG decided a self-review is enough; not a lawyer's review).** Checked against PIPEDA (openness/accountability), Quebec Law 25 (privacy officer, portability, transfers outside Quebec), Apple 1.2 + 5.1.1(v) and Google Play User Data. Added: privacy officer (the founders) + contact, 30-day answers, copy in a common format (JSON), withdraw consent, complaints to the OPC / CAI, transfer-outside-Quebec/Canada notice, a clear deletion section (in app + by email if you can't open it), retention limits (logs/crash reports ≤ 90 days, backups ≤ 30 days, under-18 scrambled email), zero tolerance + act on reports within 24 h (matches MODERATION.md: daily review), and local consumer-law protections. **If you change a retention or response time, change the text too.**

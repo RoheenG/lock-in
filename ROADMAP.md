@@ -5,15 +5,15 @@ it yet. If something moves into v1, update this file and ISSUES.md in the same P
 
 ## After v1
 
-| Idea                      | Notes / constraints to remember                                                                  |
-| ------------------------- | ------------------------------------------------------------------------------------------------ |
-| Open drop-in sessions     | Public "anyone can join" sessions. Needs extra moderation + block checks.                        |
-| Messaging / session chats | Needs report-message flow, rate limits, block enforcement in RLS, moderation tooling first.      |
-| Vouches                   | Lightweight "studied with them" endorsements. Abuse risk → design with moderation.               |
-| Cosmetics store           | Icon packs (`profile_icons.pack`), profile frames, map pin styles. Check every asset license.    |
-| Subscription              | App Store / Play billing. Account deletion must still work.                                      |
-| Study spot busy meter     | Aggregated counts only, never individual locations. Minimum-count threshold for privacy.         |
-| Phone app blocker         | Screen Time (iOS) / Usage Access (Android) APIs; needs a dev build, not Expo Go.                 |
-| Weekly "Wrapped" card     | Shareable stats image. Public icon only, no real photo by default.                               |
-| More schools              | Add a `schools` row + `school_email_domains` row(s) + buildings in a new migration. No app code. |
-| Moderation dashboard      | v1 uses the Supabase dashboard + SQL (see MODERATION.md).                                        |
+| Idea                      | Notes / constraints to remember                                                                                                                                                                     |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Open drop-in sessions     | Public "anyone can join" sessions. Needs extra moderation + block checks.                                                                                                                           |
+| Messaging / session chats | Needs report-message flow, rate limits, block enforcement in RLS, moderation tooling first.                                                                                                         |
+| Vouches                   | Lightweight "studied with them" endorsements. Abuse risk → design with moderation.                                                                                                                  |
+| Cosmetics store           | Icon packs (`profile_icons.pack`), profile frames, map pin styles. Check every asset license. **Proposed as Studdle+ M4: [docs/PREMIUM.md](docs/PREMIUM.md).**                                      |
+| Subscription              | App Store / Play billing. Account deletion must still work. **Full proposal (Studdle+, M1–M8): [docs/PREMIUM.md](docs/PREMIUM.md), waiting for both founders to agree.**                            |
+| Study spot busy meter     | Aggregated counts only, never individual locations. Minimum-count threshold for privacy. **Proposed as Studdle+ M6 (quiet spot finder + student-added spots): [docs/PREMIUM.md](docs/PREMIUM.md).** |
+| Phone app blocker         | Screen Time (iOS) / Usage Access (Android) APIs; needs a dev build, not Expo Go.                                                                                                                    |
+| Weekly "Wrapped" card     | Shareable stats image. Public icon only, no real photo by default.                                                                                                                                  |
+| More schools              | Add a `schools` row + `school_email_domains` row(s) + buildings in a new migration. No app code.                                                                                                    |
+| Moderation dashboard      | v1 uses the Supabase dashboard + SQL (see MODERATION.md).                                                                                                                                           |
