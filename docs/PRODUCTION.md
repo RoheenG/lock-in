@@ -41,7 +41,8 @@ Nobody runs `supabase db push` or `functions deploy` against production by hand 
    | **Confirm sign up** | `Your Studdle code: welcome!` | `supabase/templates/confirm_signup.html` |
    | **Magic Link**      | `Your Studdle sign-in code`   | `supabase/templates/magic_link.html`     |
 
-6. **Authentication → Rate limits**: leave the defaults (they protect the code emails).
+6. **Authentication → Rate limits**: keep the defaults for the beta, **but see "Before launch" below**: the
+   default is only **30 emails/hour for the whole project** (ISSUES C2).
 7. **Do NOT** add a "Before User Created" Auth hook (it broke sign-in; the domain check is the
    `enforce_signup_email` trigger from the migrations).
 8. **Project Settings → API**: copy the **Project URL** and the **publishable (anon) key**. They go
@@ -143,6 +144,22 @@ npx eas-cli env:set production --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <pro
 - [x] Settings complete: account, privacy and ghost mode (server-enforced), notifications, French, dark mode, support, legal.
 - [x] Crash reports (Sentry, no personal data); push notifications (needs Apple and Firebase above).
 - [x] `ITSAppUsesNonExemptEncryption = false` (only standard HTTPS).
+
+### Before launch (public release, not needed for a small beta)
+
+- [ ] **Sign-in email limits** (ISSUES C2). Every sign-up and every log-in code is an email, and the
+      project sends at most **30 per hour in total** by default. On launch day, students would get "too
+      many requests". Before launch, in the **production** project:
+  - Authentication → Rate limits → **Rate limit for sending emails**: raise it (e.g. 300/hour).
+  - The email provider has its own cap: **Resend free = 100 emails/day, 3,000/month**. Expect at
+    least 1 email per sign-up plus 1 per code log-in. Move to a paid Resend plan (or another SMTP
+    provider) before you advertise the app.
+  - Recheck both after the first big push (e.g. a class announcement or club fair).
+- [ ] **Play's app-signing SHA-1 on both Google keys** once Play App Signing is on (Play Console →
+      App integrity): add it to the Maps key (`lock-in-515423` → "Lock In Android Maps") **and** the
+      Firebase key (`studdle-b94c7` → "Android key (auto created by Firebase)"), next to the
+      upload-key SHA-1. Otherwise store installs show a blank map and can't register for
+      notifications.
 
 ### Before each beta build
 

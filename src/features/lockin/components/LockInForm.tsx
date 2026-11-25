@@ -28,7 +28,7 @@ export function LockInForm({
   initialVisibility,
   initialMinutes,
   onRevealCourse,
-  joiningName,
+  joining,
   submitRef,
   onReadyChange,
 }: {
@@ -46,8 +46,8 @@ export function LockInForm({
   initialMinutes?: SessionLength;
   /** Scroll so the Course row (at `y` inside this form) is visible. */
   onRevealCourse?: (y: number) => void;
-  /** Set after accepting an invite: the friend's name, so the form says "Ana is here". */
-  joiningName?: string | null;
+  /** Set after accepting an invite (from the server): who and where, so the form says "Ana is here". */
+  joining?: { name: string; buildingId: string; floor: string | null } | null;
   /** The screen's sticky button calls this to start. */
   submitRef: MutableRefObject<(() => void) | null>;
   /** True once a building AND floor are picked (the button is disabled until then). */
@@ -100,13 +100,13 @@ export function LockInForm({
   useEffect(() => onReadyChange(ready), [ready, onReadyChange]);
 
   // After accepting an invite: where the friend is, so nobody changes it by reflex.
-  const joinBuilding = buildings.find((b) => b.id === initialBuildingId);
-  const stillThere = buildingId === initialBuildingId && (!initialFloor || floor === initialFloor);
+  const joinBuilding = joining ? buildings.find((b) => b.id === joining.buildingId) : undefined;
+  const stillThere = !!joining && buildingId === joining.buildingId && (!joining.floor || floor === joining.floor);
 
   return (
     <View style={styles.form}>
-      {joiningName && joinBuilding ? (
-        <JoiningNote name={joiningName} building={joinBuilding} floor={initialFloor ?? null} stillThere={stillThere} />
+      {joining && joinBuilding ? (
+        <JoiningNote name={joining.name} building={joinBuilding} floor={joining.floor} stillThere={stillThere} />
       ) : null}
       <ChipGroup
         label={t('lockIn.building')}

@@ -3,7 +3,8 @@ import { describe, expect, it } from '@jest/globals';
 
 import { FALLBACK_ICON, ICON_IDS, isIconId, toIconId } from '@/features/icon/catalog';
 import { INVITE_ERROR_KEY, inviteErrorKey } from '@/features/invites/useInviteActions';
-import { InvitesError } from '@/features/invites/api';
+import { InvitesError, type Invite } from '@/features/invites/api';
+import { joiningFromInvites } from '@/features/invites/useJoining';
 import { clusterPins, type PinBox, type Region } from '@/features/lockin/clusterPins';
 import { normaliseCourseCode, toDetailsErrorCode } from '@/features/onboarding/api';
 import { uniquePhotoPaths } from '@/features/photo/usePrefetchedPhotos';
@@ -110,5 +111,34 @@ describe('toDetailsErrorCode (L6 name filter)', () => {
   it('maps anything else to unknown', () => {
     expect(toDetailsErrorCode('new row violates row-level security policy')).toBe('unknown');
     expect(toDetailsErrorCode('')).toBe('unknown');
+  });
+});
+
+describe('joiningFromInvites (checkup C5)', () => {
+  const base: Invite = {
+    inviteId: 'inv-1',
+    direction: 'incoming',
+    kind: 'invite',
+    status: 'accepted',
+    otherUserId: 'u-ana',
+    otherDisplayName: 'Ana',
+    otherIcon: null,
+    otherPhotoPath: null,
+    sessionId: 's-1',
+    buildingId: 'b-morisset',
+    buildingName: 'Morisset',
+    floor: '2',
+    createdAt: '',
+    expiresAt: '',
+  };
+  it('uses the name and place from my accepted invite', () => {
+    expect(joiningFromInvites([base], 'inv-1')).toEqual({ name: 'Ana', buildingId: 'b-morisset', floor: '2' });
+  });
+  it('ignores ids that are not one of my accepted incoming invites', () => {
+    expect(joiningFromInvites([base], 'made-up')).toBeNull();
+    expect(joiningFromInvites([{ ...base, status: 'pending' }], 'inv-1')).toBeNull();
+    expect(joiningFromInvites([{ ...base, direction: 'outgoing' }], 'inv-1')).toBeNull();
+    expect(joiningFromInvites([{ ...base, kind: 'join_request' }], 'inv-1')).toBeNull();
+    expect(joiningFromInvites([{ ...base, buildingId: null }], 'inv-1')).toBeNull();
   });
 });
