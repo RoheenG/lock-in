@@ -492,6 +492,43 @@ export type Database = {
           },
         ];
       };
+      push_cooldowns: {
+        Row: {
+          kind: string;
+          receiver_id: string;
+          sender_id: string;
+          sent_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          kind: string;
+          receiver_id: string;
+          sender_id: string;
+          sent_at?: string;
+        };
+        Update: {
+          kind?: string;
+          receiver_id?: string;
+          sender_id?: string;
+          sent_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'push_cooldowns_receiver_id_fkey';
+            columns: ['receiver_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'push_cooldowns_sender_id_fkey';
+            columns: ['sender_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       push_tokens: {
         Row: {
           locale: string;
@@ -819,6 +856,7 @@ export type Database = {
       can_see_stats: { Args: { owner: string; viewer: string }; Returns: boolean };
       can_see_user: { Args: { target: string; viewer: string }; Returns: boolean };
       cancel_invite: { Args: { p_invite_id: string }; Returns: undefined };
+      claim_push_slot: { Args: { p_kind: string; p_receiver: string; p_sender: string }; Returns: boolean };
       close_expired_lock_ins: { Args: Record<PropertyKey, never>; Returns: undefined };
       complete_onboarding: { Args: Record<PropertyKey, never>; Returns: undefined };
       current_school_id: { Args: Record<PropertyKey, never>; Returns: string };

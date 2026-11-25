@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AppText, Screen } from '@/components/ui';
 import { useAuth } from '@/features/auth';
+import { useJoining } from '@/features/invites';
 import { ActiveSession } from '@/features/lockin/components/ActiveSession';
 import { FinishProfileButton } from '@/features/lockin/components/FinishProfileButton';
 import { LockInButton } from '@/features/lockin/components/LockInButton';
@@ -22,11 +23,13 @@ function LockInScreen({ userId }: { userId: string }) {
   const { t } = useTranslation();
   const lockIn = useLockIn(userId);
   // F9: accepting an invite opens this tab with the inviter's building/floor.
-  const { buildingId, floor, joining } = useLocalSearchParams<{
+  const { buildingId, floor, invite } = useLocalSearchParams<{
     buildingId?: string;
     floor?: string;
-    joining?: string;
+    invite?: string;
   }>();
+  // "Ana is here": name + place come from the server, never from the link (checkup C5).
+  const joining = useJoining(invite);
   const { session } = lockIn;
   const scrollRef = useRef<ScrollViewInstance>(null);
   const formY = useRef(0);
@@ -79,7 +82,7 @@ function LockInScreen({ userId }: { userId: string }) {
             key={`${buildingId ?? ''}:${floor ?? ''}:${lockIn.lastChoice?.visibility ?? ''}:${lockIn.ghost}:${lockIn.lastChoice?.courseId ?? ''}`}
             initialBuildingId={buildingId ?? null}
             initialFloor={floor ?? null}
-            joiningName={joining ?? null}
+            joining={joining}
             buildings={lockIn.buildings}
             courses={lockIn.courses}
             initialVisibility={lockIn.ghost ? 'private' : (lockIn.lastChoice?.visibility ?? 'friends')}

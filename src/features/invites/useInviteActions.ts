@@ -55,8 +55,8 @@ export function useInviteActions(onChanged: () => void) {
             ? {
                 buildingId: invite.buildingId,
                 ...(invite.floor ? { floor: invite.floor } : {}),
-                // Shown on the form: "Ana is here", so nobody changes the place by reflex.
-                ...(invite.otherDisplayName ? { joining: invite.otherDisplayName } : {}),
+                // The form shows "Ana is here" — looked up on the server from this id (C5).
+                invite: invite.inviteId,
               }
             : {},
         });
