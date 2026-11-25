@@ -83,7 +83,9 @@ Nothing here breaks a hard rule, and the riskiest parts (user content, counts ab
 safety pieces we already have: the word filter, report + block, moderation, visibility rules.
 Suggested order:
 
-1. **M8 + M7 first** (store accounts, RevenueCat, the purchase page). Nothing can be sold without them.
+1. **M8 + M7 first** (store accounts, RevenueCat, the purchase page). Nothing can be sold without them,
+   and (open question 4) Plus should already be in the invite-only beta, so the **beta waits for billing**
+   plus at least M1, M2 and M4.
 2. **M1, M2, M4**: quick wins that make Plus worth buying on day one.
 3. **M3**: study methods.
 4. **M5 + M6**: the bigger ones.
@@ -112,4 +114,7 @@ yearly plan is where the money is. (Younes-SEG's Command project discussed USD 4
 1. Name: **"Studdle+"**? Price and trial OK?
 2. Who pays for and owns the store accounts (Apple USD 99 / year, Google USD 25 once) and gets the payouts (bank + tax info)?
 3. The Free/Plus line for M3 (which methods are free?) and M6 (is the spot list free and only "live busyness" Plus?).
-4. Build before or after the first outside beta? (Suggestion: beta first with everything free, then Plus.)
+4. Build before or after the first outside beta? **Younes-SEG (2026-11-25): Studdle+ is there from the
+   beginning, and the beta is invite-only.** Store betas (TestFlight, Play closed testing) are invite-only
+   by design, and purchases there run in **test mode**: testers can buy Plus, but nobody is charged. Real
+   payments start at the public store release. RoheenG: agree?
