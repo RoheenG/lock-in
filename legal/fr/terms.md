@@ -1,6 +1,6 @@
 # Conditions d'utilisation
 
-_Dernière mise à jour : 24 novembre 2026_
+_Dernière mise à jour : 26 novembre 2026_
 
 > Generated from `src/i18n/locales/fr.json` by `npm run legal:export`. Edit the JSON, not this file.
 
@@ -57,19 +57,35 @@ Notre Politique de confidentialité explique ce que nous recueillons et qui peut
 
 Studdle est un nouveau projet étudiant fourni « tel quel ». Les fonctions peuvent changer, contenir des bogues ou cesser de fonctionner, et nous pouvons mettre fin au service. Les sessions se terminent automatiquement et la carte n'est pas toujours à jour, alors ne t'y fie pas pour quoi que ce soit d'important.
 
-## 10. Limites de notre responsabilité
+## 10. Studdle+ (abonnement payant)
+
+Studdle+ est un abonnement facultatif avec des fonctions en plus (par exemple les gels de série). Lock In, la carte, les amis, les invitations et toutes les fonctions de sécurité et de confidentialité restent gratuits.
+
+- Tu l'achètes, le renouvelles et l'annules par ton compte App Store ou Google Play. Leurs conditions et règles de remboursement s'appliquent; nous ne voyons pas et ne gardons pas tes données de carte.
+
+- Il se renouvelle automatiquement, sauf si tu l'annules au moins 24 heures avant la fin de la période en cours, dans les réglages de ton compte du magasin.
+
+- Un essai gratuit, s'il est offert, devient un abonnement payant à la fin de l'essai, sauf si tu l'annules avant.
+
+- Supprimer ton compte Studdle n'annule pas l'abonnement : annule-le d'abord dans ton compte du magasin.
+
+- Les prix sont affichés dans l'app avant l'achat. S'ils changent, le magasin te prévient d'abord.
+
+- Nous pouvons ajouter, changer ou retirer des fonctions Plus; si nous arrêtons d'offrir Studdle+, nous te préviendrons à l'avance.
+
+## 11. Limites de notre responsabilité
 
 Dans la mesure permise par la loi, nous ne sommes pas responsables de ce que font les autres utilisateurs, des rencontres entre utilisateurs, ni des pertes indirectes liées à l'utilisation de Studdle. Rien dans ces conditions ne t'enlève les droits que te donne la loi sur la protection du consommateur.
 
-## 11. Partir
+## 12. Partir
 
 Tu peux supprimer ton compte en tout temps dans Paramètres → Compte. Nous pouvons suspendre ou fermer des comptes comme décrit ci-dessus.
 
-## 12. Loi applicable
+## 13. Loi applicable
 
 Ces conditions sont régies par les lois de l'Ontario et les lois fédérales du Canada qui s'y appliquent. Si tu vis au Québec ou dans une autre province, tu conserves aussi les protections de ta loi locale sur la protection du consommateur.
 
-## 13. Modifications
+## 14. Modifications
 
 Nous pouvons mettre ces conditions à jour. Si les changements sont importants, nous te le dirons dans l'app avant qu'ils s'appliquent. Continuer à utiliser Studdle ensuite signifie que tu acceptes les nouvelles conditions.
 

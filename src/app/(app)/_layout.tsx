@@ -23,6 +23,7 @@ export default function AppLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
         <Stack.Screen name="stats" options={{ title: t('stats.title') }} />
+        <Stack.Screen name="plus" options={{ title: t('plus.name') }} />
         <Stack.Screen name="about" options={{ title: t('legal.licenses') }} />
         <Stack.Screen name="help" options={{ title: t('support.help') }} />
         <Stack.Screen name="privacy-policy" options={{ title: t('legal.privacyPolicy') }} />
