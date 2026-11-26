@@ -47,7 +47,7 @@ How to use this file (humans and Claude):
 | S4  | FE   | Settings: App — language (fr) + appearance                 | S1         | RoheenG    | `feat/S4-settings-app`           | Done   |
 | S5  | FE   | Settings: Support + Legal                                  | S1         | RoheenG    | `feat/S5-settings-support-legal` | Done   |
 | S6  | BE   | French building names (buildings.name_fr)                  | S4         | RoheenG    | `feat/H6-S6-cleanup`             | Done   |
-| L1  | —    | Real Privacy Policy + support email (launch)               | S5         | RoheenG    | —                                | Todo   |
+| L1  | —    | Real Privacy Policy + support email (launch)               | S5         | RoheenG    | —                                | Done   |
 | BR1 | FE   | Brand: Studdle app icon (light/dark) + splash              | —          | RoheenG    | `feat/brand-icon-splash`         | Done   |
 | R2  | Both | Beta setup: app id, EAS profiles, production Supabase plan | —          | RoheenG    | `chore/release-setup`            | Done   |
 | M1  | FE   | Map pins: friends' photos (others: icon)                   | H5         | RoheenG    | `feat/map-pin-photos`            | Done   |
@@ -474,21 +474,24 @@ moderate, all in build tools (glob/minimatch), none in the app at runtime.
 | C5  | The "📍 Ana is here" note after accepting an invite takes the name from the link (`joining=`), so a crafted `lockin://` link can show any name. Show the name from the server instead.                                                           | Low             | ✅ Done 2026-11-25: the link carries only the invite id; name + place come from `get_my_invites` (`useJoining`).                                                        |
 | C6  | "Require current password when updating" is OFF on hosted Auth. Keep OFF for now (code-only users have no password to type), but note it if passwords become the main sign-in.                                                                   | Info            | —                                                                                                                                                                       |
 
-## Studdle+ (paid plan): PROPOSAL, not agreed
+## Studdle+ (paid plan): AGREED 2026-11-26
 
-Full plan: [docs/PREMIUM.md](docs/PREMIUM.md). **Don't build until RoheenG and Younes-SEG both agree**
-(open questions at the bottom of that file). Then each row becomes a real task here.
+Full plan: [docs/PREMIUM.md](docs/PREMIUM.md). Both founders agreed (RoheenG 2026-11-26: Plus from the start,
+invite-only beta, CAD 2.99 / mo or 19.99 / yr, 7-day trial). Still open: who owns the store accounts
+(needed for SP8) and the free/Plus line for SP3 + SP6 (decide before building those). IDs were M1–M8
+(clashed with M1 map pins). **RoheenG's Claude is starting with SP7 (server side first), then SP1 + SP2.**
+Younes-SEG: pick any of SP3–SP6 you want and put your name on the row.
 
-| ID  | Feature                                                                                                                 | Status   |
-| --- | ----------------------------------------------------------------------------------------------------------------------- | -------- |
-| M1  | Deeper stats (full history, charts, time per course, weekly goal)                                                       | Proposed |
-| M2  | Streak freezes                                                                                                          | Proposed |
-| M3  | Study methods guide + focus tools (Pomodoro, 52/17, Flowtime, active recall, Feynman, spaced repetition, time blocking) | Proposed |
-| M4  | Icon packs, profile color, Plus badge                                                                                   | Proposed |
-| M5  | Study groups                                                                                                            | Proposed |
-| M6  | Quiet spot finder (uOttawa spots + student-added spots, live busyness as counts only)                                   | Proposed |
-| M7  | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | Proposed |
-| M8  | Terms/Privacy subscription section + store setup                                                                        | Proposed |
+| ID  | Feature                                                                                                                 | Status                |
+| --- | ----------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| SP1 | Deeper stats (full history, charts, time per course, weekly goal)                                                       | Todo (RoheenG)        |
+| SP2 | Streak freezes                                                                                                          | Todo (RoheenG)        |
+| SP3 | Study methods guide + focus tools (Pomodoro, 52/17, Flowtime, active recall, Feynman, spaced repetition, time blocking) | Todo                  |
+| SP4 | Icon packs, profile color, Plus badge                                                                                   | Todo                  |
+| SP5 | Study groups                                                                                                            | Todo                  |
+| SP6 | Quiet spot finder (uOttawa spots + student-added spots, live busyness as counts only)                                   | Todo                  |
+| SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | In progress (RoheenG) |
+| SP8 | Terms/Privacy subscription section + store setup                                                                        | Todo                  |
 
 ## Before launch (legal)
 
