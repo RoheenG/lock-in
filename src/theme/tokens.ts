@@ -169,6 +169,10 @@ export const chart = {
   barMaxWidth: 28,
   barRadius: 4,
   baseline: 1,
+  /** Horizontal bar lists (SP1 deeper stats): bar thickness and label column width. */
+  hBarHeight: 8,
+  hBarLabelWidth: 104,
+  hBarValueWidth: 56,
 } as const;
 
 /** Map geometry. */

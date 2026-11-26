@@ -484,13 +484,13 @@ Younes-SEG: pick any of SP3–SP6 you want and put your name on the row.
 
 | ID  | Feature                                                                                                                 | Status                                        |
 | --- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| SP1 | Deeper stats (full history, charts, time per course, weekly goal)                                                       | Todo (RoheenG)                                |
+| SP1 | Deeper stats (full history, charts, time per course, weekly goal)                                                       | In review (RoheenG)                           |
 | SP2 | Streak freezes                                                                                                          | Done (RoheenG)                                |
 | SP3 | Study methods guide + focus tools (Pomodoro, 52/17, Flowtime, active recall, Feynman, spaced repetition, time blocking) | Todo                                          |
 | SP4 | Icon packs, profile color, Plus badge                                                                                   | Todo                                          |
 | SP5 | Study groups                                                                                                            | Todo                                          |
 | SP6 | Quiet spot finder (uOttawa spots + student-added spots, live busyness as counts only)                                   | Todo                                          |
-| SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | In review (RoheenG)                           |
+| SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | Done (RoheenG); setup: people                 |
 | SP8 | Terms/Privacy subscription section + store setup                                                                        | Text in review (RoheenG); store setup: people |
 
 - **SP7 server side (RoheenG, `feat/SP7-plus-server`):** `plus_entitlements` (owner reads, nobody
@@ -521,6 +521,13 @@ Younes-SEG: pick any of SP3–SP6 you want and put your name on the row.
   RevenueCat + stores as providers), EN + FR, dated 2026-11-26. **Younes-SEG:** copy `legal/site/*`
   to `studdle-legal` after this merges (README → Legal pages). Still people-only: store products and
   RevenueCat setup (`docs/PRODUCTION.md` → Part E), who owns the store accounts.
+
+- **SP1 deeper stats (RoheenG, `feat/SP1-deeper-stats`):** Stats screen, Plus only, **your own
+  stats only** (never anyone else's): weekly goal (5–30 h or none, progress bar; server allows
+  1–80 h), time per course, top buildings, best start hours, last 12 months. Same minute rules as B4
+  (school timezone; "Just me" sessions count, they're yours). Free users see one card pointing to
+  Studdle+. Server: `get_my_deep_stats()`, `set_weekly_goal()`, `study_goals`. Tests: `18_deep_stats`,
+  `__tests__/deep-stats-test.ts`.
 
 ## Before launch (legal)
 
