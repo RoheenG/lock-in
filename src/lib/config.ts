@@ -21,6 +21,9 @@ export const config = {
   /** Toasts ("Password updated"): how long they stay, and their fade in/out. */
   toastVisibleMs: 2500,
   toastFadeMs: 200,
+  /** After a purchase, how often / how many times to ask the server if Plus is active yet. */
+  plusPollMs: 1500,
+  plusPollTries: 10,
 } as const;
 
 export const env = {
@@ -28,4 +31,7 @@ export const env = {
   supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '',
   /** Where "Report a bug" sends email (also shown in Terms + Privacy). studdleapp@gmail.com + alias. */
   supportEmail: process.env.EXPO_PUBLIC_SUPPORT_EMAIL || 'studdleapp+support@gmail.com',
+  /** RevenueCat PUBLIC SDK keys (Studdle+, SP7). Public by design; empty = store off. */
+  revenueCatIosKey: process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '',
+  revenueCatAndroidKey: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '',
 };

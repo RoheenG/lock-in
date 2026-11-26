@@ -28,6 +28,7 @@ export default function MeTab() {
       )}
       <ListGroup>
         <ListRow icon="stats-chart-outline" label={t('stats.title')} onPress={() => router.push('/stats')} />
+        <ListRow icon="sparkles-outline" label={t('plus.name')} onPress={() => router.push('/plus')} />
         <ListRow icon="settings-outline" label={t('settings.title')} onPress={() => router.push('/settings')} />
       </ListGroup>
       <BuildStamp />

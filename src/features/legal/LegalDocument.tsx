@@ -21,6 +21,7 @@ const TERMS = [
   'moderation',
   'privacy',
   'service',
+  'plus',
   'liability',
   'ending',
   'law',
