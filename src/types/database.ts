@@ -851,6 +851,33 @@ export type Database = {
           },
         ];
       };
+      study_goals: {
+        Row: {
+          updated_at: string;
+          user_id: string;
+          weekly_minutes: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          updated_at?: string;
+          user_id: string;
+          weekly_minutes: number;
+        };
+        Update: {
+          updated_at?: string;
+          user_id?: string;
+          weekly_minutes?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'study_goals_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       user_courses: {
         Row: {
           course_id: string;
@@ -1029,6 +1056,7 @@ export type Database = {
           user_id: string;
         }[];
       };
+      get_my_deep_stats: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_friends: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1246,6 +1274,7 @@ export type Database = {
         Args: { p_body_en: string; p_body_fr: string; p_data: Json; p_kind: string; p_user: string };
         Returns: undefined;
       };
+      set_weekly_goal: { Args: { p_minutes: number }; Returns: undefined };
       shares_photo_with_friends: { Args: { p_uid: string }; Returns: boolean };
       shows_in_search: { Args: { p_uid: string }; Returns: boolean };
       start_lock_in: {
