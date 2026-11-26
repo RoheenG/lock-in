@@ -490,7 +490,7 @@ Younes-SEG: pick any of SP3–SP6 you want and put your name on the row.
 | SP4 | Icon packs, profile color, Plus badge                                                                                   | Todo                                          |
 | SP5 | Study groups                                                                                                            | Todo                                          |
 | SP6 | Quiet spot finder (uOttawa spots + student-added spots, live busyness as counts only)                                   | Todo                                          |
-| SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | In review (RoheenG)                           |
+| SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | Done (RoheenG); setup: people                 |
 | SP8 | Terms/Privacy subscription section + store setup                                                                        | Text in review (RoheenG); store setup: people |
 
 - **SP7 server side (RoheenG, `feat/SP7-plus-server`):** `plus_entitlements` (owner reads, nobody
