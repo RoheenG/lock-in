@@ -416,7 +416,19 @@
     "minutesShort_other": "{{count}} min",
     "hoursShort_one": "{{count}} h",
     "hoursShort_other": "{{count}} h",
-    "hoursMinutesShort": "{{h}} h {{m}} min"
+    "hoursMinutesShort": "{{h}} h {{m}} min",
+    "freezesTitle": "🧊 Gels de série",
+    "freezesLeft_one": "{{count}} restant ce mois-ci",
+    "freezesLeft_other": "{{count}} restants ce mois-ci",
+    "freezeOffer": "Tu as manqué hier. Utiliser un gel pour garder ta série?",
+    "freezeButton": "Sauver ma série",
+    "freezeResult": {
+      "ok": "Série sauvée!",
+      "not_plus": "Les gels de série font partie de Studdle+.",
+      "no_freezes_left": "Plus de gels ce mois-ci.",
+      "nothing_to_save": "Il n’y a pas de série à sauver pour hier.",
+      "failed": "Un problème est survenu. Réessaie."
+    }
   },
   "map": {
     "title": "Qui étudie",

@@ -416,7 +416,19 @@
     "minutesShort_other": "{{count}} min",
     "hoursShort_one": "{{count}} h",
     "hoursShort_other": "{{count}} h",
-    "hoursMinutesShort": "{{h}} h {{m}} min"
+    "hoursMinutesShort": "{{h}} h {{m}} min",
+    "freezesTitle": "🧊 Streak freezes",
+    "freezesLeft_one": "{{count}} left this month",
+    "freezesLeft_other": "{{count}} left this month",
+    "freezeOffer": "You missed yesterday. Use a freeze to keep your streak?",
+    "freezeButton": "Save my streak",
+    "freezeResult": {
+      "ok": "Streak saved!",
+      "not_plus": "Streak freezes are part of Studdle+.",
+      "no_freezes_left": "No freezes left this month.",
+      "nothing_to_save": "There is no streak to save for yesterday.",
+      "failed": "Something went wrong. Please try again."
+    }
   },
   "map": {
     "title": "Who's locking in",

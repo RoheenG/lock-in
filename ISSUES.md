@@ -485,7 +485,7 @@ Younes-SEG: pick any of SP3–SP6 you want and put your name on the row.
 | ID  | Feature                                                                                                                 | Status                                        |
 | --- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | SP1 | Deeper stats (full history, charts, time per course, weekly goal)                                                       | Todo (RoheenG)                                |
-| SP2 | Streak freezes                                                                                                          | Todo (RoheenG)                                |
+| SP2 | Streak freezes                                                                                                          | Done (RoheenG)                                |
 | SP3 | Study methods guide + focus tools (Pomodoro, 52/17, Flowtime, active recall, Feynman, spaced repetition, time blocking) | Todo                                          |
 | SP4 | Icon packs, profile color, Plus badge                                                                                   | Todo                                          |
 | SP5 | Study groups                                                                                                            | Todo                                          |
@@ -502,6 +502,13 @@ Younes-SEG: pick any of SP3–SP6 you want and put your name on the row.
   `react-native-purchases` (real builds only, not Expo Go), the purchase page (7-day trial, restore,
   Terms + Privacy links, manage subscription), and "deleting your account doesn't cancel the store
   subscription" on the delete screen.
+
+- **SP2 streak freezes (RoheenG, `feat/SP2-streak-freezes`):** a Plus member who missed
+  **yesterday** can freeze it (Stats → "Save my streak"), 2 per month (counted in the month of the
+  frozen day). Only yesterday (no back-filling), only when there is a streak to save. A frozen day
+  counts as a streak day (also for friends viewing your stats) but adds no minutes; freezes already
+  used stay if Plus ends. Server: `streak_freezes`, `freeze_yesterday()`, `get_my_streak_freezes()`,
+  `get_user_stats` counts freezes. Tests: `17_streak_freezes`.
 
 - **SP7 app side (RoheenG, `feat/SP7-plus-app`):** `react-native-purchases` 11 (RevenueCat). Me →
   **Studdle+** page: what Plus gives now (streak freezes) and what's coming; members see their plan
