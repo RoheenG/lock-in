@@ -824,6 +824,33 @@ export type Database = {
           },
         ];
       };
+      streak_freezes: {
+        Row: {
+          created_at: string;
+          day: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'streak_freezes_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       user_courses: {
         Row: {
           course_id: string;
@@ -962,6 +989,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      freeze_yesterday: { Args: Record<PropertyKey, never>; Returns: string };
       friendship_state: { Args: { p_other: string; p_viewer: string }; Returns: string };
       get_blocked_users: {
         Args: Record<PropertyKey, never>;
@@ -1056,6 +1084,15 @@ export type Database = {
           week_minutes: number;
         }[];
       };
+      get_my_streak_freezes: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          can_freeze_yesterday: boolean;
+          is_plus: boolean;
+          left_this_month: number;
+          used_this_month: number;
+        }[];
+      };
       get_user_profile: {
         Args: { p_user_id: string };
         Returns: {
@@ -1088,6 +1125,7 @@ export type Database = {
       is_blocked_either_way: { Args: { a: string; b: string }; Returns: boolean };
       is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };
       is_ghost: { Args: { p_uid: string }; Returns: boolean };
+      is_streak_day: { Args: { p_day: string; p_tz: string; p_uid: string }; Returns: boolean };
       name_text_allowed: { Args: { p_text: string }; Returns: boolean };
       photo_owner: { Args: { p_name: string }; Returns: string };
       plus_event_user: { Args: { p_id: string }; Returns: string };
@@ -1239,6 +1277,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      streak_freezes_per_month: { Args: Record<PropertyKey, never>; Returns: number };
       submit_date_of_birth: { Args: { p_accept_terms: boolean; p_date_of_birth: string }; Returns: string };
       submit_report: {
         Args: {
