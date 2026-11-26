@@ -79,6 +79,12 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
    privacy setting (`privacy_settings`) is enforced in SQL, never only in the app.
 10. **Account deletion** must keep working (store requirement): `delete-account` Edge Function
     removes Storage photos then the auth user; every table cascades from `profiles`.
+11. **Studdle+ is decided on the server.** Who has Plus = `public.has_plus(uid)` over
+    `plus_entitlements`, written ONLY by the RevenueCat webhook (`plus-webhook` →
+    `apply_plus_event()`, service role). Every Plus feature checks `has_plus()` in SQL (RLS / RPCs);
+    the app only shows or hides. **Safety, privacy and the core (Lock In, map, friends, invites) are
+    never Plus.** Nothing paid may reveal more about other people. Plan: `docs/PREMIUM.md`; tests:
+    `16_plus`.
 
 ## Stack
 

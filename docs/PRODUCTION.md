@@ -108,6 +108,35 @@ npx eas-cli env:set production --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <pro
 
 ---
 
+## Part E — Studdle+ billing (SP7: RevenueCat + webhook)
+
+Who has Plus is decided by the **database** (`plus_entitlements`, `has_plus()`), fed by RevenueCat
+through the `plus-webhook` Edge Function. The app never decides it. Do this once per Supabase project
+(`lock-in-dev`, then `studdle-prod`):
+
+1. **RevenueCat** (free until about USD 2.5k / month): create a project `Studdle`, add the iOS app
+   (`com.studdleapp.studdle`, App Store Connect in-app purchase key) and the Android app (same package,
+   Play service-account JSON).
+2. **Products:** in App Store Connect and Play Console create the subscriptions
+   `studdle_plus_monthly` (CAD 2.99) and `studdle_plus_yearly` (CAD 19.99), both with a **7-day free
+   trial**. In RevenueCat: entitlement id **`plus`** (exactly this, the database checks it), attach
+   both products, and an offering `default` with the monthly + yearly packages.
+3. **Webhook secret:** make a long random value (e.g. `openssl rand -hex 32`). Supabase dashboard →
+   **Edge Functions → Secrets** → add `PLUS_WEBHOOK_AUTH` = that value. Until it is set (16+ characters)
+   the function refuses every call.
+4. **Deploy the function:** production gets it from **deploy-prod** (Part C). `lock-in-dev`: once, from
+   a laptop logged in to Supabase (`npx supabase link --project-ref <dev-ref>`), then
+   `npx supabase functions deploy plus-webhook` (same as `delete-account` in the README).
+5. **RevenueCat → Project → Integrations → Webhooks → Add:**
+   URL `https://<project-ref>.supabase.co/functions/v1/plus-webhook`, **Authorization header value** = the
+   same secret as step 3. Send a test event: the function answers 200 with `"outcome": "ignored"`.
+6. **App keys** (for the app part of SP7, next PR): the RevenueCat **public** SDK keys (iOS `appl_…`,
+   Android `goog_…`) go into EAS as `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
+   They are public by design. Never put the RevenueCat **secret** API key anywhere in the repo or app.
+
+Beta = test purchases: TestFlight and Play closed-testing purchases are sandbox purchases, nobody is
+charged, and they still give Plus (the database stores `environment = SANDBOX`).
+
 ## Beta checklist
 
 ### Accounts and credentials (only a person can do these)

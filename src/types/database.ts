@@ -310,6 +310,84 @@ export type Database = {
           },
         ];
       };
+      plus_entitlements: {
+        Row: {
+          environment: string | null;
+          expires_at: string | null;
+          is_trial: boolean;
+          last_event_at: string;
+          product_id: string | null;
+          store: string | null;
+          updated_at: string;
+          user_id: string;
+          will_renew: boolean;
+        };
+        ComputedFields: never;
+        Insert: {
+          environment?: string | null;
+          expires_at?: string | null;
+          is_trial?: boolean;
+          last_event_at?: string;
+          product_id?: string | null;
+          store?: string | null;
+          updated_at?: string;
+          user_id: string;
+          will_renew?: boolean;
+        };
+        Update: {
+          environment?: string | null;
+          expires_at?: string | null;
+          is_trial?: boolean;
+          last_event_at?: string;
+          product_id?: string | null;
+          store?: string | null;
+          updated_at?: string;
+          user_id?: string;
+          will_renew?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'plus_entitlements_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      plus_events: {
+        Row: {
+          id: string;
+          outcome: string;
+          received_at: string;
+          type: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          id: string;
+          outcome: string;
+          received_at?: string;
+          type: string;
+          user_id?: string | null;
+        };
+        Update: {
+          id?: string;
+          outcome?: string;
+          received_at?: string;
+          type?: string;
+          user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'plus_events_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       privacy_settings: {
         Row: {
           classes_visible_to: Database['public']['Enums']['classes_visibility'];
@@ -849,6 +927,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      apply_plus_event: { Args: { p_event: Json }; Returns: string };
       are_friends: { Args: { a: string; b: string }; Returns: boolean };
       can_see_classes: { Args: { owner: string; viewer: string }; Returns: boolean };
       can_see_photo: { Args: { owner: string; viewer: string }; Returns: boolean };
@@ -954,6 +1033,16 @@ export type Database = {
           status: Database['public']['Enums']['invite_status'];
         }[];
       };
+      get_my_plus: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          expires_at: string;
+          is_plus: boolean;
+          is_trial: boolean;
+          store: string;
+          will_renew: boolean;
+        }[];
+      };
       get_my_stats: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -994,12 +1083,14 @@ export type Database = {
           week_minutes: number;
         }[];
       };
+      has_plus: { Args: { p_uid: string }; Returns: boolean };
       is_active_user: { Args: { uid: string }; Returns: boolean };
       is_blocked_either_way: { Args: { a: string; b: string }; Returns: boolean };
       is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };
       is_ghost: { Args: { p_uid: string }; Returns: boolean };
       name_text_allowed: { Args: { p_text: string }; Returns: boolean };
       photo_owner: { Args: { p_name: string }; Returns: string };
+      plus_event_user: { Args: { p_id: string }; Returns: string };
       push_messages: {
         Args: { p_body_en: string; p_body_fr: string; p_data: Json; p_kind: string; p_user: string };
         Returns: Json;

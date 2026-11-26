@@ -493,6 +493,16 @@ Younes-SEG: pick any of SP3–SP6 you want and put your name on the row.
 | SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | In progress (RoheenG) |
 | SP8 | Terms/Privacy subscription section + store setup                                                                        | Todo                  |
 
+- **SP7 server side (RoheenG, `feat/SP7-plus-server`):** `plus_entitlements` (owner reads, nobody
+  writes but the server), `has_plus(uid)` (the check every Plus feature uses), `get_my_plus()` for the
+  app, `plus_events` (each RevenueCat event applied once; late events ignored), and the Edge Function
+  `plus-webhook` (shared-secret auth, `PLUS_WEBHOOK_AUTH`). Handles purchase, trial, renewal, cancel
+  (Plus until the period ends), expiration, transfer (restore on another account) and lifetime grants.
+  Tests: `16_plus`. Setup steps: `docs/PRODUCTION.md` → Part E. **Next (app side):**
+  `react-native-purchases` (real builds only, not Expo Go), the purchase page (7-day trial, restore,
+  Terms + Privacy links, manage subscription), and "deleting your account doesn't cancel the store
+  subscription" on the delete screen.
+
 ## Before launch (legal)
 
 - **L1 — Legal review** ✅ **Self-review done 2026-11-24 (Younes-SEG decided a self-review is enough; not a lawyer's review).** Checked against PIPEDA (openness/accountability), Quebec Law 25 (privacy officer, portability, transfers outside Quebec), Apple 1.2 + 5.1.1(v) and Google Play User Data. Added: privacy officer (the founders) + contact, 30-day answers, copy in a common format (JSON), withdraw consent, complaints to the OPC / CAI, transfer-outside-Quebec/Canada notice, a clear deletion section (in app + by email if you can't open it), retention limits (logs/crash reports ≤ 90 days, backups ≤ 30 days, under-18 scrambled email), zero tolerance + act on reports within 24 h (matches MODERATION.md: daily review), and local consumer-law protections. **If you change a retention or response time, change the text too.**
