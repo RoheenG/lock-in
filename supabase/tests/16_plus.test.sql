@@ -2,6 +2,8 @@
 -- writes them; a user can read only their own; has_plus() is the one check.
 begin;
 select no_plan();
+-- Paid mode (the beta runs with plus_free_for_all = true; see 19_plus_free_for_all).
+update public.app_config set value = 'false'::jsonb where key = 'plus_free_for_all';
 select tests.create_user(h) from unnest(array['ana','bob']) h;
 
 -- A RevenueCat event for `who` (handle), `kind`, expiring in `hours` (null = no expiry).

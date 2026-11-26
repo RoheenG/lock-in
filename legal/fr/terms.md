@@ -59,7 +59,7 @@ Studdle est un nouveau projet étudiant fourni « tel quel ». Les fonctions peu
 
 ## 10. Studdle+ (abonnement payant)
 
-Studdle+ est un abonnement facultatif avec des fonctions en plus (par exemple les gels de série). Lock In, la carte, les amis, les invitations et toutes les fonctions de sécurité et de confidentialité restent gratuits.
+Studdle+ est un abonnement facultatif avec des fonctions en plus (par exemple les gels de série). Lock In, la carte, les amis, les invitations et toutes les fonctions de sécurité et de confidentialité restent gratuits. Pendant la bêta, les fonctions Studdle+ sont gratuites pour tout le monde et rien n'est à vendre.
 
 - Tu l'achètes, le renouvelles et l'annules par ton compte App Store ou Google Play. Leurs conditions et règles de remboursement s'appliquent; nous ne voyons pas et ne gardons pas tes données de carte.
 

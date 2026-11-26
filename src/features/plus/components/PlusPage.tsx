@@ -7,6 +7,7 @@ import { showToast } from '@/lib/toast';
 import { colors, radii, spacing } from '@/theme';
 
 import { usePlus } from '../usePlus';
+import { usePlusOnSale } from '../usePlusOnSale';
 import { PlusBenefits } from './PlusBenefits';
 import { PlusMember } from './PlusMember';
 import { PlusOffers } from './PlusOffers';
@@ -15,6 +16,7 @@ import { PlusOffers } from './PlusOffers';
 export function PlusPage() {
   const { t } = useTranslation();
   const { plus, loaded, waitForPlus } = usePlus();
+  const onSale = usePlusOnSale();
   const [waiting, setWaiting] = useState(false);
 
   async function onBought() {
@@ -30,10 +32,12 @@ export function PlusPage() {
         <AppText variant="hero">{t('plus.name')}</AppText>
         <AppText>{t('plus.tagline')}</AppText>
       </View>
-      {plus.isPlus ? <PlusMember plus={plus} /> : null}
+      {/* Beta: everything is free, no store (app_config plus_free_for_all). */}
+      {!onSale ? <AppText variant="subtitle">{t('plus.freeDuringBeta')}</AppText> : null}
+      {onSale && plus.isPlus ? <PlusMember plus={plus} /> : null}
       <PlusBenefits />
       {waiting ? <AppText tone="muted">{t('plus.activating')}</AppText> : null}
-      {loaded && !plus.isPlus ? <PlusOffers onBought={onBought} /> : null}
+      {onSale && loaded && !plus.isPlus ? <PlusOffers onBought={onBought} /> : null}
     </View>
   );
 }

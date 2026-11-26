@@ -630,7 +630,7 @@
       },
       "plus": {
         "title": "10. Studdle+ (paid plan)",
-        "body": "Studdle+ is an optional subscription with extra features (for example streak freezes). Lock In, the map, friends, invites, and every safety and privacy feature stay free.\n• You buy, renew and cancel it through your App Store or Google Play account. Their terms and refund rules apply; we don't see or store your card details.\n• It renews automatically unless you cancel at least 24 hours before the end of the current period, in your store account settings.\n• A free trial, if offered, turns into a paid subscription at the end of the trial unless you cancel before it ends.\n• Deleting your Studdle account does not cancel the subscription: cancel it in your store account first.\n• Prices are shown in the app before you buy. If they change, the store tells you first.\n• We may add, change or remove Plus features; if we stop offering Studdle+, we will tell you in advance."
+        "body": "Studdle+ is an optional subscription with extra features (for example streak freezes). Lock In, the map, friends, invites, and every safety and privacy feature stay free. During the beta, Studdle+ features are free for everyone and nothing is for sale.\n• You buy, renew and cancel it through your App Store or Google Play account. Their terms and refund rules apply; we don't see or store your card details.\n• It renews automatically unless you cancel at least 24 hours before the end of the current period, in your store account settings.\n• A free trial, if offered, turns into a paid subscription at the end of the trial unless you cancel before it ends.\n• Deleting your Studdle account does not cancel the subscription: cancel it in your store account first.\n• Prices are shown in the app before you buy. If they change, the store tells you first.\n• We may add, change or remove Plus features; if we stop offering Studdle+, we will tell you in advance."
       },
       "liability": {
         "title": "11. Limits on our responsibility",
@@ -727,6 +727,7 @@
     "failed": "The purchase didn't go through. Please try again.",
     "activating": "Activating Studdle+…",
     "welcome": "Welcome to Studdle+!",
-    "pending": "Purchase received. Studdle+ will turn on in a moment."
+    "pending": "Purchase received. Studdle+ will turn on in a moment.",
+    "freeDuringBeta": "🎉 During the beta, everything is free for everyone. Thanks for testing Studdle!"
   }
 }

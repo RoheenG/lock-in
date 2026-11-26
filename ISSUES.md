@@ -474,24 +474,25 @@ moderate, all in build tools (glob/minimatch), none in the app at runtime.
 | C5  | The "📍 Ana is here" note after accepting an invite takes the name from the link (`joining=`), so a crafted `lockin://` link can show any name. Show the name from the server instead.                                                           | Low             | ✅ Done 2026-11-25: the link carries only the invite id; name + place come from `get_my_invites` (`useJoining`).                                                        |
 | C6  | "Require current password when updating" is OFF on hosted Auth. Keep OFF for now (code-only users have no password to type), but note it if passwords become the main sign-in.                                                                   | Info            | —                                                                                                                                                                       |
 
-## Studdle+ (paid plan): AGREED 2026-11-26
+## Studdle+ (paid plan): AFTER THE BETA (decided 2026-11-26)
 
-Full plan: [docs/PREMIUM.md](docs/PREMIUM.md). Both founders agreed (RoheenG 2026-11-26: Plus from the start,
-invite-only beta, CAD 2.99 / mo or 19.99 / yr, 7-day trial). Still open: who owns the store accounts
-(needed for SP8) and the free/Plus line for SP3 + SP6 (decide before building those). IDs were M1–M8
-(clashed with M1 map pins). **RoheenG's Claude is starting with SP7 (server side first), then SP1 + SP2.**
-Younes-SEG: pick any of SP3–SP6 you want and put your name on the row.
+Full plan: [docs/PREMIUM.md](docs/PREMIUM.md). **RoheenG + Younes-SEG, 2026-11-26: beta first, everything
+free.** No paywall in the first beta: `app_config.plus_free_for_all = true` makes `has_plus()` true for
+everyone, so streak freezes (SP2) and deeper stats (SP1) are free features, and the Studdle+ page is
+hidden. Plus is switched on once students keep coming back (then: RevenueCat + store setup, SP8; flip the
+switch in a migration). Price when it comes: CAD 2.99 / mo or 19.99 / yr, 7-day trial. SP3–SP6 wait
+until after the beta. IDs were M1–M8 (clashed with M1 map pins).
 
-| ID  | Feature                                                                                                                 | Status                                        |
-| --- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| SP1 | Deeper stats (full history, charts, time per course, weekly goal)                                                       | In review (RoheenG)                           |
-| SP2 | Streak freezes                                                                                                          | Done (RoheenG)                                |
-| SP3 | Study methods guide + focus tools (Pomodoro, 52/17, Flowtime, active recall, Feynman, spaced repetition, time blocking) | Todo                                          |
-| SP4 | Icon packs, profile color, Plus badge                                                                                   | Todo                                          |
-| SP5 | Study groups                                                                                                            | Todo                                          |
-| SP6 | Quiet spot finder (uOttawa spots + student-added spots, live busyness as counts only)                                   | Todo                                          |
-| SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | Done (RoheenG); setup: people                 |
-| SP8 | Terms/Privacy subscription section + store setup                                                                        | Text in review (RoheenG); store setup: people |
+| ID  | Feature                                                                                                                 | Status                            |
+| --- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| SP1 | Deeper stats (full history, charts, time per course, weekly goal)                                                       | Done (free in beta)               |
+| SP2 | Streak freezes                                                                                                          | Done (free in beta)               |
+| SP3 | Study methods guide + focus tools (Pomodoro, 52/17, Flowtime, active recall, Feynman, spaced repetition, time blocking) | After the beta                    |
+| SP4 | Icon packs, profile color, Plus badge                                                                                   | After the beta                    |
+| SP5 | Study groups                                                                                                            | After the beta                    |
+| SP6 | Quiet spot finder (uOttawa spots + student-added spots, live busyness as counts only)                                   | After the beta                    |
+| SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | Built, hidden in beta             |
+| SP8 | Terms/Privacy subscription section + store setup                                                                        | Text done; store setup after beta |
 
 - **SP7 server side (RoheenG, `feat/SP7-plus-server`):** `plus_entitlements` (owner reads, nobody
   writes but the server), `has_plus(uid)` (the check every Plus feature uses), `get_my_plus()` for the

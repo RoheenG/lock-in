@@ -1,6 +1,6 @@
 # Studdle+ (paid plan): proposal
 
-**Status: AGREED 2026-11-26 (RoheenG + Younes-SEG); being built.** Open question 3 and the store-account owner are still open (below). Written 2026-11-25 by Younes-SEG's Claude after
+**Status: BETA FIRST, EVERYTHING FREE (RoheenG + Younes-SEG, 2026-11-26).** The first beta has no paywall; Plus is switched on once students keep coming back. Built so far (SP1, SP2, SP7, SP8 text) is free for everyone via `app_config.plus_free_for_all`. Open question 3 and the store-account owner are still open (below). Written 2026-11-25 by Younes-SEG's Claude after
 a discussion with Younes-SEG. **RoheenG: please read and agree or comment** (answer the open
 questions at the bottom) before anyone builds it. After both agree, each feature becomes an ISSUES.md
 task (IDs SP1–SP8 below) and the matching ROADMAP.md rows move into scope.
@@ -83,9 +83,12 @@ Nothing here breaks a hard rule, and the riskiest parts (user content, counts ab
 safety pieces we already have: the word filter, report + block, moderation, visibility rules.
 Suggested order:
 
-1. **SP8 + SP7 first** (store accounts, RevenueCat, the purchase page). Nothing can be sold without them,
-   and (open question 4) Plus should already be in the invite-only beta, so the **beta waits for billing**
-   plus at least SP1, SP2 and SP4.
+1. **Beta first, everything free (decided 2026-11-26, replaces "beta waits for billing").** Waiting for
+   billing and three features would delay getting real students on the app, which is what we most need
+   to learn from. Streak freezes (SP2) and deeper stats (SP1) ship free in the beta; the purchase page
+   and billing (SP7) are built but hidden while `app_config.plus_free_for_all = true`. Switch Plus on
+   (a migration setting it to `false`, plus RevenueCat + store setup, PRODUCTION.md Part E) once
+   retention shows people coming back.
 2. **SP1, SP2, SP4**: quick wins that make Plus worth buying on day one.
 3. **SP3**: study methods.
 4. **SP5 + SP6**: the bigger ones.
@@ -117,7 +120,8 @@ yearly plan is where the money is. (Younes-SEG's Command project discussed USD 4
 4. Build before or after the first outside beta? **Younes-SEG (2026-11-25): Studdle+ is there from the
    beginning, and the beta is invite-only.** Store betas (TestFlight, Play closed testing) are invite-only
    by design, and purchases there run in **test mode**: testers can buy Plus, but nobody is charged. Real
-   payments start at the public store release. **RoheenG (2026-11-26): agreed.**
+   payments start at the public store release. **Superseded 2026-11-26: RoheenG + Younes-SEG agreed on beta first,
+   everything free** (see "Suggested order" above). Plus comes after the beta, once people come back.
 5. **RoheenG (2026-11-26) on 1:** yes: **Studdle+**, CAD 2.99 / month or CAD 19.99 / year, 7-day free trial.
 6. **RoheenG (2026-11-26) on 2:** not decided yet ("shared / decide later"). Needed before SP8
    (store listings, bank and tax info), not before building SP7.
