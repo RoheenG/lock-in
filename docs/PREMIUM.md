@@ -1,9 +1,9 @@
 # Studdle+ (paid plan): proposal
 
-**Status: PROPOSAL, not agreed yet, nothing built.** Written 2026-11-25 by Younes-SEG's Claude after
+**Status: AGREED 2026-11-26 (RoheenG + Younes-SEG); being built.** Open question 3 and the store-account owner are still open (below). Written 2026-11-25 by Younes-SEG's Claude after
 a discussion with Younes-SEG. **RoheenG: please read and agree or comment** (answer the open
 questions at the bottom) before anyone builds it. After both agree, each feature becomes an ISSUES.md
-task (IDs M1–M8 below) and the matching ROADMAP.md rows move into scope.
+task (IDs SP1–SP8 below) and the matching ROADMAP.md rows move into scope.
 
 ## The golden rule: the core stays free
 
@@ -21,18 +21,18 @@ Paid features are about **you** (your stats, your focus, your looks) and **place
 
 | ID  | Feature                                     | Free                                       | Studdle+                                                                                                                 | Size                             |
 | --- | ------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
-| M1  | **Deeper stats**                            | Today, this week, streak (exists today)    | Full history, monthly / term charts, time per course, best study hours and buildings, weekly goal ("10 h this week")     | Small–medium                     |
-| M2  | **Streak freezes**                          | —                                          | 1–2 per month: a missed day doesn't break your streak                                                                    | Small                            |
-| M3  | **Study methods + focus tools** (see below) | The "Study methods" guide + Pomodoro timer | All methods built into your lock-in, goals, end-of-session recap, review reminders                                       | Medium                           |
-| M4  | **Looks**                                   | The 24 current icons                       | Exclusive icon packs (seasonal, animated, campus), profile color, Plus badge / ring around your icon                     | Small per pack (art is the work) |
-| M5  | **Study groups**                            | Be _in_ groups, get group invites          | _Create_ saved groups ("SEG3102 crew"), invite the whole group in one tap, see when anyone in it locks in                | Medium–large                     |
-| M6  | **Quiet spot finder** (see below)           | Browse study spots and add your own        | Live "how busy is it right now" per building / floor, quietest spot right now, filters (outlets, silent, group-friendly) | Medium–large                     |
-| M7  | **Purchase page + billing**                 | —                                          | The paywall screen, 7-day trial, restore purchases, manage / cancel                                                      | Medium                           |
-| M8  | **Legal + store setup**                     | —                                          | Terms + Privacy Policy subscription section (EN + FR), store listings, bank / tax info                                   | Small (people do most of it)     |
+| SP1 | **Deeper stats**                            | Today, this week, streak (exists today)    | Full history, monthly / term charts, time per course, best study hours and buildings, weekly goal ("10 h this week")     | Small–medium                     |
+| SP2 | **Streak freezes**                          | —                                          | 1–2 per month: a missed day doesn't break your streak                                                                    | Small                            |
+| SP3 | **Study methods + focus tools** (see below) | The "Study methods" guide + Pomodoro timer | All methods built into your lock-in, goals, end-of-session recap, review reminders                                       | Medium                           |
+| SP4 | **Looks**                                   | The 24 current icons                       | Exclusive icon packs (seasonal, animated, campus), profile color, Plus badge / ring around your icon                     | Small per pack (art is the work) |
+| SP5 | **Study groups**                            | Be _in_ groups, get group invites          | _Create_ saved groups ("SEG3102 crew"), invite the whole group in one tap, see when anyone in it locks in                | Medium–large                     |
+| SP6 | **Quiet spot finder** (see below)           | Browse study spots and add your own        | Live "how busy is it right now" per building / floor, quietest spot right now, filters (outlets, silent, group-friendly) | Medium–large                     |
+| SP7 | **Purchase page + billing**                 | —                                          | The paywall screen, 7-day trial, restore purchases, manage / cancel                                                      | Medium                           |
+| SP8 | **Legal + store setup**                     | —                                          | Terms + Privacy Policy subscription section (EN + FR), store listings, bank / tax info                                   | Small (people do most of it)     |
 
 The Free/Plus split in each row is a suggestion. Open question 3 is about it.
 
-### M3: study methods + focus tools
+### SP3: study methods + focus tools
 
 A **"Study methods"** screen explains popular methods in plain language (EN + FR). You **pick one**
 when you lock in, and the app helps you do it:
@@ -51,7 +51,7 @@ when you lock in, and the app helps you do it:
 - The method can be shown as a small tag on your lock-in ("🍅 Pomodoro"), only if you want.
 - Written from scratch, not copied from websites (copyright).
 
-### M6: quiet spot finder
+### SP6: quiet spot finder
 
 - **Spots = a building + floor + a short description** (e.g. "Morisset 3rd floor, silent zone,
   outlets at the windows"). That fits hard rule 3: **no GPS**, spots hang off the existing buildings list.
@@ -68,7 +68,7 @@ when you lock in, and the app helps you do it:
   small numbers (e.g. "fewer than 3") so nobody can be singled out. Ghost and private lock-ins are
   never counted.
 
-### M5: study groups
+### SP5: study groups
 
 - A group = a name + up to ~12 friends; only friends can be added. Block and report apply, and
   blocking someone removes them from your groups.
@@ -83,14 +83,14 @@ Nothing here breaks a hard rule, and the riskiest parts (user content, counts ab
 safety pieces we already have: the word filter, report + block, moderation, visibility rules.
 Suggested order:
 
-1. **M8 + M7 first** (store accounts, RevenueCat, the purchase page). Nothing can be sold without them,
+1. **SP8 + SP7 first** (store accounts, RevenueCat, the purchase page). Nothing can be sold without them,
    and (open question 4) Plus should already be in the invite-only beta, so the **beta waits for billing**
-   plus at least M1, M2 and M4.
-2. **M1, M2, M4**: quick wins that make Plus worth buying on day one.
-3. **M3**: study methods.
-4. **M5 + M6**: the bigger ones.
+   plus at least SP1, SP2 and SP4.
+2. **SP1, SP2, SP4**: quick wins that make Plus worth buying on day one.
+3. **SP3**: study methods.
+4. **SP5 + SP6**: the bigger ones.
 
-## How billing works (M7)
+## How billing works (SP7)
 
 - **Digital subscriptions must use Apple's and Google's in-app purchases.** No Stripe or card forms
   in the app (store rule).
@@ -113,8 +113,15 @@ yearly plan is where the money is. (Younes-SEG's Command project discussed USD 4
 
 1. Name: **"Studdle+"**? Price and trial OK?
 2. Who pays for and owns the store accounts (Apple USD 99 / year, Google USD 25 once) and gets the payouts (bank + tax info)?
-3. The Free/Plus line for M3 (which methods are free?) and M6 (is the spot list free and only "live busyness" Plus?).
+3. The Free/Plus line for SP3 (which methods are free?) and SP6 (is the spot list free and only "live busyness" Plus?).
 4. Build before or after the first outside beta? **Younes-SEG (2026-11-25): Studdle+ is there from the
    beginning, and the beta is invite-only.** Store betas (TestFlight, Play closed testing) are invite-only
    by design, and purchases there run in **test mode**: testers can buy Plus, but nobody is charged. Real
-   payments start at the public store release. RoheenG: agree?
+   payments start at the public store release. **RoheenG (2026-11-26): agreed.**
+5. **RoheenG (2026-11-26) on 1:** yes: **Studdle+**, CAD 2.99 / month or CAD 19.99 / year, 7-day free trial.
+6. **RoheenG (2026-11-26) on 2:** not decided yet ("shared / decide later"). Needed before SP8
+   (store listings, bank and tax info), not before building SP7.
+7. Question 3 (free/Plus line for SP3 and SP6) is still open; decide before building those two.
+
+**IDs:** these were M1–M8 in the first draft; renamed SP1–SP8 because ISSUES.md already has M1
+(map pin photos).
