@@ -140,7 +140,8 @@ cp .env.example .env
 ```
 
 Fill in `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` (and optionally
-`EXPO_PUBLIC_SUPPORT_EMAIL`, where Settings → Report a bug sends email; it's public, not a secret). `.env` is gitignored —
+`EXPO_PUBLIC_SUPPORT_EMAIL`, where Settings → Report a bug sends email; it's public, not a secret; and
+the RevenueCat public keys for Studdle+, see `docs/PRODUCTION.md` → Part E). `.env` is gitignored —
 never commit it, and never put the service role key in it.
 
 ### 5. Run on your phone
@@ -202,14 +203,16 @@ Versions are managed by EAS (`appVersionSource: remote`, `autoIncrement` on prod
 **Environment variables per EAS environment** (Expo dashboard → project → Environment variables, or
 `npx eas-cli env:create … --environment <development|preview|production>`):
 
-| Variable                        | development / preview | production         | Visibility |
-| ------------------------------- | --------------------- | ------------------ | ---------- |
-| `EXPO_PUBLIC_SUPABASE_URL`      | lock-in-dev URL       | **production** URL | plaintext  |
-| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | lock-in-dev key       | **production** key | plaintext  |
-| `EXPO_PUBLIC_SUPPORT_EMAIL`     | support alias         | support alias      | plaintext  |
-| `EXPO_PUBLIC_SENTRY_DSN`        | DSN                   | DSN                | plaintext  |
-| `SENTRY_AUTH_TOKEN`             | token                 | token              | secret     |
-| `GOOGLE_MAPS_ANDROID_API_KEY`   | key                   | key                | sensitive  |
+| Variable                             | development / preview         | production         | Visibility |
+| ------------------------------------ | ----------------------------- | ------------------ | ---------- |
+| `EXPO_PUBLIC_SUPABASE_URL`           | lock-in-dev URL               | **production** URL | plaintext  |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY`      | lock-in-dev key               | **production** key | plaintext  |
+| `EXPO_PUBLIC_SUPPORT_EMAIL`          | support alias                 | support alias      | plaintext  |
+| `EXPO_PUBLIC_SENTRY_DSN`             | DSN                           | DSN                | plaintext  |
+| `SENTRY_AUTH_TOKEN`                  | token                         | token              | secret     |
+| `GOOGLE_MAPS_ANDROID_API_KEY`        | key                           | key                | sensitive  |
+| `EXPO_PUBLIC_REVENUECAT_IOS_KEY`     | RevenueCat public iOS key     | same               | plaintext  |
+| `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` | RevenueCat public Android key | same               | plaintext  |
 
 (Status 2026-11-23: all set for `preview` + `production`, with `production` still pointing at
 lock-in-dev — switch it to the production project before the first TestFlight build; add the

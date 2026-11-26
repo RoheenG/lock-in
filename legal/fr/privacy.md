@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-_Dernière mise à jour : 24 novembre 2026_
+_Dernière mise à jour : 26 novembre 2026_
 
 > Generated from `src/i18n/locales/fr.json` by `npm run legal:export`. Edit the JSON, not this file.
 
@@ -23,6 +23,8 @@ Ce document explique ce que Studdle recueille, pourquoi, qui peut le voir et com
 - Paramètres : tes choix de confidentialité (comme le mode fantôme et qui peut te trouver).
 
 - Technique : les jetons de connexion enregistrés sur ton téléphone, un jeton de notification pour chaque téléphone que tu utilises (seulement si tu autorises les notifications), des journaux de serveur de base (comme l'adresse IP et l'heure) conservés pour la sécurité, et des rapports de plantage quand l'app plante (ce qui s'est passé, quel écran, le modèle de l'appareil, le système d'exploitation et la version de l'app).
+
+- Si tu achètes Studdle+ : l'état de ton abonnement (forfait, dates de début et de fin, essai ou non, quel magasin). Le magasin s'occupe du paiement; nous ne recevons jamais tes données de carte.
 
 ## 2. Ce que nous ne recueillons pas
 
@@ -63,6 +65,8 @@ Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app. 
 - Sentry : reçoit les rapports de plantage et d'erreur pour que nous puissions corriger les bogues. Nous ne lui envoyons pas ton nom, ton courriel, ta photo, ta position ni ce que tu écris, et nous n'enregistrons pas ton écran.
 
 - Expo, avec Apple (iPhone) et Google Firebase (Android) : livrent les notifications. Ils reçoivent le jeton de notification de ton appareil et le court message (comme « Ana t'invite à étudier »), jamais ta position.
+
+- RevenueCat, avec Apple (App Store) et Google (Google Play) : gèrent les achats de Studdle+. RevenueCat reçoit ton identifiant Studdle et ton historique d'achats dans le magasin, et nous dit si ton abonnement est actif. Pas ton nom, ton courriel, ta position ni ce que tu fais dans l'app.
 
 - Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta position.
   Tes données peuvent être conservées ou traitées à l'extérieur du Québec et du Canada (par exemple aux États-Unis) par ces fournisseurs, où les lois locales peuvent permettre aux autorités d'y accéder.

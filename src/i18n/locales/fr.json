@@ -334,7 +334,7 @@
     "creditsFont": "Police : Nunito par The Nunito Project Authors, SIL Open Font License 1.1.",
     "deleteAccount": "Supprimer mon compte",
     "deleteConfirmTitle": "Supprimer ton compte?",
-    "deleteConfirmBody": "Cela supprime définitivement ton profil, ta photo, tes amis et ton historique d'études. C'est irréversible.",
+    "deleteConfirmBody": "Cela supprime définitivement ton profil, ta photo, tes amis et ton historique d'études. C'est irréversible. Si tu as Studdle+, annule-le dans les réglages App Store ou Google Play : supprimer ton compte ne l'annule pas.",
     "deleteConfirm": "Supprimer pour toujours"
   },
   "lockIn": {
@@ -558,7 +558,7 @@
     "restartToApply": "Ferme et rouvre Studdle pour voir la nouvelle apparence."
   },
   "legalDocs": {
-    "updated": "Dernière mise à jour : 24 novembre 2026",
+    "updated": "Dernière mise à jour : 26 novembre 2026",
     "contactLine": "Des questions? Écris-nous à {{email}}.",
     "terms": {
       "title": "Conditions d'utilisation",
@@ -599,20 +599,24 @@
         "title": "9. Le service",
         "body": "Studdle est un nouveau projet étudiant fourni « tel quel ». Les fonctions peuvent changer, contenir des bogues ou cesser de fonctionner, et nous pouvons mettre fin au service. Les sessions se terminent automatiquement et la carte n'est pas toujours à jour, alors ne t'y fie pas pour quoi que ce soit d'important."
       },
+      "plus": {
+        "title": "10. Studdle+ (abonnement payant)",
+        "body": "Studdle+ est un abonnement facultatif avec des fonctions en plus (par exemple les gels de série). Lock In, la carte, les amis, les invitations et toutes les fonctions de sécurité et de confidentialité restent gratuits.\n• Tu l'achètes, le renouvelles et l'annules par ton compte App Store ou Google Play. Leurs conditions et règles de remboursement s'appliquent; nous ne voyons pas et ne gardons pas tes données de carte.\n• Il se renouvelle automatiquement, sauf si tu l'annules au moins 24 heures avant la fin de la période en cours, dans les réglages de ton compte du magasin.\n• Un essai gratuit, s'il est offert, devient un abonnement payant à la fin de l'essai, sauf si tu l'annules avant.\n• Supprimer ton compte Studdle n'annule pas l'abonnement : annule-le d'abord dans ton compte du magasin.\n• Les prix sont affichés dans l'app avant l'achat. S'ils changent, le magasin te prévient d'abord.\n• Nous pouvons ajouter, changer ou retirer des fonctions Plus; si nous arrêtons d'offrir Studdle+, nous te préviendrons à l'avance."
+      },
       "liability": {
-        "title": "10. Limites de notre responsabilité",
+        "title": "11. Limites de notre responsabilité",
         "body": "Dans la mesure permise par la loi, nous ne sommes pas responsables de ce que font les autres utilisateurs, des rencontres entre utilisateurs, ni des pertes indirectes liées à l'utilisation de Studdle. Rien dans ces conditions ne t'enlève les droits que te donne la loi sur la protection du consommateur."
       },
       "ending": {
-        "title": "11. Partir",
+        "title": "12. Partir",
         "body": "Tu peux supprimer ton compte en tout temps dans Paramètres → Compte. Nous pouvons suspendre ou fermer des comptes comme décrit ci-dessus."
       },
       "law": {
-        "title": "12. Loi applicable",
+        "title": "13. Loi applicable",
         "body": "Ces conditions sont régies par les lois de l'Ontario et les lois fédérales du Canada qui s'y appliquent. Si tu vis au Québec ou dans une autre province, tu conserves aussi les protections de ta loi locale sur la protection du consommateur."
       },
       "changes": {
-        "title": "13. Modifications",
+        "title": "14. Modifications",
         "body": "Nous pouvons mettre ces conditions à jour. Si les changements sont importants, nous te le dirons dans l'app avant qu'ils s'appliquent. Continuer à utiliser Studdle ensuite signifie que tu acceptes les nouvelles conditions."
       }
     },
@@ -621,7 +625,7 @@
       "intro": "Ce document explique ce que Studdle recueille, pourquoi, qui peut le voir et comment le supprimer. Nous l'avons volontairement écrit en langage simple.",
       "collect": {
         "title": "1. Ce que nous recueillons",
-        "body": "• Compte : ton courriel universitaire et, si tu en crées un, ton mot de passe (conservé seulement sous forme brouillée, « hachée »).\n• Vérification de l'âge : ta date de naissance, gardée privée et utilisée seulement pour confirmer que tu as 18 ans ou plus. Si tu as moins de 18 ans, nous ne gardons pas ta date de naissance; nous gardons une version brouillée de ton courriel pour que le compte ne puisse pas être recréé.\n• Profil : ton nom, ton programme, ton année d'études, tes cours, l'icône choisie et, si tu en ajoutes une, ta photo de profil.\n• Sessions d'étude : le pavillon et l'étage que tu choisis et, au besoin, le cours et l'ambiance, qui peut voir la session, et quand elle a commencé et s'est terminée.\n• Social : tes amis, tes demandes d'ami, tes invitations et demandes pour rejoindre, et les personnes que tu bloques.\n• Sécurité : les signalements que tu envoies et ceux qui te concernent.\n• Paramètres : tes choix de confidentialité (comme le mode fantôme et qui peut te trouver).\n• Technique : les jetons de connexion enregistrés sur ton téléphone, un jeton de notification pour chaque téléphone que tu utilises (seulement si tu autorises les notifications), des journaux de serveur de base (comme l'adresse IP et l'heure) conservés pour la sécurité, et des rapports de plantage quand l'app plante (ce qui s'est passé, quel écran, le modèle de l'appareil, le système d'exploitation et la version de l'app)."
+        "body": "• Compte : ton courriel universitaire et, si tu en crées un, ton mot de passe (conservé seulement sous forme brouillée, « hachée »).\n• Vérification de l'âge : ta date de naissance, gardée privée et utilisée seulement pour confirmer que tu as 18 ans ou plus. Si tu as moins de 18 ans, nous ne gardons pas ta date de naissance; nous gardons une version brouillée de ton courriel pour que le compte ne puisse pas être recréé.\n• Profil : ton nom, ton programme, ton année d'études, tes cours, l'icône choisie et, si tu en ajoutes une, ta photo de profil.\n• Sessions d'étude : le pavillon et l'étage que tu choisis et, au besoin, le cours et l'ambiance, qui peut voir la session, et quand elle a commencé et s'est terminée.\n• Social : tes amis, tes demandes d'ami, tes invitations et demandes pour rejoindre, et les personnes que tu bloques.\n• Sécurité : les signalements que tu envoies et ceux qui te concernent.\n• Paramètres : tes choix de confidentialité (comme le mode fantôme et qui peut te trouver).\n• Technique : les jetons de connexion enregistrés sur ton téléphone, un jeton de notification pour chaque téléphone que tu utilises (seulement si tu autorises les notifications), des journaux de serveur de base (comme l'adresse IP et l'heure) conservés pour la sécurité, et des rapports de plantage quand l'app plante (ce qui s'est passé, quel écran, le modèle de l'appareil, le système d'exploitation et la version de l'app).\n• Si tu achètes Studdle+ : l'état de ton abonnement (forfait, dates de début et de fin, essai ou non, quel magasin). Le magasin s'occupe du paiement; nous ne recevons jamais tes données de carte."
       },
       "notCollect": {
         "title": "2. Ce que nous ne recueillons pas",
@@ -637,7 +641,7 @@
       },
       "providers": {
         "title": "5. Services que nous utilisons",
-        "body": "Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app. Ils traitent les données seulement pour nous, selon leurs propres conditions de sécurité et de confidentialité :\n• Supabase : conserve les données et les photos de l'app et gère la connexion.\n• Resend : envoie les courriels contenant tes codes de connexion.\n• Sentry : reçoit les rapports de plantage et d'erreur pour que nous puissions corriger les bogues. Nous ne lui envoyons pas ton nom, ton courriel, ta photo, ta position ni ce que tu écris, et nous n'enregistrons pas ton écran.\n• Expo, avec Apple (iPhone) et Google Firebase (Android) : livrent les notifications. Ils reçoivent le jeton de notification de ton appareil et le court message (comme « Ana t'invite à étudier »), jamais ta position.\n• Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta position.\nTes données peuvent être conservées ou traitées à l'extérieur du Québec et du Canada (par exemple aux États-Unis) par ces fournisseurs, où les lois locales peuvent permettre aux autorités d'y accéder."
+        "body": "Nous utilisons quelques fournisseurs de confiance pour faire fonctionner l'app. Ils traitent les données seulement pour nous, selon leurs propres conditions de sécurité et de confidentialité :\n• Supabase : conserve les données et les photos de l'app et gère la connexion.\n• Resend : envoie les courriels contenant tes codes de connexion.\n• Sentry : reçoit les rapports de plantage et d'erreur pour que nous puissions corriger les bogues. Nous ne lui envoyons pas ton nom, ton courriel, ta photo, ta position ni ce que tu écris, et nous n'enregistrons pas ton écran.\n• Expo, avec Apple (iPhone) et Google Firebase (Android) : livrent les notifications. Ils reçoivent le jeton de notification de ton appareil et le court message (comme « Ana t'invite à étudier »), jamais ta position.\n• RevenueCat, avec Apple (App Store) et Google (Google Play) : gèrent les achats de Studdle+. RevenueCat reçoit ton identifiant Studdle et ton historique d'achats dans le magasin, et nous dit si ton abonnement est actif. Pas ton nom, ton courriel, ta position ni ce que tu fais dans l'app.\n• Plans d'Apple (iPhone) et Google Maps (Android) : affichent la carte du campus. Nous ne leur envoyons pas ta position.\nTes données peuvent être conservées ou traitées à l'extérieur du Québec et du Canada (par exemple aux États-Unis) par ces fournisseurs, où les lois locales peuvent permettre aux autorités d'y accéder."
       },
       "retention": {
         "title": "6. Combien de temps nous les gardons, et supprimer ton compte",
@@ -660,5 +664,40 @@
         "body": "Si nous modifions cette politique de façon importante, nous te le dirons dans l'app avant que les changements s'appliquent."
       }
     }
+  },
+  "plus": {
+    "name": "Studdle+",
+    "tagline": "Des outils en plus pour tes habitudes d'étude. La carte, les amis et la sécurité restent gratuits pour tous.",
+    "nowTitle": "Inclus maintenant",
+    "benefitFreezes": "🧊 Gels de série : tu as manqué une journée? Sauve ta série, 2 fois par mois.",
+    "soonTitle": "Bientôt dans Studdle+",
+    "benefitsSoon": "Statistiques détaillées et objectifs de la semaine, méthodes d'étude avec minuteries, packs d'icônes, groupes d'étude et un repère des coins tranquilles.",
+    "alwaysFree": "Lock In, la carte, les amis, les invitations et tous les réglages de sécurité et de confidentialité sont toujours gratuits.",
+    "memberTitle": "Tu as Studdle+ 🎉",
+    "trialUntil": "Essai gratuit jusqu'au {{date}}.",
+    "renewsOn": "Se renouvelle le {{date}}.",
+    "endsOn": "Se termine le {{date}}. Pas de renouvellement.",
+    "noEnd": "Sans date de fin.",
+    "manage": "Gérer ou annuler l'abonnement",
+    "buy": {
+      "yearly": "Essai gratuit, puis {{price}} / an",
+      "monthly": "Essai gratuit, puis {{price}} / mois"
+    },
+    "trialThen": {
+      "yearly": "7 jours gratuits, puis {{price}} par année. Le meilleur prix.",
+      "monthly": "7 jours gratuits, puis {{price}} par mois."
+    },
+    "restore": "Restaurer les achats",
+    "fineprint": "Le paiement passe par ton compte App Store ou Google Play. L'abonnement se renouvelle automatiquement, sauf si tu l'annules au moins 24 heures avant la fin de la période, dans les réglages de ton compte du magasin. Supprimer ton compte Studdle ne l'annule pas.",
+    "unavailable": {
+      "expo_go": "Studdle+ s'achète seulement dans l'app installée (TestFlight, test Play ou le magasin), pas dans Expo Go.",
+      "web": "Studdle+ s'achète seulement dans l'app mobile.",
+      "no_key": "Studdle+ n'est pas encore offert dans cette version."
+    },
+    "noOffers": "Studdle+ n'est pas offert dans ton magasin pour le moment. Réessaie plus tard.",
+    "failed": "L'achat n'a pas fonctionné. Réessaie.",
+    "activating": "Activation de Studdle+…",
+    "welcome": "Bienvenue dans Studdle+!",
+    "pending": "Achat reçu. Studdle+ s'activera dans un instant."
   }
 }

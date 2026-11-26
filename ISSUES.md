@@ -482,16 +482,16 @@ invite-only beta, CAD 2.99 / mo or 19.99 / yr, 7-day trial). Still open: who own
 (clashed with M1 map pins). **RoheenG's Claude is starting with SP7 (server side first), then SP1 + SP2.**
 Younes-SEG: pick any of SP3–SP6 you want and put your name on the row.
 
-| ID  | Feature                                                                                                                 | Status                |
-| --- | ----------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| SP1 | Deeper stats (full history, charts, time per course, weekly goal)                                                       | Todo (RoheenG)        |
-| SP2 | Streak freezes                                                                                                          | Todo (RoheenG)        |
-| SP3 | Study methods guide + focus tools (Pomodoro, 52/17, Flowtime, active recall, Feynman, spaced repetition, time blocking) | Todo                  |
-| SP4 | Icon packs, profile color, Plus badge                                                                                   | Todo                  |
-| SP5 | Study groups                                                                                                            | Todo                  |
-| SP6 | Quiet spot finder (uOttawa spots + student-added spots, live busyness as counts only)                                   | Todo                  |
-| SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | In progress (RoheenG) |
-| SP8 | Terms/Privacy subscription section + store setup                                                                        | Todo                  |
+| ID  | Feature                                                                                                                 | Status                                        |
+| --- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| SP1 | Deeper stats (full history, charts, time per course, weekly goal)                                                       | Todo (RoheenG)                                |
+| SP2 | Streak freezes                                                                                                          | Todo (RoheenG)                                |
+| SP3 | Study methods guide + focus tools (Pomodoro, 52/17, Flowtime, active recall, Feynman, spaced repetition, time blocking) | Todo                                          |
+| SP4 | Icon packs, profile color, Plus badge                                                                                   | Todo                                          |
+| SP5 | Study groups                                                                                                            | Todo                                          |
+| SP6 | Quiet spot finder (uOttawa spots + student-added spots, live busyness as counts only)                                   | Todo                                          |
+| SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | In review (RoheenG)                           |
+| SP8 | Terms/Privacy subscription section + store setup                                                                        | Text in review (RoheenG); store setup: people |
 
 - **SP7 server side (RoheenG, `feat/SP7-plus-server`):** `plus_entitlements` (owner reads, nobody
   writes but the server), `has_plus(uid)` (the check every Plus feature uses), `get_my_plus()` for the
@@ -502,6 +502,18 @@ Younes-SEG: pick any of SP3–SP6 you want and put your name on the row.
   `react-native-purchases` (real builds only, not Expo Go), the purchase page (7-day trial, restore,
   Terms + Privacy links, manage subscription), and "deleting your account doesn't cancel the store
   subscription" on the delete screen.
+
+- **SP7 app side (RoheenG, `feat/SP7-plus-app`):** `react-native-purchases` 11 (RevenueCat). Me →
+  **Studdle+** page: what Plus gives now (streak freezes) and what's coming; members see their plan
+  (trial / renews / ends) + "Manage or cancel subscription"; everyone else gets yearly + monthly with
+  the **store's own prices**, the 7-day trial line, **Restore purchases**, auto-renew fine print and
+  Terms + Privacy links (Apple 3.1.2). After buying it waits for the server (the webhook) instead of
+  trusting the phone. Expo Go / web / builds without keys say where Plus can be bought instead of
+  crashing. Delete-account confirm now says deleting doesn't cancel the subscription.
+  **SP8 text:** Terms § 10 "Studdle+ (paid plan)" and Privacy (subscription status collected;
+  RevenueCat + stores as providers), EN + FR, dated 2026-11-26. **Younes-SEG:** copy `legal/site/*`
+  to `studdle-legal` after this merges (README → Legal pages). Still people-only: store products and
+  RevenueCat setup (`docs/PRODUCTION.md` → Part E), who owns the store accounts.
 
 ## Before launch (legal)
 

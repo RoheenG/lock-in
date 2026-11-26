@@ -1,6 +1,6 @@
 # Terms of Use
 
-_Last updated: November 24, 2026_
+_Last updated: November 26, 2026_
 
 > Generated from `src/i18n/locales/en.json` by `npm run legal:export`. Edit the JSON, not this file.
 
@@ -57,19 +57,35 @@ Our Privacy Policy explains what we collect and who can see it. In short: we nev
 
 Studdle is a new student project and is provided "as is". Features may change, have bugs, or stop working, and we may end the service. Lock-in sessions end automatically and the map may not always be up to date, so don't rely on it for anything important.
 
-## 10. Limits on our responsibility
+## 10. Studdle+ (paid plan)
+
+Studdle+ is an optional subscription with extra features (for example streak freezes). Lock In, the map, friends, invites, and every safety and privacy feature stay free.
+
+- You buy, renew and cancel it through your App Store or Google Play account. Their terms and refund rules apply; we don't see or store your card details.
+
+- It renews automatically unless you cancel at least 24 hours before the end of the current period, in your store account settings.
+
+- A free trial, if offered, turns into a paid subscription at the end of the trial unless you cancel before it ends.
+
+- Deleting your Studdle account does not cancel the subscription: cancel it in your store account first.
+
+- Prices are shown in the app before you buy. If they change, the store tells you first.
+
+- We may add, change or remove Plus features; if we stop offering Studdle+, we will tell you in advance.
+
+## 11. Limits on our responsibility
 
 As far as the law allows, we're not responsible for what other users do, for meetings between users, or for indirect losses from using Studdle. Nothing in these terms takes away rights you have under consumer protection law.
 
-## 11. Leaving
+## 12. Leaving
 
 You can delete your account any time in Settings → Account. We may suspend or close accounts as described above.
 
-## 12. Law
+## 13. Law
 
 These terms are governed by the laws of Ontario and the federal laws of Canada that apply there. If you live in Quebec or another province, you also keep the protections of your local consumer law.
 
-## 13. Changes
+## 14. Changes
 
 We may update these terms. If the changes are important, we'll tell you in the app before they apply. Using Studdle after that means you accept the new terms.
 

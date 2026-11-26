@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: November 24, 2026_
+_Last updated: November 26, 2026_
 
 > Generated from `src/i18n/locales/en.json` by `npm run legal:export`. Edit the JSON, not this file.
 
@@ -23,6 +23,8 @@ This explains what Studdle collects, why, who can see it, and how to delete it. 
 - Settings: your privacy choices (like Ghost mode and who can find you).
 
 - Technical: sign-in tokens saved on your phone, a push notification token for each phone you use (only if you allow notifications), basic server logs (like IP address and time) kept for security, and crash reports when the app breaks (what went wrong, which screen, device model, operating system and app version).
+
+- If you buy Studdle+: your subscription status (plan, start and end dates, trial or not, which store). The store handles payment; we never get your card details.
 
 ## 2. What we don't collect
 
@@ -63,6 +65,8 @@ We use a few trusted providers to run the app. They only process data for us, un
 - Sentry: receives crash and error reports so we can fix bugs. We don't send it your name, email, photo, location or what you type, and we don't record your screen.
 
 - Expo, with Apple (iPhone) and Google Firebase (Android): deliver push notifications. They get your device's notification token and the short message (like "Ana invited you to lock in"), never your location.
+
+- RevenueCat, with Apple (App Store) and Google (Google Play): handle Studdle+ purchases. RevenueCat gets your Studdle user id and your purchase history in the store, and tells us whether your subscription is active. Not your name, email, location or what you do in the app.
 
 - Apple Maps (iPhone) and Google Maps (Android): draw the campus map. We don't send them your location.
   Your data may be stored or processed outside Quebec and outside Canada (for example in the United States) by these providers, where local laws may let authorities access it.
