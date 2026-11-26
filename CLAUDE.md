@@ -82,7 +82,9 @@ Moderation process: [MODERATION.md](MODERATION.md). Third-party assets: [LICENSE
 11. **Studdle+ is decided on the server.** Who has Plus = `public.has_plus(uid)` over
     `plus_entitlements`, written ONLY by the RevenueCat webhook (`plus-webhook` →
     `apply_plus_event()`, service role). Every Plus feature checks `has_plus()` in SQL (RLS / RPCs);
-    the app only shows or hides. **Safety, privacy and the core (Lock In, map, friends, invites) are
+    the app only shows or hides. **Beta: `app_config.plus_free_for_all = true`** makes `has_plus()`
+    true for everyone and hides the store (`usePlusOnSale`); flip it off in a migration to sell Plus
+    (tests `19_plus_free_for_all`). **Safety, privacy and the core (Lock In, map, friends, invites) are
     never Plus.** Nothing paid may reveal more about other people. Plan: `docs/PREMIUM.md`; tests:
     `16_plus`.
 

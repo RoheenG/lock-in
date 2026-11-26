@@ -110,6 +110,9 @@ npx eas-cli env:set production --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <pro
 
 ## Part E — Studdle+ billing (SP7: RevenueCat + webhook)
 
+> **Not needed for the first beta.** The beta is free for everyone (`app_config.plus_free_for_all = true`,
+> no store shown). Do this part when you switch Plus on after the beta.
+
 Who has Plus is decided by the **database** (`plus_entitlements`, `has_plus()`), fed by RevenueCat
 through the `plus-webhook` Edge Function. The app never decides it. Do this once per Supabase project
 (`lock-in-dev`, then `studdle-prod`):

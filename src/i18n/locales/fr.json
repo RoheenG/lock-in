@@ -630,7 +630,7 @@
       },
       "plus": {
         "title": "10. Studdle+ (abonnement payant)",
-        "body": "Studdle+ est un abonnement facultatif avec des fonctions en plus (par exemple les gels de série). Lock In, la carte, les amis, les invitations et toutes les fonctions de sécurité et de confidentialité restent gratuits.\n• Tu l'achètes, le renouvelles et l'annules par ton compte App Store ou Google Play. Leurs conditions et règles de remboursement s'appliquent; nous ne voyons pas et ne gardons pas tes données de carte.\n• Il se renouvelle automatiquement, sauf si tu l'annules au moins 24 heures avant la fin de la période en cours, dans les réglages de ton compte du magasin.\n• Un essai gratuit, s'il est offert, devient un abonnement payant à la fin de l'essai, sauf si tu l'annules avant.\n• Supprimer ton compte Studdle n'annule pas l'abonnement : annule-le d'abord dans ton compte du magasin.\n• Les prix sont affichés dans l'app avant l'achat. S'ils changent, le magasin te prévient d'abord.\n• Nous pouvons ajouter, changer ou retirer des fonctions Plus; si nous arrêtons d'offrir Studdle+, nous te préviendrons à l'avance."
+        "body": "Studdle+ est un abonnement facultatif avec des fonctions en plus (par exemple les gels de série). Lock In, la carte, les amis, les invitations et toutes les fonctions de sécurité et de confidentialité restent gratuits. Pendant la bêta, les fonctions Studdle+ sont gratuites pour tout le monde et rien n'est à vendre.\n• Tu l'achètes, le renouvelles et l'annules par ton compte App Store ou Google Play. Leurs conditions et règles de remboursement s'appliquent; nous ne voyons pas et ne gardons pas tes données de carte.\n• Il se renouvelle automatiquement, sauf si tu l'annules au moins 24 heures avant la fin de la période en cours, dans les réglages de ton compte du magasin.\n• Un essai gratuit, s'il est offert, devient un abonnement payant à la fin de l'essai, sauf si tu l'annules avant.\n• Supprimer ton compte Studdle n'annule pas l'abonnement : annule-le d'abord dans ton compte du magasin.\n• Les prix sont affichés dans l'app avant l'achat. S'ils changent, le magasin te prévient d'abord.\n• Nous pouvons ajouter, changer ou retirer des fonctions Plus; si nous arrêtons d'offrir Studdle+, nous te préviendrons à l'avance."
       },
       "liability": {
         "title": "11. Limites de notre responsabilité",
@@ -727,6 +727,7 @@
     "failed": "L'achat n'a pas fonctionné. Réessaie.",
     "activating": "Activation de Studdle+…",
     "welcome": "Bienvenue dans Studdle+!",
-    "pending": "Achat reçu. Studdle+ s'activera dans un instant."
+    "pending": "Achat reçu. Studdle+ s'activera dans un instant.",
+    "freeDuringBeta": "🎉 Pendant la bêta, tout est gratuit pour tout le monde. Merci de tester Studdle!"
   }
 }

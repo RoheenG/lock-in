@@ -59,7 +59,7 @@ Studdle is a new student project and is provided "as is". Features may change, h
 
 ## 10. Studdle+ (paid plan)
 
-Studdle+ is an optional subscription with extra features (for example streak freezes). Lock In, the map, friends, invites, and every safety and privacy feature stay free.
+Studdle+ is an optional subscription with extra features (for example streak freezes). Lock In, the map, friends, invites, and every safety and privacy feature stay free. During the beta, Studdle+ features are free for everyone and nothing is for sale.
 
 - You buy, renew and cancel it through your App Store or Google Play account. Their terms and refund rules apply; we don't see or store your card details.
 

@@ -7,12 +7,14 @@ import { useAuth } from '@/features/auth';
 import { CompleteProfileBanner } from '@/features/me/components/CompleteProfileBanner';
 import { ProfileCard } from '@/features/me/components/ProfileCard';
 import { useMyProfile } from '@/features/me/useMyProfile';
+import { usePlusOnSale } from '@/features/plus';
 import { colors } from '@/theme';
 
 export default function MeTab() {
   const { t } = useTranslation();
   const { session } = useAuth();
   const { profile, failed } = useMyProfile(session?.user.id ?? '');
+  const plusOnSale = usePlusOnSale();
   return (
     <Screen centered={false}>
       <AppText variant="title">{t('tabs.me')}</AppText>
@@ -28,7 +30,10 @@ export default function MeTab() {
       )}
       <ListGroup>
         <ListRow icon="stats-chart-outline" label={t('stats.title')} onPress={() => router.push('/stats')} />
-        <ListRow icon="sparkles-outline" label={t('plus.name')} onPress={() => router.push('/plus')} />
+        {/* Hidden during the beta (everything is free). */}
+        {plusOnSale ? (
+          <ListRow icon="sparkles-outline" label={t('plus.name')} onPress={() => router.push('/plus')} />
+        ) : null}
         <ListRow icon="settings-outline" label={t('settings.title')} onPress={() => router.push('/settings')} />
       </ListGroup>
       <BuildStamp />

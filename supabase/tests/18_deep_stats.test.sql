@@ -1,6 +1,8 @@
 -- SP1: deeper stats + weekly goal (Studdle+). Only for yourself, Plus only.
 begin;
 select no_plan();
+-- Paid mode (the beta runs with plus_free_for_all = true; see 19_plus_free_for_all).
+update public.app_config set value = 'false'::jsonb where key = 'plus_free_for_all';
 select tests.create_user(h) from unnest(array['ana','bob']) h;
 insert into public.friendships (requester_id, addressee_id, status)
   values (tests.uid('ana'), tests.uid('bob'), 'accepted');
