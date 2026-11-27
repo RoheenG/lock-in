@@ -12,45 +12,47 @@ How to use this file (humans and Claude):
 
 ## Board
 
-| ID  | Type | Task                                                       | Needs      | Owner      | Branch                           | Status |
-| --- | ---- | ---------------------------------------------------------- | ---------- | ---------- | -------------------------------- | ------ |
-| S0  | Both | Scaffold, docs, schema, sign-in + 18+                      | —          | Claude     | `main` (initial push)            | Done   |
-| B1  | BE   | Lock-in RPCs + expiry job                                  | —          | RoheenG    | `feat/B1-lock-in-rpcs`           | Done   |
-| B2  | BE   | Friends RPCs, people search, mutuals                       | —          | RoheenG    | `feat/B2-friends-rpcs`           | Done   |
-| B3  | BE   | Invites + join-request RPCs                                | B1, B2     | RoheenG    | `feat/B3-invites-rpcs`           | Done   |
-| B4  | BE   | Stats + streak RPCs                                        | B1         | RoheenG    | `feat/B4-stats`                  | Done   |
-| B5  | BE   | Safety RPCs (blocked list, report)                         | —          | Younes-SEG | `feat/B5-safety-rpcs`            | Done   |
-| B6  | BE   | RLS test suite (pgTAP) + CI job                            | —          | RoheenG    | `feat/B6-rls-tests`              | Done   |
-| B7  | BE   | Verify uOttawa building coords + floors                    | —          | RoheenG    | `feat/B7-F8-map-fixes`           | Done   |
-| F1  | FE   | Onboarding: details + classes                              | —          | Younes-SEG | `feat/F1-onboarding`             | Done   |
-| F2  | FE   | Onboarding: optional profile photo                         | F1         | Younes-SEG | `feat/F2-profile-photo`          | Done   |
-| F3  | FE   | Avatar builder (replaced by H5 icons)                      | F1         | Younes-SEG | `feat/F3-avatar-builder`         | Done   |
-| F4  | FE   | Tab shell + Settings screen                                | —          | RoheenG    | `feat/F4-tabs-settings`          | Done   |
-| F5  | FE   | Lock In screen (picker, timer, end)                        | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`         | Done   |
-| F6  | FE   | Block + report UI                                          | B5, F4     | Younes-SEG | `feat/F6-block-report`           | Done   |
-| F7  | FE   | Friends screen + user profile screen                       | B2, F6     | Younes-SEG | `feat/F7-friends-profile`        | Done   |
-| F8  | FE   | Map + building sheet (live)                                | B1, F3, F6 | RoheenG    | `feat/F8-map`                    | Done   |
-| F9  | FE   | Invites screen + in-app alerts                             | B3, F7     | Younes-SEG | `feat/F9-invites`                | Done   |
-| F10 | FE   | Stats screen + profile stats                               | B4         | RoheenG    | `feat/F10-stats-screen`          | Done   |
-| R1  | BE   | Google Maps API key for Android builds                     | F8         | RoheenG    | `feat/R1-google-maps-key`        | Done   |
-| H1  | BE   | Sign-up email trigger (hook broke on hosted)               | —          | RoheenG    | `fix/domain-trigger`             | Done   |
-| H2  | FE   | Resume onboarding for incomplete profiles                  | F1         | RoheenG    | `fix/resume-onboarding`          | Done   |
-| H3  | FE   | Clear login: password / code, reset, tests                 | #32        | RoheenG    | `feat/clear-login`               | Done   |
-| H4  | FE   | Welcome (Log in / Sign up) + build stamp                   | H3         | RoheenG    | `feat/welcome-login`             | Done   |
-| H5  | Both | Public icon + friends-only photo, default vis              | H4         | RoheenG    | `feat/H5-icons-photos`           | Done   |
-| H6  | BE   | Drop the unused `profiles.avatar` column                   | H5         | RoheenG    | `feat/H6-S6-cleanup`             | Done   |
-| H7  | Both | 8 more icons (24) + evenly spaced picker                   | H5         | RoheenG    | `feat/H7-more-icons`             | Done   |
-| H8  | Both | Lock In visibility UX + remember last choice               | H5         | RoheenG    | `feat/H8-lockin-visibility-ux`   | Done   |
-| S1  | FE   | Settings: Account section                                  | —          | RoheenG    | `feat/S1-settings-account`       | Done   |
-| S2  | Both | Settings: Privacy & safety (server-enforced)               | S1         | RoheenG    | `feat/S2-settings-privacy`       | Done   |
-| S3  | FE   | Settings: Notifications (placeholders)                     | S1         | RoheenG    | `feat/S3-settings-notifications` | Done   |
-| S4  | FE   | Settings: App — language (fr) + appearance                 | S1         | RoheenG    | `feat/S4-settings-app`           | Done   |
-| S5  | FE   | Settings: Support + Legal                                  | S1         | RoheenG    | `feat/S5-settings-support-legal` | Done   |
-| S6  | BE   | French building names (buildings.name_fr)                  | S4         | RoheenG    | `feat/H6-S6-cleanup`             | Done   |
-| L1  | —    | Real Privacy Policy + support email (launch)               | S5         | RoheenG    | —                                | Done   |
-| BR1 | FE   | Brand: Studdle app icon (light/dark) + splash              | —          | RoheenG    | `feat/brand-icon-splash`         | Done   |
-| R2  | Both | Beta setup: app id, EAS profiles, production Supabase plan | —          | RoheenG    | `chore/release-setup`            | Done   |
-| M1  | FE   | Map pins: friends' photos (others: icon)                   | H5         | RoheenG    | `feat/map-pin-photos`            | Done   |
+| ID  | Type | Task                                                       | Needs      | Owner      | Branch                           | Status    |
+| --- | ---- | ---------------------------------------------------------- | ---------- | ---------- | -------------------------------- | --------- |
+| S0  | Both | Scaffold, docs, schema, sign-in + 18+                      | —          | Claude     | `main` (initial push)            | Done      |
+| B1  | BE   | Lock-in RPCs + expiry job                                  | —          | RoheenG    | `feat/B1-lock-in-rpcs`           | Done      |
+| B2  | BE   | Friends RPCs, people search, mutuals                       | —          | RoheenG    | `feat/B2-friends-rpcs`           | Done      |
+| B3  | BE   | Invites + join-request RPCs                                | B1, B2     | RoheenG    | `feat/B3-invites-rpcs`           | Done      |
+| B4  | BE   | Stats + streak RPCs                                        | B1         | RoheenG    | `feat/B4-stats`                  | Done      |
+| B5  | BE   | Safety RPCs (blocked list, report)                         | —          | Younes-SEG | `feat/B5-safety-rpcs`            | Done      |
+| B6  | BE   | RLS test suite (pgTAP) + CI job                            | —          | RoheenG    | `feat/B6-rls-tests`              | Done      |
+| B7  | BE   | Verify uOttawa building coords + floors                    | —          | RoheenG    | `feat/B7-F8-map-fixes`           | Done      |
+| F1  | FE   | Onboarding: details + classes                              | —          | Younes-SEG | `feat/F1-onboarding`             | Done      |
+| F2  | FE   | Onboarding: optional profile photo                         | F1         | Younes-SEG | `feat/F2-profile-photo`          | Done      |
+| F3  | FE   | Avatar builder (replaced by H5 icons)                      | F1         | Younes-SEG | `feat/F3-avatar-builder`         | Done      |
+| F4  | FE   | Tab shell + Settings screen                                | —          | RoheenG    | `feat/F4-tabs-settings`          | Done      |
+| F5  | FE   | Lock In screen (picker, timer, end)                        | B1, F4     | RoheenG    | `feat/F5-lock-in-screen`         | Done      |
+| F6  | FE   | Block + report UI                                          | B5, F4     | Younes-SEG | `feat/F6-block-report`           | Done      |
+| F7  | FE   | Friends screen + user profile screen                       | B2, F6     | Younes-SEG | `feat/F7-friends-profile`        | Done      |
+| F8  | FE   | Map + building sheet (live)                                | B1, F3, F6 | RoheenG    | `feat/F8-map`                    | Done      |
+| F9  | FE   | Invites screen + in-app alerts                             | B3, F7     | Younes-SEG | `feat/F9-invites`                | Done      |
+| F10 | FE   | Stats screen + profile stats                               | B4         | RoheenG    | `feat/F10-stats-screen`          | Done      |
+| R1  | BE   | Google Maps API key for Android builds                     | F8         | RoheenG    | `feat/R1-google-maps-key`        | Done      |
+| H1  | BE   | Sign-up email trigger (hook broke on hosted)               | —          | RoheenG    | `fix/domain-trigger`             | Done      |
+| H2  | FE   | Resume onboarding for incomplete profiles                  | F1         | RoheenG    | `fix/resume-onboarding`          | Done      |
+| H3  | FE   | Clear login: password / code, reset, tests                 | #32        | RoheenG    | `feat/clear-login`               | Done      |
+| H4  | FE   | Welcome (Log in / Sign up) + build stamp                   | H3         | RoheenG    | `feat/welcome-login`             | Done      |
+| H5  | Both | Public icon + friends-only photo, default vis              | H4         | RoheenG    | `feat/H5-icons-photos`           | Done      |
+| H6  | BE   | Drop the unused `profiles.avatar` column                   | H5         | RoheenG    | `feat/H6-S6-cleanup`             | Done      |
+| H7  | Both | 8 more icons (24) + evenly spaced picker                   | H5         | RoheenG    | `feat/H7-more-icons`             | Done      |
+| H8  | Both | Lock In visibility UX + remember last choice               | H5         | RoheenG    | `feat/H8-lockin-visibility-ux`   | Done      |
+| S1  | FE   | Settings: Account section                                  | —          | RoheenG    | `feat/S1-settings-account`       | Done      |
+| S2  | Both | Settings: Privacy & safety (server-enforced)               | S1         | RoheenG    | `feat/S2-settings-privacy`       | Done      |
+| S3  | FE   | Settings: Notifications (placeholders)                     | S1         | RoheenG    | `feat/S3-settings-notifications` | Done      |
+| S4  | FE   | Settings: App — language (fr) + appearance                 | S1         | RoheenG    | `feat/S4-settings-app`           | Done      |
+| S5  | FE   | Settings: Support + Legal                                  | S1         | RoheenG    | `feat/S5-settings-support-legal` | Done      |
+| S6  | BE   | French building names (buildings.name_fr)                  | S4         | RoheenG    | `feat/H6-S6-cleanup`             | Done      |
+| L1  | —    | Real Privacy Policy + support email (launch)               | S5         | RoheenG    | —                                | Done      |
+| BR1 | FE   | Brand: Studdle app icon (light/dark) + splash              | —          | RoheenG    | `feat/brand-icon-splash`         | Done      |
+| R2  | Both | Beta setup: app id, EAS profiles, production Supabase plan | —          | RoheenG    | `chore/release-setup`            | Done      |
+| R3  | Both | App Review demo account (isolated review school)           | R2         | RoheenG    | —                                | Todo      |
+| R4  | —    | Store listing: copy EN/FR, screenshots, privacy answers    | R2         | RoheenG    | `chore/store-listing`            | In review |
+| M1  | FE   | Map pins: friends' photos (others: icon)                   | H5         | RoheenG    | `feat/map-pin-photos`            | Done      |
 
 **Split (vertical slices = fewer conflicts):**
 
@@ -529,6 +531,13 @@ until after the beta. IDs were M1–M8 (clashed with M1 map pins).
   (school timezone; "Just me" sessions count, they're yours). Free users see one card pointing to
   Studdle+. Server: `get_my_deep_stats()`, `set_weekly_goal()`, `study_goals`. Tests: `18_deep_stats`,
   `__tests__/deep-stats-test.ts`.
+
+- **R4 store listing (RoheenG, `chore/store-listing`):** [docs/STORE_LISTING.md](docs/STORE_LISTING.md) has
+  the App Store + Play text in EN + FR (limits checked by `__tests__/store-listing-test.ts`), the
+  screenshot capture list, the Apple App Privacy + Google Data safety answers and the review-account
+  plan (**R3**). Images: `python3 scripts/make-store-screenshots.py` (framed 1320×2868 + 1080×1920
+  screenshots, EN + FR, from `assets/store/raw/`; Play feature graphic 1024×500, committed). Demo data
+  for the captures: `npm run db:store-demo -- you@uottawa.ca` (local DB only).
 
 ## Before launch (legal)
 
