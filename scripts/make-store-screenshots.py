@@ -163,7 +163,7 @@ def feature_graphic(lang: str, colors) -> Image.Image:
     x = 90 + mark.width + 60
     name = font("800ExtraBold", 120)
     draw.text((x, 120), "Studdle", font=name, fill=colors["text"])
-    tagline = {"en": "See who's locked in.\nStudy together.", "fr": "Vois qui étudie sur le campus.\nVa les rejoindre."}[lang]
+    tagline = {"en": "See who's locked in.\nStudy together.", "fr": "Vois qui étudie sur le campus.\nVa rejoindre ta gang."}[lang]
     # Largest size (46 px max) at which every tagline line fits before the right margin.
     lines = tagline.split("\n")
     size = 46

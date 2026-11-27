@@ -11,7 +11,7 @@
       },
       "sub": {
         "en": "Friends and classmates on the campus map",
-        "fr": "Tes amis et tes camarades, sur la carte du campus"
+        "fr": "Ta gang et le monde de tes cours, sur la carte du campus"
       }
     },
     {
@@ -24,7 +24,7 @@
       },
       "sub": {
         "en": "Join a friend at their building and floor",
-        "fr": "Va rejoindre un ami là où il étudie"
+        "fr": "Va rejoindre ta gang là où elle étudie"
       }
     },
     {
@@ -33,7 +33,7 @@
       "bg": "pink",
       "headline": {
         "en": "Your photo, friends only",
-        "fr": "Ta vraie photo? Juste pour tes amis"
+        "fr": "Ta vraie photo? Juste pour ta gang"
       },
       "sub": {
         "en": "Everyone else sees your icon",
@@ -50,7 +50,7 @@
       },
       "sub": {
         "en": "Streaks, weekly goals and stats",
-        "fr": "Séries, objectif de la semaine et statistiques"
+        "fr": "Séries, objectif de la semaine et stats"
       }
     },
     {
@@ -59,7 +59,7 @@
       "bg": "sky",
       "headline": {
         "en": "Find your classmates",
-        "fr": "Repère tes camarades de cours"
+        "fr": "Trouve le monde de tes cours"
       },
       "sub": {
         "en": "See who shares your courses",
