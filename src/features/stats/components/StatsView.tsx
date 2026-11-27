@@ -17,10 +17,10 @@ export function StatsView({ stats }: { stats: LockInStats }) {
   return (
     <View style={styles.wrapper}>
       <View style={styles.streak} accessible>
-        <AppText variant="hero">{t('stats.streakValue', { count: stats.currentStreakDays })}</AppText>
+        <AppText variant="hero">{t('stats.streakValue', { count: stats.currentStreakWeeks })}</AppText>
         <AppText variant="subtitle">{t('stats.currentStreak')}</AppText>
         <AppText variant="caption" tone="muted">
-          {t('stats.bestStreak', { count: stats.longestStreakDays })}
+          {t('stats.bestStreak', { count: stats.longestStreakWeeks })}
         </AppText>
       </View>
       <View style={styles.tiles}>

@@ -824,60 +824,6 @@ export type Database = {
           },
         ];
       };
-      streak_freezes: {
-        Row: {
-          created_at: string;
-          day: string;
-          user_id: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          created_at?: string;
-          day: string;
-          user_id: string;
-        };
-        Update: {
-          created_at?: string;
-          day?: string;
-          user_id?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: 'streak_freezes_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'profiles';
-            referencedColumns: ['id'];
-          },
-        ];
-      };
-      study_goals: {
-        Row: {
-          updated_at: string;
-          user_id: string;
-          weekly_minutes: number;
-        };
-        ComputedFields: never;
-        Insert: {
-          updated_at?: string;
-          user_id: string;
-          weekly_minutes: number;
-        };
-        Update: {
-          updated_at?: string;
-          user_id?: string;
-          weekly_minutes?: number;
-        };
-        Relationships: [
-          {
-            foreignKeyName: 'study_goals_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: true;
-            referencedRelation: 'profiles';
-            referencedColumns: ['id'];
-          },
-        ];
-      };
       user_courses: {
         Row: {
           course_id: string;
@@ -905,6 +851,63 @@ export type Database = {
           },
           {
             foreignKeyName: 'user_courses_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      week_freezes: {
+        Row: {
+          created_at: string;
+          user_id: string;
+          week_start: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          user_id: string;
+          week_start: string;
+        };
+        Update: {
+          created_at?: string;
+          user_id?: string;
+          week_start?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'week_freezes_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      weekly_goals: {
+        Row: {
+          created_at: string;
+          minutes: number | null;
+          user_id: string;
+          week_start: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          minutes?: number | null;
+          user_id: string;
+          week_start: string;
+        };
+        Update: {
+          created_at?: string;
+          minutes?: number | null;
+          user_id?: string;
+          week_start?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'weekly_goals_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
@@ -993,6 +996,7 @@ export type Database = {
       close_expired_lock_ins: { Args: Record<PropertyKey, never>; Returns: undefined };
       complete_onboarding: { Args: Record<PropertyKey, never>; Returns: undefined };
       current_school_id: { Args: Record<PropertyKey, never>; Returns: string };
+      current_week_start: { Args: { p_uid: string }; Returns: string };
       email_sha256: { Args: { p_email: string }; Returns: string };
       end_lock_in: {
         Args: Record<PropertyKey, never>;
@@ -1016,7 +1020,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
-      freeze_yesterday: { Args: Record<PropertyKey, never>; Returns: string };
+      freeze_last_week: { Args: Record<PropertyKey, never>; Returns: string };
       friendship_state: { Args: { p_other: string; p_viewer: string }; Returns: string };
       get_blocked_users: {
         Args: Record<PropertyKey, never>;
@@ -1102,9 +1106,9 @@ export type Database = {
       get_my_stats: {
         Args: Record<PropertyKey, never>;
         Returns: {
-          current_streak_days: number;
+          current_streak_weeks: number;
           last_7_days_minutes: number[];
-          longest_streak_days: number;
+          longest_streak_weeks: number;
           member_since: string;
           sessions_count: number;
           today: string;
@@ -1112,15 +1116,7 @@ export type Database = {
           week_minutes: number;
         }[];
       };
-      get_my_streak_freezes: {
-        Args: Record<PropertyKey, never>;
-        Returns: {
-          can_freeze_yesterday: boolean;
-          is_plus: boolean;
-          left_this_month: number;
-          used_this_month: number;
-        }[];
-      };
+      get_my_week_goal: { Args: Record<PropertyKey, never>; Returns: Json };
       get_user_profile: {
         Args: { p_user_id: string };
         Returns: {
@@ -1138,9 +1134,9 @@ export type Database = {
       get_user_stats: {
         Args: { p_user_id: string };
         Returns: {
-          current_streak_days: number;
+          current_streak_weeks: number;
           last_7_days_minutes: number[];
-          longest_streak_days: number;
+          longest_streak_weeks: number;
           member_since: string;
           sessions_count: number;
           today: string;
@@ -1148,12 +1144,13 @@ export type Database = {
           week_minutes: number;
         }[];
       };
+      goal_for_week: { Args: { p_uid: string; p_week: string }; Returns: number };
       has_plus: { Args: { p_uid: string }; Returns: boolean };
       is_active_user: { Args: { uid: string }; Returns: boolean };
       is_blocked_either_way: { Args: { a: string; b: string }; Returns: boolean };
       is_enrolled: { Args: { course: string; uid: string }; Returns: boolean };
       is_ghost: { Args: { p_uid: string }; Returns: boolean };
-      is_streak_day: { Args: { p_day: string; p_tz: string; p_uid: string }; Returns: boolean };
+      minutes_in_week: { Args: { p_uid: string; p_week: string }; Returns: number };
       name_text_allowed: { Args: { p_text: string }; Returns: boolean };
       photo_owner: { Args: { p_name: string }; Returns: string };
       plus_event_user: { Args: { p_id: string }; Returns: string };
@@ -1221,6 +1218,7 @@ export type Database = {
         };
       };
       school_for_email: { Args: { p_email: string }; Returns: string };
+      school_tz: { Args: { p_uid: string }; Returns: string };
       search_people: {
         Args: { p_query: string };
         Returns: {
@@ -1274,7 +1272,7 @@ export type Database = {
         Args: { p_body_en: string; p_body_fr: string; p_data: Json; p_kind: string; p_user: string };
         Returns: undefined;
       };
-      set_weekly_goal: { Args: { p_minutes: number }; Returns: undefined };
+      set_weekly_goal: { Args: { p_minutes: number }; Returns: string };
       shares_photo_with_friends: { Args: { p_uid: string }; Returns: boolean };
       shows_in_search: { Args: { p_uid: string }; Returns: boolean };
       start_lock_in: {
@@ -1306,7 +1304,6 @@ export type Database = {
           isSetofReturn: false;
         };
       };
-      streak_freezes_per_month: { Args: Record<PropertyKey, never>; Returns: number };
       submit_date_of_birth: { Args: { p_accept_terms: boolean; p_date_of_birth: string }; Returns: string };
       submit_report: {
         Args: {
@@ -1319,6 +1316,15 @@ export type Database = {
       };
       unregister_push_token: { Args: { p_token: string }; Returns: undefined };
       visible_photo_path: { Args: { p_owner: string }; Returns: string };
+      week_counts: { Args: { p_uid: string; p_week: string }; Returns: boolean };
+      week_freezes_per_month: { Args: Record<PropertyKey, never>; Returns: number };
+      weekly_streak: {
+        Args: { p_uid: string };
+        Returns: {
+          current_weeks: number;
+          longest_weeks: number;
+        }[];
+      };
     };
     Enums: {
       classes_visibility: 'everyone' | 'friends';

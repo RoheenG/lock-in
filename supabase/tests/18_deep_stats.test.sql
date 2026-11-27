@@ -24,12 +24,9 @@ select pg_temp.past(2, 14, 60, 'CSI2110');
 select pg_temp.past(40, 9, 45, null);                -- a month or two ago, no course
 select pg_temp.past(500, 9, 120, 'CSI2110');         -- older than 12 months: not in `months`
 
--- free: no deeper stats, no goal ----------------------------------------------------------
+-- free: no deeper stats (the weekly goal itself is free since SP9) ------------------------
 select tests.as_user('ana');
 select throws_ok($$ select public.get_my_deep_stats() $$, '42501', 'not_plus', 'free users get no deeper stats');
-select throws_ok($$ select public.set_weekly_goal(600) $$, '42501', 'not_plus', 'free users cannot set a goal');
-select throws_ok($$ insert into public.study_goals (user_id, weekly_minutes) values (auth.uid(), 600) $$,
-  '42501', null, 'nobody writes goals directly');
 set local role anon;
 select throws_ok($$ select public.get_my_deep_stats() $$, '42501', null, 'signed out: nothing');
 select tests.as_service();
@@ -54,18 +51,16 @@ select ok((select j -> 'buildings' -> 0 ? 'name_fr' from d), 'buildings carry th
 select ok((select (j ->> 'week_minutes')::int >= 30 from d), 'this week includes today''s session');
 select is((select j -> 'weekly_goal_minutes' from d), 'null'::jsonb, 'no goal yet');
 
--- weekly goal -----------------------------------------------------------------------------------
+-- weekly goal (rules in 20_weekly_goal_streak) ------------------------------------------------
 select lives_ok($$ select public.set_weekly_goal(600) $$, 'set a 10 h goal');
-select is((select (public.get_my_deep_stats() ->> 'weekly_goal_minutes')::int), 600, 'goal is returned');
-select throws_ok($$ select public.set_weekly_goal(30) $$, '23514', null, 'goal must be at least 1 h');
-select throws_ok($$ select public.set_weekly_goal(5000) $$, '23514', null, 'goal at most 80 h');
-select lives_ok($$ select public.set_weekly_goal(null) $$, 'clear the goal');
+select is((select (public.get_my_deep_stats() ->> 'weekly_goal_minutes')::int), 600, 'this week''s goal is returned');
+select lives_ok($$ select public.set_weekly_goal(null) $$, 'clear the goal (within the first hour: right away)');
 select is((select public.get_my_deep_stats() -> 'weekly_goal_minutes'), 'null'::jsonb, 'goal cleared');
 select public.set_weekly_goal(900);
 
 -- only ever your own ----------------------------------------------------------------------------
 select tests.as_user('bob');
-select is((select count(*)::int from public.study_goals), 0, 'a friend cannot read my goal');
+select is((select count(*)::int from public.weekly_goals), 0, 'a friend cannot read my goal');
 select throws_ok($$ select public.get_my_deep_stats() $$, '42501', 'not_plus', 'bob (free) gets nothing, and never ana''s');
 select tests.as_service();
 insert into public.plus_entitlements (user_id, expires_at) values (tests.uid('bob'), now() + interval '30 days');
@@ -79,7 +74,7 @@ select tests.as_user('ana');
 select throws_ok($$ select public.get_my_deep_stats() $$, '42501', 'not_plus', 'Plus ended: deeper stats hidden again');
 select tests.as_service();
 delete from auth.users where id = tests.uid('ana');
-select is((select count(*)::int from public.study_goals where user_id not in (select id from public.profiles)), 0,
+select is((select count(*)::int from public.weekly_goals where user_id not in (select id from public.profiles)), 0,
   'deleting the account removes the goal');
 
 select * from finish();

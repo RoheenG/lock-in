@@ -125,7 +125,7 @@ DOB rules, column protection, Storage folder policies, account deletion incl. ph
 ### B4 — Stats + streak (BE)
 
 - `get_my_stats()` / `get_user_stats(user_id)` (only if `can_see_user`): total hours, current
-  daily streak and longest streak (days in the school timezone with ≥ 1 session; a session counts
+  daily streak (**replaced by the weekly goal streak, SP9, 2026-11-27**) and longest streak (days in the school timezone with ≥ 1 session; a session counts
   `least(coalesce(ended_at, now()), expires_at) - started_at`), hours this week (Mon–Sun),
   last 7 days per-day minutes, member since.
 - **Built** (`20261118000200_stats.sql`): `get_user_stats(user_id)` / `get_my_stats()`. A day
@@ -485,17 +485,35 @@ hidden. Plus is switched on once students keep coming back (then: RevenueCat + s
 switch in a migration). Price when it comes: CAD 2.99 / mo or 19.99 / yr, 7-day trial. SP3–SP6 wait
 until after the beta. IDs were M1–M8 (clashed with M1 map pins).
 
-| ID  | Feature                                                                                                                 | Status                            |
-| --- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| SP1 | Deeper stats (full history, charts, time per course, weekly goal)                                                       | Done (free in beta)               |
-| SP2 | Streak freezes                                                                                                          | Done (free in beta)               |
-| SP3 | Study methods guide + focus tools (Pomodoro, 52/17, Flowtime, active recall, Feynman, spaced repetition, time blocking) | After the beta                    |
-| SP4 | Icon packs, profile color, Plus badge                                                                                   | After the beta                    |
-| SP5 | Study groups                                                                                                            | After the beta                    |
-| SP6 | Quiet spot finder (uOttawa spots + student-added spots, live busyness as counts only)                                   | After the beta                    |
-| SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                  | Built, hidden in beta             |
-| SP8 | Terms/Privacy subscription section + store setup                                                                        | Text done; store setup after beta |
+| ID  | Feature                                                                                                                    | Status                            |
+| --- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| SP1 | Deeper stats (full history, charts, time per course, weekly goal)                                                          | Done (free in beta)               |
+| SP2 | Streak freezes (now per week, see SP9)                                                                                     | Done (free in beta)               |
+| SP3 | Study methods guide + focus tools (Pomodoro, 52/17, Flowtime, active recall, Feynman, spaced repetition, time blocking)    | After the beta                    |
+| SP4 | Icon packs, profile color, Plus badge                                                                                      | After the beta                    |
+| SP5 | Study groups                                                                                                               | After the beta                    |
+| SP6 | Quiet spot finder (uOttawa spots + student-added spots, live busyness as counts only)                                      | After the beta                    |
+| SP7 | Purchase page + billing (RevenueCat, in-app purchases, trial, restore)                                                     | Built, hidden in beta             |
+| SP8 | Terms/Privacy subscription section + store setup                                                                           | Text done; store setup after beta |
+| SP9 | **Weekly goal streak** (Younes-SEG): your own weekly goal, the streak counts weeks you reach it; replaces the daily streak | In review (Younes-SEG)            |
 
+- **SP9 weekly goal streak (Younes-SEG, `feat/SP9-weekly-goal-streak`, agreed with RoheenG 2026-11-27):**
+  the **daily streak is replaced by a weekly one**. You set your own goal (1–80 h; app: 2–30 h) and split
+  it however you like; every week you reach it, the streak goes up; miss it (or have no goal) and it ends.
+  **Free for everyone** (goal, progress bar, streak); only freezes stay Studdle+. Rules (server, migration
+  `weekly_goal_streak`): weeks are Monday → Sunday (school timezone, B4 minute rules); a goal change
+  starts **next Monday** (no lowering it Sunday night), except a fresh start (no goal this week or last)
+  or fixing a goal set < 1 h ago; current streak = counting weeks ending this week or last week; friends
+  see only the streak (in weeks), never the goal or hours. **Freezes are now per week:** during this week
+  a Plus member can freeze **last week** if it had a goal they missed and the week before counted;
+  1 per month. Replaces SP2's daily freezes (`streak_freezes`, `freeze_yesterday`, `get_my_streak_freezes`
+  dropped) and SP1's `study_goals` (goals carried over). Server: `weekly_goals`, `week_freezes`,
+  `set_weekly_goal()` (returns the Monday it starts), `get_my_week_goal()`, `freeze_last_week()`;
+  `get_user_stats` / `get_my_stats` now return `current_streak_weeks` / `longest_streak_weeks`. App: Stats →
+  goal card (progress, time + days left, "From Monday: …") above the deeper stats; streak card says
+  "week streak". Tests: `20_weekly_goal_streak`, `17_week_freezes`, updated `03`, `18`, `19`.
+  **RoheenG:** `docs/STORE_LISTING.md` still says "daily streaks" (your open PR #94 touches that file, so I
+  left it): please change it to the weekly streak.
 - **SP7 server side (RoheenG, `feat/SP7-plus-server`):** `plus_entitlements` (owner reads, nobody
   writes but the server), `has_plus(uid)` (the check every Plus feature uses), `get_my_plus()` for the
   app, `plus_events` (each RevenueCat event applied once; late events ignored), and the Edge Function

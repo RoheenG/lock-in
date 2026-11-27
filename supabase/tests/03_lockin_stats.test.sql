@@ -78,16 +78,15 @@ create function pg_temp.past(k int, m int) returns void language sql as $$
 select pg_temp.past(1, 60), pg_temp.past(2, 60), pg_temp.past(3, 60), pg_temp.past(4, 3);
 select pg_temp.past(k, 20) from generate_series(6, 10) k;
 select tests.as_user('ana');
-select results_eq($$ select total_minutes, sessions_count, current_streak_days, longest_streak_days, last_7_days_minutes from public.get_my_stats() $$,
-  $$ values (283, 9, 3, 5, array[20, 0, 3, 60, 60, 60, 0]) $$,
-  'stats: totals, streak alive via yesterday, a 3-min day does not count, 7-day bars');
+select results_eq($$ select total_minutes, sessions_count, current_streak_weeks, longest_streak_weeks, last_7_days_minutes from public.get_my_stats() $$,
+  $$ values (283, 9, 0, 0, array[20, 0, 3, 60, 60, 60, 0]) $$,
+  'stats: totals, no weekly goal = no streak (SP9, see 20_weekly_goal_streak), 7-day bars');
 select is((select today from public.get_my_stats()), (now() at time zone 'America/Toronto')::date, 'stats report today in the school timezone');
 select tests.as_service();
 insert into public.lock_in_sessions (user_id, building_id, floor, visibility, planned_minutes, started_at, expires_at)
   values (tests.uid('ana'), pg_temp.mrt(), '1', 'friends', 60, now() - interval '10 minutes', now() + interval '50 minutes');
 select tests.as_user('ana');
-select results_eq($$ select current_streak_days, last_7_days_minutes[7] from public.get_my_stats() $$,
-  $$ values (4, 10) $$, 'a running 10-min session counts today and extends the streak');
+select is((select last_7_days_minutes[7] from public.get_my_stats()), 10, 'a running 10-min session counts today');
 select tests.as_user('fri');
 -- S2: stats are friends-only (see 11_privacy_settings for the toggle)
 select throws_ok($$ select * from public.get_user_stats(tests.uid('ana')) $$, 'not_allowed',
