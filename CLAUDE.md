@@ -204,6 +204,8 @@ npm run db:types       # regenerate src/types/database.ts from the local DB
 npm test               # app unit tests (jest-expo, __tests__/*-test.ts): hard rules, helpers, EN/FR parity
 npm run legal:export   # regenerate legal/ (EN + FR .md, legal/site/ web pages) from en/fr.json (legalDocs)
 npm run db:dev-accounts # fake classmates for local testing (supabase/dev-accounts.sql; NOT in seed.sql — CI tests need an empty DB)
+npm run db:store-demo -- you@uottawa.ca  # store screenshot data around your LOCAL account (supabase/store-demo.sql)
+python3 scripts/make-store-screenshots.py  # store screenshots (assets/store/raw → out) + Play feature graphic; docs/STORE_LISTING.md
 ```
 
 ## How to work

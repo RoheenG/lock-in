@@ -52,3 +52,7 @@ supabase/.temp
 # personal Claude Code notes (not shared)
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Store screenshots: raw phone captures (may contain your photo) and generated images
+assets/store/raw/
+assets/store/out/

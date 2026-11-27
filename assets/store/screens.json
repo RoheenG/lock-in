@@ -1,0 +1,40 @@
+{
+  "_comment": "Store screenshots (scripts/make-store-screenshots.py). raw = file in assets/store/raw/<lang>/ (falls back to raw/en/). bg = a colour name from the LIGHT palette in src/theme/tokens.ts.",
+  "screens": [
+    {
+      "id": "01-map",
+      "raw": "01-map.png",
+      "bg": "lavender",
+      "headline": { "en": "See who's locked in", "fr": "Vois qui fait Lock In" },
+      "sub": { "en": "Friends and classmates on the campus map", "fr": "Tes amis et camarades sur la carte du campus" }
+    },
+    {
+      "id": "02-together",
+      "raw": "02-together.png",
+      "bg": "peach",
+      "headline": { "en": "Study together, not alone", "fr": "Étudiez ensemble, pas seuls" },
+      "sub": { "en": "Join a friend at their building and floor", "fr": "Rejoins un ami à son pavillon et à son étage" }
+    },
+    {
+      "id": "03-photo",
+      "raw": "03-photo.png",
+      "bg": "pink",
+      "headline": { "en": "Your photo, friends only", "fr": "Ta photo, pour tes amis seulement" },
+      "sub": { "en": "Everyone else sees your icon", "fr": "Les autres voient ton icône" }
+    },
+    {
+      "id": "04-streak",
+      "raw": "04-streak.png",
+      "bg": "mint",
+      "headline": { "en": "Build your streak", "fr": "Bâtis ta série" },
+      "sub": { "en": "Streaks, weekly goals and stats", "fr": "Séries, objectifs de la semaine et stats" }
+    },
+    {
+      "id": "05-classmates",
+      "raw": "05-classmates.png",
+      "bg": "sky",
+      "headline": { "en": "Find your classmates", "fr": "Trouve tes camarades" },
+      "sub": { "en": "See who shares your courses", "fr": "Vois qui suit les mêmes cours que toi" }
+    }
+  ]
+}
