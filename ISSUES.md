@@ -512,8 +512,9 @@ until after the beta. IDs were M1–M8 (clashed with M1 map pins).
   `get_user_stats` / `get_my_stats` now return `current_streak_weeks` / `longest_streak_weeks`. App: Stats →
   goal card (progress, time + days left, "From Monday: …") above the deeper stats; streak card says
   "week streak". Tests: `20_weekly_goal_streak`, `17_week_freezes`, updated `03`, `18`, `19`.
-  **RoheenG:** `docs/STORE_LISTING.md` still says "daily streaks" (your open PR #94 touches that file, so I
-  left it): please change it to the weekly streak.
+  ~~**RoheenG:** `docs/STORE_LISTING.md` still says "daily streaks"~~ ✅ done (`chore/store-listing-weekly`):
+  descriptions, screenshot 4 ("Hit your weekly goal" / "Atteins ton objectif de la semaine"), capture
+  list, and `store-demo.sql` (6-week streak, this week's goal always in progress).
 - **SP7 server side (RoheenG, `feat/SP7-plus-server`):** `plus_entitlements` (owner reads, nobody
   writes but the server), `has_plus(uid)` (the check every Plus feature uses), `get_my_plus()` for the
   app, `plus_events` (each RevenueCat event applied once; late events ignored), and the Edge Function
