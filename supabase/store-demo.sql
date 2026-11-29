@@ -9,7 +9,7 @@
 --
 -- What it does: 6 more students; you take SEG 3102, CSI 2110, MAT 1341; friends with Ana, Bob,
 -- Maya and Leo (Zoe sent you a request); 9 people locked in right now across 7 buildings (3 at
--- Morisset); your last 40 days of lock-ins and a 10 h weekly goal (a weekly streak).
+-- Morisset); ~7 weeks of lock-ins and a 10 h weekly goal: a 6-week streak, this week in progress.
 -- It ENDS your open session and REPLACES your past lock-ins (local test data only).
 
 select set_config('demo.me', :'me_email', false);
@@ -106,11 +106,18 @@ begin
     from public.buildings b where b.short_name = r.building;
   end loop;
 
-  -- Your history: 40 days of lock-ins ending yesterday (~13 h a week) + 45 min today ------------
+  -- Your history: 48 days of lock-ins ending yesterday + 45 min today ----------------------------
+  -- Past weeks: ~13 h each (the 10 h goal is reached → a multi-week streak). THIS week is kept
+  -- under the goal on purpose (≤ 6 × 89 min + 45 min < 10 h), so the goal card shows "in progress".
   delete from public.lock_in_sessions where user_id = v_me;
-  for k in 1..40 loop
+  for k in 1..48 loop
     insert into public.lock_in_sessions (user_id, building_id, floor, visibility, course_id, planned_minutes, started_at, expires_at, ended_at)
-    select v_me, b.id, '2', 'friends', c.id, 240, st, st + interval '4 hours', st + make_interval(mins => 60 + (k * 37) % 120)
+    select v_me, b.id, '2', 'friends', c.id, 240, st, st + interval '4 hours',
+           st + make_interval(mins => case
+             when (now() at time zone 'America/Toronto')::date - k >= date_trunc('week', now() at time zone 'America/Toronto')::date
+             then 50 + (k * 13) % 40     -- this week: 50–89 min a day
+             else 60 + (k * 37) % 120    -- past weeks: 60–179 min a day
+           end)
     from (select (((now() at time zone 'America/Toronto')::date - k) + make_time(10 + (k * 5) % 9, 0, 0))
                  at time zone 'America/Toronto' as st) x,
          public.buildings b, public.courses c
@@ -121,7 +128,7 @@ begin
   select v_me, id, '3', 'friends', 60, now() - interval '3 hours', now() - interval '2 hours', now() - interval '2 hours 15 minutes'
   from public.buildings where short_name = 'MRT';
 
-  -- Weekly goal (10 h) since 6 weeks ago → a ~5-week streak (SP9) ----------------------------
+  -- Weekly goal (10 h) since 6 weeks ago → a 6-week streak, this week in progress (SP9) --------
   delete from public.weekly_goals where user_id = v_me;
   insert into public.weekly_goals (user_id, week_start, minutes, created_at)
   values (v_me, date_trunc('week', now() at time zone 'America/Toronto')::date - 42, 600, now() - interval '42 days');

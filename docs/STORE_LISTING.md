@@ -74,7 +74,7 @@ WHAT YOU CAN DO
 • See who's locked in: a cute campus map with your friends and classmates.
 • Study together: invite friends, or ask to join someone's session.
 • Find your classmates: see who takes the same courses as you.
-• Build your streak: daily streaks, a weekly goal, time per course and your best study hours.
+• Hit your weekly goal: set a weekly study goal and keep your streak going week after week. You also see your time per course and your best study hours.
 • Make it yours: pick a public icon, and add a real photo that only your friends see.
 
 PRIVACY FIRST
@@ -150,7 +150,7 @@ CE QUE TU PEUX FAIRE
 • Qui étudie en ce moment : une petite carte du campus avec ta gang et le monde de tes cours.
 • Étudier en groupe : invite du monde à te rejoindre, ou demande à te joindre à une session.
 • Le monde de tes cours : vois qui suit les mêmes cours que toi.
-• Ta série : jour après jour, avec un objectif pour la semaine, ton temps par cours et tes heures les plus productives.
+• Ton objectif de la semaine : fixe-toi un nombre d'heures d'étude par semaine et garde ta série en vie, semaine après semaine. Tu vois aussi ton temps par cours et tes heures les plus productives.
 • Ton profil : une icône que tout le monde voit, et une vraie photo que juste ta gang peut voir.
 
 TA VIE PRIVÉE, ON Y TIENT
@@ -202,7 +202,8 @@ gitignored (they can contain your own photo); the feature graphics are committed
    photo** (yours, or someone who agreed to be in the store).
 3. Load the demo data: `npm run db:dev-accounts`, then `npm run db:store-demo -- your@uottawa.ca`.
    This makes 9 people locked in across 7 buildings (3 at Morisset), you friends with Ana, Bob, Maya and
-   Leo, a pending request from Zoé, your 13-day streak and a 10 h weekly goal. Re-run it right before
+   Leo, a pending request from Zoé, a 10 h weekly goal with a **6-week streak**, and this week's goal
+   **in progress** (always under 10 h, whatever the day). Re-run it right before
    capturing (sessions are "started X minutes ago").
 4. Phone settings: Light appearance, 100% battery or charging, a clean time like 9:41 if your phone
    allows it, Do Not Disturb on (no notification banners).
@@ -211,13 +212,13 @@ gitignored (they can contain your own photo); the feature graphics are committed
    and capture the same 5 into `assets/store/raw/fr/` (any you skip fall back to the English one).
 6. `python3 scripts/make-store-screenshots.py`, look at `assets/store/out/`, upload.
 
-| File                | Screen to capture                                                                                        | Headline                  | Titre FR                           |
-| ------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------- | ---------------------------------- |
-| `01-map.png`        | **Map tab**, zoomed so Morisset (3 faces incl. a friend's photo if you have one) + 4–5 other pins show   | See who's locked in       | Vois qui étudie en ce moment       |
-| `02-together.png`   | **Map → tap Morisset**: the sheet with Maya, Ana, Dee and "Ask to join"                                  | Study together, not alone | À plusieurs, c'est plus motivant   |
-| `03-photo.png`      | **Me → Edit profile**, top: your icon and your photo side by side, "Show my private photo to friends" on | Your photo, friends only  | Ta vraie photo? Juste pour ta gang |
-| `04-streak.png`     | **Me → Stats**: 13-day streak, the 7-day chart, scroll a little so the weekly goal card shows            | Build your streak         | Garde ta série en vie              |
-| `05-classmates.png` | **Friends → search "Noor"** (or open Noor's profile): a classmate who shares CSI 2110                    | Find your classmates      | Trouve le monde de tes cours       |
+| File                | Screen to capture                                                                                                                                                        | Headline                  | Titre FR                           |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- | ---------------------------------- |
+| `01-map.png`        | **Map tab**, zoomed so Morisset (3 faces incl. a friend's photo if you have one) + 4–5 other pins show                                                                   | See who's locked in       | Vois qui étudie en ce moment       |
+| `02-together.png`   | **Map → tap Morisset**: the sheet with Maya, Ana, Dee and "Ask to join"                                                                                                  | Study together, not alone | À plusieurs, c'est plus motivant   |
+| `03-photo.png`      | **Me → Edit profile**, top: your icon and your photo side by side, "Show my private photo to friends" on                                                                 | Your photo, friends only  | Ta vraie photo? Juste pour ta gang |
+| `04-streak.png`     | **Me → Stats**: the streak card ("6 week streak 🔥") and, just below, the weekly goal card in progress (e.g. "3 h 20 to go · 4 days left"); scroll so both are on screen | Hit your weekly goal      | Atteins ton objectif de la semaine |
+| `05-classmates.png` | **Friends → search "Noor"** (or open Noor's profile): a classmate who shares CSI 2110                                                                                    | Find your classmates      | Trouve le monde de tes cours       |
 
 Tips: iPhone screenshots are 1320 × 2868 on a Pro Max (other sizes are fine, the frame scales them);
 crop nothing. Android captures work too. Don't show real students' names or photos without their OK.
