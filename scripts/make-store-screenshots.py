@@ -163,10 +163,15 @@ def feature_graphic(lang: str, colors) -> Image.Image:
     x = 90 + mark.width + 60
     name = font("800ExtraBold", 120)
     draw.text((x, 120), "Studdle", font=name, fill=colors["text"])
-    tagline = {"en": "See who's locked in.\nStudy together.", "fr": "Vois qui fait Lock In.\nÉtudiez ensemble."}[lang]
-    tag = font("700Bold", 46)
-    for i, line in enumerate(tagline.split("\n")):
-        draw.text((x + 6, 270 + i * 58), line, font=tag, fill=colors["primary"])
+    tagline = {"en": "See who's locked in.\nStudy together.", "fr": "Vois qui étudie sur le campus.\nVa rejoindre ta gang."}[lang]
+    # Largest size (46 px max) at which every tagline line fits before the right margin.
+    lines = tagline.split("\n")
+    size = 46
+    while size > 28 and max(draw.textlength(l, font=font("700Bold", size)) for l in lines) > w - x - 50:
+        size -= 2
+    tag = font("700Bold", size)
+    for i, line in enumerate(lines):
+        draw.text((x + 6, 270 + i * round(size * 1.26)), line, font=tag, fill=colors["primary"])
     return canvas.convert("RGB")
 
 

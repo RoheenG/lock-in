@@ -102,70 +102,76 @@ Welcome to the Studdle beta! Lock in, see who's studying on campus, and build yo
 
 ## Français
 
+Écrit en français d'ici (ton étudiant, Québec / Ontario), pas traduit de l'anglais. **Inclusif** : on
+reformule de façon neutre (« ta gang », « le monde de tes cours », « quelqu'un », « les personnes »)
+plutôt que d'écrire au masculin ou d'utiliser le point médian. « Lock In » reste le nom du bouton.
+
 #### Nom de l'app (max 30)
 
 ```text
-Studdle : étudier entre amis
+Studdle : étudie avec ta gang
 ```
 
 #### Sous-titre, Apple (max 30)
 
 ```text
-Qui étudie sur le campus?
+Vois qui étudie sur le campus
 ```
 
 #### Description courte, Google Play (max 80)
 
 ```text
-Vois où tes amis et camarades étudient au campus, et étudiez ensemble.
+Vois où ta gang étudie sur le campus et va la rejoindre.
 ```
 
 #### Texte promotionnel, Apple (max 170)
 
 ```text
-Touche Lock In, choisis ton pavillon et ton étage, et vois quels amis et camarades étudient près de toi. Gratuit pour tous pendant la bêta.
+Appuie sur Lock In, choisis ton pavillon et ton étage, et vois qui de ta gang étudie pas loin. C'est gratuit pour tout le monde pendant la bêta.
 ```
 
 #### Mots-clés, Apple (max 100)
 
+Les mots du nom (« Studdle », « étudie », « gang ») sont déjà indexés.
+
 ```text
-campus,camarades,université,bibliothèque,concentration,série,groupe d'étude,étudiant,examen
+campus,université,bibli,bibliothèque,étude,révision,examens,groupe d'étude,concentration,motivation
 ```
 
 #### Description (max 4000)
 
 ```text
-Studdle te montre qui étudie sur le campus en ce moment, pour que tu n'étudies plus jamais seul.
+Étudier dans son coin, c'est plate. Avec Studdle, tu vois qui de ta gang est en train d'étudier sur le campus, et où.
 
-Touche Lock In, choisis ton pavillon et ton étage, et tes amis voient où tu es. Tes camarades de cours peuvent aussi te trouver, si tu le veux. Un ami est à la bibliothèque? Demande à le rejoindre et étudiez ensemble.
+Appuie sur Lock In, choisis ton pavillon et ton étage, et ta gang sait où te trouver. Le monde de tes cours aussi, si tu veux. Quelqu'un est déjà à la bibli? Demande à te joindre en un clic.
 
 CE QUE TU PEUX FAIRE
-• Lock In : partage le pavillon et l'étage où tu étudies. La session se termine quand tu arrêtes, ou toute seule après 4 heures au maximum.
-• Vois qui fait Lock In : une jolie carte du campus avec tes amis et camarades.
-• Étudiez ensemble : invite tes amis ou demande à rejoindre la session de quelqu'un.
-• Trouve tes camarades : vois qui suit les mêmes cours que toi.
-• Bâtis ta série : séries quotidiennes, objectif de la semaine, temps par cours et tes meilleures heures d'étude.
-• À ton image : choisis une icône publique et ajoute une vraie photo que seuls tes amis voient.
+• Lock In : indique où tu étudies (pavillon et étage). Ta session s'arrête quand tu veux, ou toute seule après 4 heures max.
+• Qui étudie en ce moment : une petite carte du campus avec ta gang et le monde de tes cours.
+• Étudier en groupe : invite du monde à te rejoindre, ou demande à te joindre à une session.
+• Le monde de tes cours : vois qui suit les mêmes cours que toi.
+• Ta série : jour après jour, avec un objectif pour la semaine, ton temps par cours et tes heures les plus productives.
+• Ton profil : une icône que tout le monde voit, et une vraie photo que juste ta gang peut voir.
 
-LA CONFIDENTIALITÉ D'ABORD
-• Jamais de GPS. Tu choisis toi-même le pavillon et l'étage.
-• Ta photo est pour tes amis seulement. Les autres voient ton icône.
-• Le mode fantôme te cache de tout le monde, quand tu veux.
-• Tu choisis qui voit chaque session : toi seulement, tes amis, ou tes amis et camarades.
-• Bloquer et signaler, c'est toujours à un geste près.
+TA VIE PRIVÉE, ON Y TIENT
+• Pas de GPS, jamais. C'est toi qui choisis le pavillon et l'étage.
+• Ta photo est visible seulement par les personnes que t'as acceptées comme amies. Les autres voient ton icône.
+• Le mode fantôme te rend invisible quand tu veux.
+• Pour chaque session, c'est toi qui décides qui la voit : juste toi, ta gang, ou ta gang et le monde de tes cours.
+• Bloquer ou signaler quelqu'un, ça se fait en un clic.
 
-POUR LES ÉTUDIANTS UNIVERSITAIRES
-Studdle est pour les étudiants universitaires de 18 ans et plus. Tu t'inscris avec ton adresse courriel universitaire. On commence à l'Université d'Ottawa, et d'autres universités suivront.
+POUR LA COMMUNAUTÉ ÉTUDIANTE
+Studdle est réservé aux personnes de 18 ans et plus qui étudient à l'université. Tu t'inscris avec ton adresse courriel universitaire. On commence à l'Université d'Ottawa, et d'autres campus vont suivre.
 
-Gratuit pour tous pendant la bêta.
+C'est gratuit pour tout le monde pendant la bêta.
 
-Des questions ou des idées? studdleapp+support@gmail.com
+Une question, une idée? Écris-nous : studdleapp+support@gmail.com
 ```
 
 #### Nouveautés, première version (max 4000)
 
 ```text
-Bienvenue dans la bêta de Studdle! Fais Lock In, vois qui étudie sur le campus et bâtis ta série. Dis-nous ce que tu en penses : studdleapp+support@gmail.com
+Bienvenue dans la bêta de Studdle! Lance un Lock In, vois qui étudie sur le campus et garde ta série en vie. Dis-nous ce que t'en penses : studdleapp+support@gmail.com
 ```
 
 ---
@@ -205,13 +211,13 @@ gitignored (they can contain your own photo); the feature graphics are committed
    and capture the same 5 into `assets/store/raw/fr/` (any you skip fall back to the English one).
 6. `python3 scripts/make-store-screenshots.py`, look at `assets/store/out/`, upload.
 
-| File                | Screen to capture                                                                                        | Headline                  |
-| ------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `01-map.png`        | **Map tab**, zoomed so Morisset (3 faces incl. a friend's photo if you have one) + 4–5 other pins show   | See who's locked in       |
-| `02-together.png`   | **Map → tap Morisset**: the sheet with Maya, Ana, Dee and "Ask to join"                                  | Study together, not alone |
-| `03-photo.png`      | **Me → Edit profile**, top: your icon and your photo side by side, "Show my private photo to friends" on | Your photo, friends only  |
-| `04-streak.png`     | **Me → Stats**: 13-day streak, the 7-day chart, scroll a little so the weekly goal card shows            | Build your streak         |
-| `05-classmates.png` | **Friends → search "Noor"** (or open Noor's profile): a classmate who shares CSI 2110                    | Find your classmates      |
+| File                | Screen to capture                                                                                        | Headline                  | Titre FR                           |
+| ------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------- | ---------------------------------- |
+| `01-map.png`        | **Map tab**, zoomed so Morisset (3 faces incl. a friend's photo if you have one) + 4–5 other pins show   | See who's locked in       | Vois qui étudie en ce moment       |
+| `02-together.png`   | **Map → tap Morisset**: the sheet with Maya, Ana, Dee and "Ask to join"                                  | Study together, not alone | À plusieurs, c'est plus motivant   |
+| `03-photo.png`      | **Me → Edit profile**, top: your icon and your photo side by side, "Show my private photo to friends" on | Your photo, friends only  | Ta vraie photo? Juste pour ta gang |
+| `04-streak.png`     | **Me → Stats**: 13-day streak, the 7-day chart, scroll a little so the weekly goal card shows            | Build your streak         | Garde ta série en vie              |
+| `05-classmates.png` | **Friends → search "Noor"** (or open Noor's profile): a classmate who shares CSI 2110                    | Find your classmates      | Trouve le monde de tes cours       |
 
 Tips: iPhone screenshots are 1320 × 2868 on a Pro Max (other sizes are fine, the frame scales them);
 crop nothing. Android captures work too. Don't show real students' names or photos without their OK.
