@@ -20,21 +20,6 @@ export async function fetchDeepStats(): Promise<DeepStats | 'not_plus'> {
   return data as unknown as DeepStats;
 }
 
-/** Set (minutes) or clear (null) my weekly goal. */
-export async function setWeeklyGoal(minutes: number | null): Promise<void> {
-  const { error } = await supabase.rpc('set_weekly_goal', { p_minutes: minutes as number });
-  if (error) throw error;
-}
-
-/** Goal choices in hours (the server accepts 1–80 h). */
-export const GOAL_HOURS = [5, 10, 15, 20, 30] as const;
-
-/** 0…1 progress toward the weekly goal (0 when there is no goal). */
-export function goalProgress(weekMinutes: number, goalMinutes: number | null): number {
-  if (!goalMinutes || goalMinutes <= 0) return 0;
-  return Math.max(0, Math.min(1, weekMinutes / goalMinutes));
-}
-
 /** The (up to) 3 start hours with the most minutes, best first; empty hours never count. */
 export function bestHours(hours: { hour: number; minutes: number }[], n = 3): number[] {
   return [...hours]

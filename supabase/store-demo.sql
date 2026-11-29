@@ -9,7 +9,7 @@
 --
 -- What it does: 6 more students; you take SEG 3102, CSI 2110, MAT 1341; friends with Ana, Bob,
 -- Maya and Leo (Zoe sent you a request); 9 people locked in right now across 7 buildings (3 at
--- Morisset); your last 12 days of lock-ins (a 12-day streak) and a 10 h weekly goal.
+-- Morisset); your last 40 days of lock-ins and a 10 h weekly goal (a weekly streak).
 -- It ENDS your open session and REPLACES your past lock-ins (local test data only).
 
 select set_config('demo.me', :'me_email', false);
@@ -106,9 +106,9 @@ begin
     from public.buildings b where b.short_name = r.building;
   end loop;
 
-  -- Your history: a 12-day streak ending yesterday + 45 min today ------------------------------
+  -- Your history: 40 days of lock-ins ending yesterday (~13 h a week) + 45 min today ------------
   delete from public.lock_in_sessions where user_id = v_me;
-  for k in 1..12 loop
+  for k in 1..40 loop
     insert into public.lock_in_sessions (user_id, building_id, floor, visibility, course_id, planned_minutes, started_at, expires_at, ended_at)
     select v_me, b.id, '2', 'friends', c.id, 240, st, st + interval '4 hours', st + make_interval(mins => 60 + (k * 37) % 120)
     from (select (((now() at time zone 'America/Toronto')::date - k) + make_time(10 + (k * 5) % 9, 0, 0))
@@ -121,9 +121,10 @@ begin
   select v_me, id, '3', 'friends', 60, now() - interval '3 hours', now() - interval '2 hours', now() - interval '2 hours 15 minutes'
   from public.buildings where short_name = 'MRT';
 
-  -- Weekly goal (10 h) -------------------------------------------------------------------------
-  insert into public.study_goals (user_id, weekly_minutes) values (v_me, 600)
-  on conflict (user_id) do update set weekly_minutes = 600;
+  -- Weekly goal (10 h) since 6 weeks ago → a ~5-week streak (SP9) ----------------------------
+  delete from public.weekly_goals where user_id = v_me;
+  insert into public.weekly_goals (user_id, week_start, minutes, created_at)
+  values (v_me, date_trunc('week', now() at time zone 'America/Toronto')::date - 42, 600, now() - interval '42 days');
 
   raise notice 'Store demo ready for % (pull to refresh / reopen the tabs).', current_setting('demo.me');
 end $$;

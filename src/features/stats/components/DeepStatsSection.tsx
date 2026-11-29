@@ -9,10 +9,9 @@ import { colors, radii, spacing } from '@/theme';
 import { bestHours, fetchDeepStats, hourLabel, monthLabel, type DeepStats } from '../deepStats';
 import { formatMinutes } from '../format';
 import { BarList } from './BarList';
-import { GoalCard } from './GoalCard';
 
 /**
- * My stats screen, under the free stats: Studdle+ members get the weekly goal, time per
+ * My stats screen, under the free stats + weekly goal: Studdle+ members get time per
  * course, top buildings, best hours and the last 12 months; free users get one card
  * pointing to Studdle+. `reloadKey` changes when the screen regains focus.
  */
@@ -43,7 +42,6 @@ export function DeepStatsSection({ reloadKey }: { reloadKey: number }) {
 
   return (
     <View style={styles.wrapper}>
-      <GoalCard weekMinutes={data.week_minutes} goalMinutes={data.weekly_goal_minutes} />
       <View style={styles.card}>
         <AppText variant="subtitle">{t('stats.byCourse')}</AppText>
         {data.courses.length ? (

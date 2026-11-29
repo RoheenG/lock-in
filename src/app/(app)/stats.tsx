@@ -7,7 +7,7 @@ import { AppText, Screen } from '@/components/ui';
 import { fetchMyStats, type LockInStats } from '@/features/stats';
 import { StatsView } from '@/features/stats/components/StatsView';
 import { DeepStatsSection } from '@/features/stats/components/DeepStatsSection';
-import { StreakFreezeCard } from '@/features/stats/components/StreakFreezeCard';
+import { WeekGoalSection } from '@/features/stats/components/WeekGoalSection';
 import { colors } from '@/theme';
 
 export default function StatsScreen() {
@@ -31,7 +31,7 @@ export default function StatsScreen() {
     <Screen centered={false}>
       {failed ? <AppText tone="danger">{t('common.tryAgain')}</AppText> : null}
       {stats ? <StatsView stats={stats} /> : !failed ? <ActivityIndicator color={colors.primary} /> : null}
-      {stats ? <StreakFreezeCard onFrozen={load} /> : null}
+      {stats ? <WeekGoalSection reloadKey={reloadKey} onStreakChanged={load} /> : null}
       {stats ? <DeepStatsSection reloadKey={reloadKey} /> : null}
     </Screen>
   );

@@ -1,14 +1,23 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { bestHours, goalProgress, hourLabel, monthLabel } from '@/features/stats/deepStats';
+import { bestHours, hourLabel, monthLabel } from '@/features/stats/deepStats';
+import { goalProgress, minutesLeft } from '@/features/stats/weekGoal';
 
-describe('deeper stats helpers (SP1)', () => {
+describe('weekly goal helpers (SP9)', () => {
   it('goal progress is 0…1 and 0 without a goal', () => {
     expect(goalProgress(300, 600)).toBe(0.5);
     expect(goalProgress(900, 600)).toBe(1);
     expect(goalProgress(300, null)).toBe(0);
     expect(goalProgress(0, 600)).toBe(0);
   });
+  it('minutes left never goes below 0', () => {
+    expect(minutesLeft(200, 240)).toBe(40);
+    expect(minutesLeft(300, 240)).toBe(0);
+    expect(minutesLeft(100, null)).toBe(0);
+  });
+});
+
+describe('deeper stats helpers (SP1)', () => {
   it('best hours: most minutes first, ties by earlier hour, empty hours ignored', () => {
     const hours = Array.from({ length: 24 }, (_, hour) => ({ hour, minutes: 0 }));
     hours[14]!.minutes = 150;
